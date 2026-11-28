@@ -1,5 +1,5 @@
 {
-  "updatedAt": "28.11.2026",
+  "updatedAt": "28.11.2026 14:35",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -13,6 +13,19 @@
       "status": "В пути",
       "colors": "Чёрно-белый (黑/白) — 20 ед.",
       "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nПартия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nПартия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nОстальные 10 ед.: все VIN и № двигателей внесены из сертификатов (ожидают данные по автовозам)."
+    },
+    {
+      "id": "c-xghrxs-2026-701",
+      "contractNo": "XGHRXS-2026-701",
+      "brand": "Changan Nevo",
+      "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)",
+      "totalQty": 14,
+      "arrivedQty": 0,
+      "logisticsCompany": "Khorgos Car Elephant",
+      "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF",
+      "status": "В пути",
+      "colors": "Белый (White / 白) — 14 ед.",
+      "notes": "Продавец: HONG KONG HRLDA TRADING LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $208 600 ($14 900/ед., EXW Хоргос)\nАдрес разгрузки: AUTOCENTER LLC, Tashkent ring road, Bunyodobod MFY, 54D\nТаможенный пост: Sergeli TIF\nПартия A (инвойс XGHRXS-2026-701-A от 09.11.2026, автовоз 鲁RY3099 / прицеп 鲁RES56挂, CMR KBB250384 от 25.11.2026): 5 ед. ($74 500)\nПартия B (инвойс XGHRXS-2026-701-B от 09.11.2026, автовоз 鲁RQ8935 / прицеп 鲁R718R挂, CMR KBB250382 от 25.11.2026): 5 ед. ($74 500)\nОстаток по контракту: 4 ед. (ожидают отгрузки и VIN-лист)."
     }
   ],
   "vins": [
@@ -255,6 +268,126 @@
       "cmr": "Ожидает автовоз",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
       "date": "Выпуск 26.09.2026"
+    },
+    {
+      "id": "v-21",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-A",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F1VB107081",
+      "engineNo": "TADABK02210",
+      "color": "Белый (白)",
+      "cmr": "鲁RY3099 / CMR KBB250384",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-22",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-A",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F4VB107124",
+      "engineNo": "TADABK02206",
+      "color": "Белый (白)",
+      "cmr": "鲁RY3099 / CMR KBB250384",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-23",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-A",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F8VB107014",
+      "engineNo": "TADABK01009",
+      "color": "Белый (白)",
+      "cmr": "鲁RY3099 / CMR KBB250384",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-24",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-A",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F7VB107117",
+      "engineNo": "TADABK01015",
+      "color": "Белый (白)",
+      "cmr": "鲁RY3099 / CMR KBB250384",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-25",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-A",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F2VB107123",
+      "engineNo": "TADABK00973",
+      "color": "Белый (白)",
+      "cmr": "鲁RY3099 / CMR KBB250384",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-26",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-B",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F9VB107121",
+      "engineNo": "TADABK02569",
+      "color": "Белый (白)",
+      "cmr": "鲁RQ8935 / CMR KBB250382",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-27",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-B",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F0VB107122",
+      "engineNo": "TADABK02573",
+      "color": "Белый (白)",
+      "cmr": "鲁RQ8935 / CMR KBB250382",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-28",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-B",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F0VB107119",
+      "engineNo": "TADABK02566",
+      "color": "Белый (白)",
+      "cmr": "鲁RQ8935 / CMR KBB250382",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-29",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-B",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F7VB107084",
+      "engineNo": "TADABK02568",
+      "color": "Белый (白)",
+      "cmr": "鲁RQ8935 / CMR KBB250382",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
+    },
+    {
+      "id": "v-30",
+      "contractNo": "XGHRXS-2026-701",
+      "invoice": "XGHRXS-2026-701-B",
+      "model": "Changan Nevo Q05 506MAX+",
+      "vin": "LS6CME0F2VB107087",
+      "engineNo": "TADABK02575",
+      "color": "Белый (白)",
+      "cmr": "鲁RQ8935 / CMR KBB250382",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "25.11.2026 (В пути)"
     }
   ]
 }
