@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Center × Luxe Motors — Портал заказов и логистики авто</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .tab-btn-idle {
+      color: #cbd5e1;
+    }
+    .tab-btn-idle:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="truck" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="truncate">
+            <div class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">Auto Center × Luxe Motors</div>
+            <div class="text-[11px] text-slate-400 leading-tight truncate">Портал учёта заказов, VIN и логистики</div>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Основная навигация">
+          <button type="button" data-tab="overview" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-active">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Обзор</span>
+          </button>
+          <button type="button" data-tab="contracts" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Контракты</span>
+          </button>
+          <button type="button" data-tab="vins" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+            <i data-lucide="car" class="w-4 h-4"></i>
+            <span>VIN и двигатели</span>
+          </button>
+          <button type="button" data-tab="data" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+            <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
+            <span>Импорт / Экспорт</span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Action + Mobile Menu Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
+          <button type="button" id="btnQuickAddOrder" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Новый заказ</span>
+            <span class="sm:hidden">Заказ</span>
+          </button>
+          <button type="button" id="btnMobileMenu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition" aria-label="Открыть меню">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobileNav" class="hidden md:hidden pb-3 pt-1 border-t border-slate-800 space-y-1">
+        <button type="button" data-tab="overview" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-active">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Обзор</span>
+        </button>
+        <button type="button" data-tab="contracts" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>Контракты</span>
+        </button>
+        <button type="button" data-tab="vins" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+          <i data-lucide="car" class="w-4 h-4"></i>
+          <span>VIN и двигатели</span>
+        </button>
+        <button type="button" data-tab="data" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+          <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
+          <span>Импорт / Экспорт</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Sync Hint Banner -->
+    <div class="mb-6 bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2.5 text-sm text-blue-900">
+        <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5 sm:mt-0"></i>
+        <span><strong>Обновление через чат:</strong> отправляй новые контракты, списки VIN, номера двигателей и сроки доставки прямо в чат — данные сразу появятся здесь.</span>
+      </div>
+      <span id="lastUpdatedBadge" class="text-xs font-medium text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">Обновлено: 28.11.2026</span>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="view-overview" class="view-section space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Контрактов</span>
+            <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div id="kpiContracts" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+          <div id="kpiContractsSub" class="text-xs text-slate-500 mt-1">Активных и завершённых</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Всего авто</span>
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="car-front" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div id="kpiTotalCars" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+          <div id="kpiVinsCount" class="text-xs text-slate-500 mt-1">В базе VIN: 0 ед.</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Прибыло</span>
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div id="kpiArrived" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+          <div id="kpiArrivedPct" class="text-xs text-emerald-600 font-medium mt-1">0% от общего объёма</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">В пути / Остаток</span>
+            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div id="kpiRemaining" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</div>
+          <div id="kpiRemainingSub" class="text-xs text-slate-500 mt-1">Ожидается по контрактам</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Исполнение контрактов</h2>
+              <p class="text-xs text-slate-500">Прибывшие автомобили против остатка в пути / заказе</p>
+            </div>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="contractsBarChart"></canvas><div id="barChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center text-slate-400 text-xs px-4"><i data-lucide="bar-chart-3" class="w-8 h-8 mb-2 text-slate-300"></i><span>График появится после добавления первого контракта</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-bold text-slate-900">Логистические компании</h2>
+            <p class="text-xs text-slate-500">Распределение объёма авто по перевозчикам</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="logisticsDoughnutChart"></canvas><div id="doughChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center text-slate-400 text-xs px-4"><i data-lucide="pie-chart" class="w-8 h-8 mb-2 text-slate-300"></i><span>Распределение появится после добавления контрактов</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Active Orders Cards -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Актуальные контракты и партии</h2>
+            <p class="text-xs text-slate-500">Нажми на любую карточку, чтобы открыть детали, цвета, автовозы и VIN</p>
+          </div>
+          <button type="button" id="btnGoAllContracts" class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 self-start sm:self-auto">
+            <span>Все контракты</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="overviewContractsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONTRACTS -->
+    <section id="view-contracts" class="view-section hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Реестр контрактов и заказов</h2>
+            <p class="text-xs text-slate-500">Полный контроль по контрактам, количеству, логистам, цветам и срокам доставки</p>
+          </div>
+          <button type="button" id="btnAddContractFromTab" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5 self-start md:self-auto">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Добавить контракт</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="contractSearch" placeholder="Поиск: контракт, модель, автовоз..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <select id="filterBrand" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Все бренды</option>
+          </select>
+          <select id="filterLogistics" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Все логисты</option>
+          </select>
+          <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Все статусы</option>
+            <option value="В заказе">В заказе</option>
+            <option value="В пути">В пути</option>
+            <option value="Частично прибыло">Частично прибыло</option>
+            <option value="Прибыло">Прибыло</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Контракт / Бренд</th>
+                <th class="py-3 px-4">Модели и версии</th>
+                <th class="py-3 px-4">Кол-во (Приб. / Ост.)</th>
+                <th class="py-3 px-4">Логистическая компания</th>
+                <th class="py-3 px-4">Примерная доставка (ETA)</th>
+                <th class="py-3 px-4">Статус</th>
+                <th class="py-3 px-4 text-right">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="contractsTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="contractsEmptyState" class="hidden text-center py-10 text-slate-500 text-sm">
+          По выбранным фильтрам контракты не найдены.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VINS & ENGINES -->
+    <section id="view-vins" class="view-section hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">База VIN-номеров и двигателей</h2>
+            <p class="text-xs text-slate-500">Мгновенный поиск по VIN, номеру двигателя, цвету, контракту и складу приёмки</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnBulkAddVins" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+              <i data-lucide="list-plus" class="w-4 h-4"></i>
+              <span>Массово добавить VIN</span>
+            </button>
+            <button type="button" id="btnAddSingleVin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Добавить авто</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIN Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative lg:col-span-2">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="vinSearch" placeholder="Поиск по VIN, № двигателя, инвойсу, модели, автовозу СМР..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <select id="filterVinContract" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Все контракты</option>
+          </select>
+          <select id="filterVinWarehouse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Все склады / локации</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="vinResultCounter">Показано: 0 авто</span>
+          <span>Нажми на иконку копирования рядом с VIN или № двигателя</span>
+        </div>
+
+        <!-- VIN Table -->
+        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Контракт / Инвойс</th>
+                <th class="py-3 px-4">Модель</th>
+                <th class="py-3 px-4">VIN-номер</th>
+                <th class="py-3 px-4">Номер двигателя</th>
+                <th class="py-3 px-4">Цвет</th>
+                <th class="py-3 px-4">Автовоз / СМР</th>
+                <th class="py-3 px-4">Склад / Дата</th>
+                <th class="py-3 px-4 text-right">Удалить</th>
+              </tr>
+            </thead>
+            <tbody id="vinsTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="vinsEmptyState" class="hidden text-center py-10 text-slate-500 text-sm">
+          Автомобили по вашему запросу не найдены.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: IMPORT / EXPORT -->
+    <section id="view-data" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Export Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="download" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Выгрузка и резервная копия</h2>
+              <p class="text-xs text-slate-500">Скачай актуальную базу в Excel (CSV) или JSON</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button type="button" id="btnExportContractsCsv" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Контракты (CSV)</span>
+            </button>
+            <button type="button" id="btnExportVinsCsv" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition">
+              <i data-lucide="car" class="w-4 h-4"></i>
+              <span>База VIN (CSV)</span>
+            </button>
+          </div>
+
+          <button type="button" id="btnExportJson" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-sm font-semibold rounded-lg transition">
+            <i data-lucide="braces" class="w-4 h-4"></i>
+            <span>Скачать полную резервную копию (JSON)</span>
+          </button>
+
+          <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">Вернуть исходные данные, загруженные из чата:</span>
+            <button type="button" id="btnResetBaseline" class="px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition shrink-0">
+              Сбросить данные
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="upload" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Импорт JSON-базы</h2>
+              <p class="text-xs text-slate-500">Вставь JSON-резервную копию, чтобы восстановить или перенести заказы</p>
+            </div>
+          </div>
+
+          <textarea id="importJsonInput" rows="6" placeholder='{"contracts": [...], "vins": [...]}' class="w-full p-3 text-xs font-mono-code border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnImportJsonMerge" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
+              Добавить к текущим
+            </button>
+            <button type="button" id="btnImportJsonReplace" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-lg transition">
+              Заменить базу
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: CONTRACT DETAILS -->
+  <div id="modalContractDetail" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="detailContractNo" class="text-lg font-bold truncate">Контракт</div>
+          <div id="detailBrandModel" class="text-xs text-slate-300 truncate">Модель</div>
+        </div>
+        <button type="button" data-close-modal="modalContractDetail" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="detailBody" class="p-6 overflow-y-auto custom-scroll space-y-5 text-sm"></div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <button type="button" id="btnDetailDelete" class="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg transition flex items-center gap-1.5">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>Удалить контракт</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnDetailEdit" class="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>Редактировать</span>
+          </button>
+          <button type="button" data-close-modal="modalContractDetail" class="px-4 py-2 text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg transition">
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CONTRACT -->
+  <div id="modalContractForm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="contractFormTitle" class="text-base font-bold">Новый заказ / контракт</h3>
+        <button type="button" data-close-modal="modalContractForm" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="contractForm" class="p-6 overflow-y-auto custom-scroll space-y-4 text-sm">
+        <input type="hidden" id="cfId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cfContractNo" class="block text-xs font-semibold text-slate-700 mb-1">Номер контракта *</label>
+            <input type="text" id="cfContractNo" required placeholder="Например: DF26PV-193UZ020" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="cfBrand" class="block text-xs font-semibold text-slate-700 mb-1">Бренд *</label>
+            <input type="text" id="cfBrand" required placeholder="Dongfeng, BAIC, Shineray, Bestune..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label for="cfModel" class="block text-xs font-semibold text-slate-700 mb-1">Модель и комплектации *</label>
+          <input type="text" id="cfModel" required placeholder="Например: YiPai 008 (Max / Ultra)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="cfTotalQty" class="block text-xs font-semibold text-slate-700 mb-1">Всего авто *</label>
+            <input type="number" id="cfTotalQty" min="1" required placeholder="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="cfArrivedQty" class="block text-xs font-semibold text-slate-700 mb-1">Прибыло</label>
+            <input type="number" id="cfArrivedQty" min="0" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="cfStatus" class="block text-xs font-semibold text-slate-700 mb-1">Статус</label>
+            <select id="cfStatus" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <option value="В заказе">В заказе</option>
+              <option value="В пути">В пути</option>
+              <option value="Частично прибыло">Частично прибыло</option>
+              <option value="Прибыло">Прибыло</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cfLogistics" class="block text-xs font-semibold text-slate-700 mb-1">Логистическая компания</label>
+            <input type="text" id="cfLogistics" placeholder="Chongqing Kude, Honger, Xinwoqi..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="cfEta" class="block text-xs font-semibold text-slate-700 mb-1">Примерное время доставки (ETA)</label>
+            <input type="text" id="cfEta" placeholder="Например: 15.12.2026 (Нур-Жолы → Сырдарья)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label for="cfColors" class="block text-xs font-semibold text-slate-700 mb-1">Цвета (кузов / салон)</label>
+          <input type="text" id="cfColors" placeholder="Black/Black (20), White/Brown (15)..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+        <div>
+          <label for="cfNotes" class="block text-xs font-semibold text-slate-700 mb-1">Партии, инвойсы, автовозы, примечания</label>
+          <textarea id="cfNotes" rows="3" placeholder="Номера инвойсов, автовозов, техпаспорт, сертификат происхождения..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="modalContractForm" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Отмена</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">Сохранить заказ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SINGLE VIN -->
+  <div id="modalVinForm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-base font-bold">Добавить автомобиль (VIN и двигатель)</h3>
+        <button type="button" data-close-modal="modalVinForm" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="vinForm" class="p-6 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="vfContractNo" class="block text-xs font-semibold text-slate-700 mb-1">Номер контракта *</label>
+            <input type="text" id="vfContractNo" list="contractSuggestions" required placeholder="Например: DF25PV-193UZ016" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <datalist id="contractSuggestions"></datalist>
+          </div>
+          <div>
+            <label for="vfModel" class="block text-xs font-semibold text-slate-700 mb-1">Модель *</label>
+            <input type="text" id="vfModel" required placeholder="YiPai 008 / T30CNG / BJ60" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="vfVin" class="block text-xs font-semibold text-slate-700 mb-1">VIN-номер *</label>
+            <input type="text" id="vfVin" required placeholder="17 символов" class="w-full px-3 py-2 font-mono-code uppercase border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="vfEngine" class="block text-xs font-semibold text-slate-700 mb-1">Номер двигателя</label>
+            <input type="text" id="vfEngine" placeholder="Например: SWC15M 25003861" class="w-full px-3 py-2 font-mono-code uppercase border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="vfColor" class="block text-xs font-semibold text-slate-700 mb-1">Цвет кузова / салона</label>
+            <input type="text" id="vfColor" placeholder="White / Black" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="vfInvoice" class="block text-xs font-semibold text-slate-700 mb-1">Номер инвойса</label>
+            <input type="text" id="vfInvoice" placeholder="JSLQ-20261027-1A" class="w-full px-3 py-2 font-mono-code border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="vfCmr" class="block text-xs font-semibold text-slate-700 mb-1">Автовоз / СМР</label>
+            <input type="text" id="vfCmr" placeholder="ABQ911 / peregon" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="vfWarehouse" class="block text-xs font-semibold text-slate-700 mb-1">Склад / Локация</label>
+            <input type="text" id="vfWarehouse" placeholder="Сирдарё склад / Шердон / В пути" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="vfDate" class="block text-xs font-semibold text-slate-700 mb-1">Дата / ETA</label>
+            <input type="text" id="vfDate" placeholder="28.11.2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="modalVinForm" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Отмена</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">Добавить авто</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK ADD VINS -->
+  <div id="modalBulkVin" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-base font-bold">Массовое добавление VIN-номеров</h3>
+        <button type="button" data-close-modal="modalBulkVin" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="bulkVinForm" class="p-6 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="bvContract" class="block text-xs font-semibold text-slate-700 mb-1">Контракт *</label>
+            <input type="text" id="bvContract" list="contractSuggestions" required placeholder="HKCAR260929-2" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="bvModel" class="block text-xs font-semibold text-slate-700 mb-1">Модель (по умолчанию)</label>
+            <input type="text" id="bvModel" placeholder="YiPai 008" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="bvWarehouse" class="block text-xs font-semibold text-slate-700 mb-1">Склад / Статус</label>
+            <input type="text" id="bvWarehouse" placeholder="Сирдарё склад" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label for="bvLines" class="block text-xs font-semibold text-slate-700 mb-1">Список строк (через запятую, точку с запятой или Tab): VIN, № двигателя, Цвет, Автовоз</label>
+          <textarea id="bvLines" rows="7" required placeholder="LM6LKD2FXTX283842, SWC15M 25003861, White, ABQ911&#10;LM6LKD2FXTX283839, SWC15M 25002688, Black, ABQ911" class="w-full p-3 font-mono-code text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="modalBulkVin" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Отмена</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">Импортировать список</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMATION DIALOG -->
+  <div id="modalConfirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Подтверждение</h3>
+          <p id="confirmMessage" class="text-xs text-slate-600 mt-0.5">Вы уверены?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btnConfirmCancel" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Отмена</button>
+        <button type="button" id="btnConfirmOk" class="px-4 py-2 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-lg transition">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 transition-all">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText">Готово</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'auto_orders_portal_v6_eng11';
+
+      // Grounded initial data from user's Google Drive spreadsheets (Buyurtmalar, ЛОГИСТИКА 2026, Новая таблица)
+      const INITIAL_CONTRACTS = [
+  {
+    "id": "c-jslq-20261027-1",
+    "contractNo": "JSLQ-20261027-1",
+    "brand": "Dongfeng",
+    "model": "Aeolus L7 EV (DFM6473M5FBBEV, 135 кВт, 61.83 кВт·ч, 530 км CLTC)",
+    "totalQty": 20,
+    "arrivedQty": 0,
+    "logisticsCompany": "Khorgos Car Elephant",
+    "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
+    "status": "В пути",
+    "colors": "Чёрно-белый (黑/白) — 20 ед.",
+    "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nПартия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nПартия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nОстальные 10 ед.: все VIN и № двигателей внесены из сертификатов (ожидают данные по автовозам)."
+  }
+];
+
+      const INITIAL_VINS = [
+  {
+    "id": "v-1",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1A",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B962TG572750",
+    "engineNo": "DEV222T905555770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASE255 / CMR 572824",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-2",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1A",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B96XTG572818",
+    "engineNo": "DEV222T904315770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASE255 / CMR 572824",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-3",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1A",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B961TG572819",
+    "engineNo": "DEV222T904341770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASE255 / CMR 572824",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-4",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1A",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B965TG572824",
+    "engineNo": "DEV222T900001770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASE255 / CMR 572824",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-5",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1A",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B96XTG572835",
+    "engineNo": "DEV222T603255770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASE255 / CMR 572824",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-6",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1B",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B965TG573097",
+    "engineNo": "DEV222T911675770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASG909 / CMR 573097",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-7",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1B",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B969TG573099",
+    "engineNo": "DEV222T900287770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASG909 / CMR 573097",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-8",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1B",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B963TG573101",
+    "engineNo": "DEV222T900284770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASG909 / CMR 573097",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-9",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1B",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B966TG573111",
+    "engineNo": "DEV222T905632770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASG909 / CMR 573097",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-10",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "JSLQ-20261027-1B",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B968TG573112",
+    "engineNo": "DEV222T911677770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ASG909 / CMR 573097",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "21.11.2026 (В пути)"
+  },
+  {
+    "id": "v-11",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B966TG572718",
+    "engineNo": "DEV222T904539770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-12",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B966TG572752",
+    "engineNo": "DEV222T905567770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-13",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B969TG572762",
+    "engineNo": "DEV222T904337770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-14",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B96XTG572785",
+    "engineNo": "DEV222T900029770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-15",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B965TG572791",
+    "engineNo": "DEV222T904566770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-16",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B968TG572817",
+    "engineNo": "DEV222T900236770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-17",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B961TG572822",
+    "engineNo": "DEV222T901785770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-18",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B963TG572837",
+    "engineNo": "DEV222T707978770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-19",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B965TG572841",
+    "engineNo": "DEV222T707982770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  },
+  {
+    "id": "v-20",
+    "contractNo": "JSLQ-20261027-1",
+    "invoice": "Ожидает инвойс",
+    "model": "Dongfeng L7 EV",
+    "vin": "LDP45B969TG572843",
+    "engineNo": "DEV222T904328770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "Ожидает автовоз",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "Выпуск 26.09.2026"
+  }
+];
+
+      let state = {
+        activeTab: 'overview',
+        contracts: [],
+        vins: [],
+        selectedContractId: null
+      };
+
+      let barChartInstance = null;
+      let doughnutChartInstance = null;
+      let pendingConfirmCallback = null;
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function cloneBaseline() {
+        return {
+          contracts: JSON.parse(JSON.stringify(INITIAL_CONTRACTS)),
+          vins: JSON.parse(JSON.stringify(INITIAL_VINS))
+        };
+      }
+
+      async function fetchRemoteData(showNotice) {
+        const badge = document.getElementById('lastUpdatedBadge');
+        try {
+          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.contracts) && Array.isArray(remote.vins)) {
+            state.contracts = remote.contracts;
+            state.vins = remote.vins;
+            saveState();
+            renderAll();
+            if (badge && remote.updatedAt) {
+              badge.textContent = 'Обновлено: ' + remote.updatedAt;
+            }
+            if (showNotice) showToast('Данные обновлены с сервера');
+          }
+        } catch (e) {
+          if (showNotice) showToast('Используются локальные данные');
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.contracts) && Array.isArray(parsed.vins)) {
+              state.contracts = parsed.contracts;
+              state.vins = parsed.vins;
+            } else {
+              const base = cloneBaseline();
+              state.contracts = base.contracts;
+              state.vins = base.vins;
+            }
+          } else {
+            const base = cloneBaseline();
+            state.contracts = base.contracts;
+            state.vins = base.vins;
+          }
+        } catch (e) {
+          const base = cloneBaseline();
+          state.contracts = base.contracts;
+          state.vins = base.vins;
+        }
+        fetchRemoteData(false);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            contracts: state.contracts,
+            vins: state.vins
+          }));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const text = document.getElementById('toastText');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast((label || 'Скопировано') + ': ' + text);
+          }).catch(function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast((label || 'Скопировано') + ': ' + text);
+        } catch (e) {
+          showToast('Не удалось скопировать');
+        }
+      }
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Прибыло':
+            return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          case 'Частично прибыло':
+            return 'bg-blue-50 text-blue-700 border-blue-200';
+          case 'В пути':
+            return 'bg-amber-50 text-amber-700 border-amber-200';
+          default:
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        pendingConfirmCallback = onConfirm;
+        openModal('modalConfirm');
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.view-section').forEach(function (sec) {
+          sec.classList.add('hidden');
+        });
+        const target = document.getElementById('view-' + tabName);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          if (btn.getAttribute('data-tab') === tabName) {
+            btn.classList.remove('tab-btn-idle');
+            btn.classList.add('tab-btn-active');
+          } else {
+            btn.classList.remove('tab-btn-active');
+            btn.classList.add('tab-btn-idle');
+          }
+        });
+
+        const mobileNav = document.getElementById('mobileNav');
+        if (mobileNav) mobileNav.classList.add('hidden');
+
+        if (tabName === 'overview') {
+          renderCharts();
+        }
+      }
+
+      function populateFilterDropdowns() {
+        const brands = Array.from(new Set(state.contracts.map(function (c) { return c.brand; }).filter(Boolean))).sort();
+        const logistics = Array.from(new Set(state.contracts.map(function (c) { return c.logisticsCompany; }).filter(Boolean))).sort();
+        const contractNos = Array.from(new Set(
+          state.contracts.map(function (c) { return c.contractNo; }).concat(state.vins.map(function (v) { return v.contractNo; })).filter(Boolean)
+        )).sort();
+        const warehouses = Array.from(new Set(state.vins.map(function (v) { return v.warehouse; }).filter(Boolean))).sort();
+
+        updateSelectOptions('filterBrand', 'Все бренды', brands);
+        updateSelectOptions('filterLogistics', 'Все логисты', logistics);
+        updateSelectOptions('filterVinContract', 'Все контракты', contractNos);
+        updateSelectOptions('filterVinWarehouse', 'Все склады / локации', warehouses);
+
+        const datalist = document.getElementById('contractSuggestions');
+        if (datalist) {
+          datalist.innerHTML = contractNos.map(function (no) {
+            return '<option value="' + escapeHtml(no) + '"></option>';
+          }).join('');
+        }
+      }
+
+      function updateSelectOptions(selectId, defaultLabel, items) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        const current = sel.value;
+        sel.innerHTML = '<option value="">' + escapeHtml(defaultLabel) + '</option>' +
+          items.map(function (item) {
+            return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
+          }).join('');
+        if (items.indexOf(current) !== -1) {
+          sel.value = current;
+        }
+      }
+
+      function renderKPIs() {
+        const totalContracts = state.contracts.length;
+        const totalCars = state.contracts.reduce(function (acc, c) { return acc + (Number(c.totalQty) || 0); }, 0);
+        const arrivedCars = state.contracts.reduce(function (acc, c) { return acc + (Number(c.arrivedQty) || 0); }, 0);
+        const remainingCars = Math.max(0, totalCars - arrivedCars);
+        const pct = totalCars > 0 ? Math.round((arrivedCars / totalCars) * 100) : 0;
+
+        document.getElementById('kpiContracts').textContent = totalContracts;
+        document.getElementById('kpiTotalCars').textContent = totalCars.toLocaleString('ru-RU');
+        document.getElementById('kpiVinsCount').textContent = 'В базе VIN: ' + state.vins.length + ' ед.';
+        document.getElementById('kpiArrived').textContent = arrivedCars.toLocaleString('ru-RU');
+        document.getElementById('kpiArrivedPct').textContent = pct + '% от общего объёма';
+        document.getElementById('kpiRemaining').textContent = remainingCars.toLocaleString('ru-RU');
+      }
+
+      function renderCharts() {
+        if (typeof Chart === 'undefined') return;
+        const barEmpty = document.getElementById('barChartEmpty');
+        const doughEmpty = document.getElementById('doughChartEmpty');
+        if (state.contracts.length === 0) {
+          if (barChartInstance) { barChartInstance.destroy(); barChartInstance = null; }
+          if (doughnutChartInstance) { doughnutChartInstance.destroy(); doughnutChartInstance = null; }
+          if (barEmpty) barEmpty.classList.remove('hidden');
+          if (doughEmpty) doughEmpty.classList.remove('hidden');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+          return;
+        }
+        if (barEmpty) barEmpty.classList.add('hidden');
+        if (doughEmpty) doughEmpty.classList.add('hidden');
+
+        // Bar chart: Contracts Arrived vs Remaining
+        const barCanvas = document.getElementById('contractsBarChart');
+        if (barCanvas) {
+          if (barChartInstance) {
+            barChartInstance.destroy();
+            barChartInstance = null;
+          }
+          const labels = state.contracts.map(function (c) { return c.contractNo; });
+          const arrivedData = state.contracts.map(function (c) { return Number(c.arrivedQty) || 0; });
+          const remData = state.contracts.map(function (c) {
+            return Math.max(0, (Number(c.totalQty) || 0) - (Number(c.arrivedQty) || 0));
+          });
+
+          barChartInstance = new Chart(barCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: 'Прибыло',
+                  data: arrivedData,
+                  backgroundColor: '#10b981',
+                  borderRadius: 6
+                },
+                {
+                  label: 'В пути / Остаток',
+                  data: remData,
+                  backgroundColor: '#f59e0b',
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+              },
+              scales: {
+                x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+                y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' } }
+              }
+            }
+          });
+        }
+
+        // Doughnut chart: Logistics Companies
+        const doughCanvas = document.getElementById('logisticsDoughnutChart');
+        if (doughCanvas) {
+          if (doughnutChartInstance) {
+            doughnutChartInstance.destroy();
+            doughnutChartInstance = null;
+          }
+          const byLogistics = {};
+          state.contracts.forEach(function (c) {
+            const key = c.logisticsCompany || 'Уточняется';
+            byLogistics[key] = (byLogistics[key] || 0) + (Number(c.totalQty) || 0);
+          });
+          const lLabels = Object.keys(byLogistics);
+          const lValues = lLabels.map(function (k) { return byLogistics[k]; });
+          const palette = ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#64748b'];
+
+          doughnutChartInstance = new Chart(doughCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: lLabels,
+              datasets: [{
+                data: lValues,
+                backgroundColor: lLabels.map(function (_, idx) { return palette[idx % palette.length]; }),
+                borderWidth: 2,
+                borderColor: '#ffffff'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
+              }
+            }
+          });
+        }
+      }
+
+      function renderOverviewCards() {
+        const grid = document.getElementById('overviewContractsGrid');
+        if (!grid) return;
+
+        if (state.contracts.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500 text-sm">Контрактов пока нет. Нажми «Новый заказ» или отправь данные в чат.</div>';
+          return;
+        }
+
+        grid.innerHTML = state.contracts.map(function (c) {
+          const total = Number(c.totalQty) || 0;
+          const arrived = Number(c.arrivedQty) || 0;
+          const rem = Math.max(0, total - arrived);
+          const pct = total > 0 ? Math.min(100, Math.round((arrived / total) * 100)) : 0;
+          const badgeClass = getStatusBadgeClass(c.status);
+
+          return (
+            '<div data-open-contract="' + escapeHtml(c.id) + '" class="contract-card cursor-pointer rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition p-4 bg-white flex flex-col justify-between gap-3">' +
+              '<div class="space-y-1.5">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs font-semibold text-blue-600">' + escapeHtml(c.brand) + '</div>' +
+                    '<div class="text-sm font-bold text-slate-900 font-mono-code truncate">' + escapeHtml(c.contractNo) + '</div>' +
+                  '</div>' +
+                  '<span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border shrink-0 ' + badgeClass + '">' + escapeHtml(c.status) + '</span>' +
+                '</div>' +
+                '<div class="text-xs text-slate-600 line-clamp-2">' + escapeHtml(c.model) + '</div>' +
+              '</div>' +
+              '<div class="space-y-2">' +
+                '<div class="flex items-center justify-between text-xs">' +
+                  '<span class="text-slate-500">Прибыло: <strong class="text-slate-900">' + arrived + '</strong> / ' + total + '</span>' +
+                  '<span class="font-semibold text-slate-700">Ост: ' + rem + '</span>' +
+                '</div>' +
+                '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">' +
+                  '<div class="h-full bg-blue-600 rounded-full transition-all" style="width:' + pct + '%"></div>' +
+                '</div>' +
+                '<div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 gap-2">' +
+                  '<span class="truncate">🚚 ' + escapeHtml(c.logisticsCompany || 'Уточняется') + '</span>' +
+                  '<span class="truncate shrink-0 max-w-[45%]">⏱ ' + escapeHtml(c.eta || '—') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderContractsTable() {
+        const tbody = document.getElementById('contractsTableBody');
+        const emptyEl = document.getElementById('contractsEmptyState');
+        if (!tbody) return;
+
+        const q = (document.getElementById('contractSearch').value || '').trim().toLowerCase();
+        const brand = document.getElementById('filterBrand').value;
+        const logistics = document.getElementById('filterLogistics').value;
+        const status = document.getElementById('filterStatus').value;
+
+        const filtered = state.contracts.filter(function (c) {
+          if (brand && c.brand !== brand) return false;
+          if (logistics && c.logisticsCompany !== logistics) return false;
+          if (status && c.status !== status) return false;
+          if (q) {
+            const hay = [c.contractNo, c.brand, c.model, c.logisticsCompany, c.eta, c.colors, c.notes].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        tbody.innerHTML = filtered.map(function (c) {
+          const total = Number(c.totalQty) || 0;
+          const arrived = Number(c.arrivedQty) || 0;
+          const rem = Math.max(0, total - arrived);
+          const pct = total > 0 ? Math.min(100, Math.round((arrived / total) * 100)) : 0;
+          const badgeClass = getStatusBadgeClass(c.status);
+
+          return (
+            '<tr class="hover:bg-slate-50 transition">' +
+              '<td class="py-3.5 px-4 align-top">' +
+                '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" class="text-left group">' +
+                  '<div class="font-mono-code font-bold text-slate-900 group-hover:text-blue-600 transition">' + escapeHtml(c.contractNo) + '</div>' +
+                  '<div class="text-xs text-slate-500">' + escapeHtml(c.brand) + '</div>' +
+                '</button>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 align-top max-w-xs">' +
+                '<div class="text-slate-800 font-medium">' + escapeHtml(c.model) + '</div>' +
+                '<div class="text-xs text-slate-500 truncate mt-0.5" title="' + escapeHtml(c.colors) + '">' + escapeHtml(c.colors || '—') + '</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
+                '<div class="text-xs font-semibold text-slate-900">' + arrived + ' / ' + total + ' <span class="text-amber-600">(ост. ' + rem + ')</span></div>' +
+                '<div class="w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5">' +
+                  '<div class="h-full bg-emerald-500 rounded-full" style="width:' + pct + '%"></div>' +
+                '</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 align-top text-slate-700">' + escapeHtml(c.logisticsCompany || 'Уточняется') + '</td>' +
+              '<td class="py-3.5 px-4 align-top text-slate-700 text-xs">' + escapeHtml(c.eta || '—') + '</td>' +
+              '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
+                '<span class="px-2.5 py-1 text-xs font-semibold rounded-full border ' + badgeClass + '">' + escapeHtml(c.status) + '</span>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 align-top text-right whitespace-nowrap">' +
+                '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" class="px-2.5 py-1.5 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition">Детали</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderVinsTable() {
+        const tbody = document.getElementById('vinsTableBody');
+        const emptyEl = document.getElementById('vinsEmptyState');
+        const counter = document.getElementById('vinResultCounter');
+        if (!tbody) return;
+
+        const q = (document.getElementById('vinSearch').value || '').trim().toLowerCase();
+        const contractFilter = document.getElementById('filterVinContract').value;
+        const warehouseFilter = document.getElementById('filterVinWarehouse').value;
+
+        const filtered = state.vins.filter(function (v) {
+          if (contractFilter && v.contractNo !== contractFilter) return false;
+          if (warehouseFilter && v.warehouse !== warehouseFilter) return false;
+          if (q) {
+            const hay = [v.contractNo, v.invoice, v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        counter.textContent = 'Показано: ' + filtered.length + ' из ' + state.vins.length + ' авто';
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        tbody.innerHTML = filtered.map(function (v) {
+          return (
+            '<tr class="hover:bg-slate-50 transition">' +
+              '<td class="py-3 px-4 whitespace-nowrap">' +
+                '<div class="font-mono-code text-xs font-semibold text-blue-700">' + escapeHtml(v.contractNo) + '</div>' +
+                '<div class="font-mono-code text-[11px] text-slate-500 mt-0.5">' + escapeHtml(v.invoice || '—') + '</div>' +
+              '</td>' +
+              '<td class="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">' + escapeHtml(v.model) + '</td>' +
+              '<td class="py-3 px-4 whitespace-nowrap">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="font-mono-code text-xs font-semibold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">' + escapeHtml(v.vin) + '</span>' +
+                  '<button type="button" data-copy="' + escapeHtml(v.vin) + '" data-copy-label="VIN" class="p-1 text-slate-400 hover:text-blue-600 transition" title="Копировать VIN">' +
+                    '<i data-lucide="copy" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+              '<td class="py-3 px-4 whitespace-nowrap">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="font-mono-code text-xs text-slate-700">' + escapeHtml(v.engineNo || '—') + '</span>' +
+                  (v.engineNo ? (
+                    '<button type="button" data-copy="' + escapeHtml(v.engineNo) + '" data-copy-label="№ двигателя" class="p-1 text-slate-400 hover:text-blue-600 transition" title="Копировать № двигателя">' +
+                      '<i data-lucide="copy" class="w-3.5 h-3.5"></i>' +
+                    '</button>'
+                  ) : '') +
+                '</div>' +
+              '</td>' +
+              '<td class="py-3 px-4 text-xs text-slate-700 whitespace-nowrap">' + escapeHtml(v.color || '—') + '</td>' +
+              '<td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">' + escapeHtml(v.cmr || '—') + '</td>' +
+              '<td class="py-3 px-4 text-xs text-slate-700 whitespace-nowrap">' +
+                '<div>' + escapeHtml(v.warehouse || '—') + '</div>' +
+                '<div class="text-[11px] text-slate-400">' + escapeHtml(v.date || '') + '</div>' +
+              '</td>' +
+              '<td class="py-3 px-4 text-right whitespace-nowrap">' +
+                '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Удалить запись">' +
+                  '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
+                '</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function openContractDetail(contractId) {
+        const c = state.contracts.find(function (item) { return item.id === contractId; });
+        if (!c) return;
+        state.selectedContractId = contractId;
+
+        const total = Number(c.totalQty) || 0;
+        const arrived = Number(c.arrivedQty) || 0;
+        const rem = Math.max(0, total - arrived);
+        const pct = total > 0 ? Math.min(100, Math.round((arrived / total) * 100)) : 0;
+        const linkedVins = state.vins.filter(function (v) { return v.contractNo === c.contractNo; });
+
+        document.getElementById('detailContractNo').textContent = c.contractNo;
+        document.getElementById('detailBrandModel').textContent = c.brand + ' — ' + c.model;
+
+        const vinRowsHtml = linkedVins.length > 0
+          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Инвойс / Автовоз</th><th class="py-2 px-3">VIN</th><th class="py-2 px-3">№ двигателя</th><th class="py-2 px-3">Цвет</th></tr></thead><tbody class="divide-y divide-slate-100">' +
+            linkedVins.map(function (v) {
+              return '<tr><td class="py-2 px-3 whitespace-nowrap"><div class="font-mono-code font-semibold text-blue-700">' + escapeHtml(v.invoice || '—') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(v.cmr || '—') + '</div></td><td class="py-2 px-3 font-mono-code font-semibold">' + escapeHtml(v.vin) + '</td><td class="py-2 px-3 font-mono-code">' + escapeHtml(v.engineNo || '—') + '</td><td class="py-2 px-3">' + escapeHtml(v.color || '—') + '</td></tr>';
+            }).join('') +
+            '</tbody></table></div>'
+          : '<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3">Для этого контракта VIN-номера ещё не загружены. Отправь VIN-лист в чат или добавь во вкладке «VIN и двигатели».</div>';
+
+        document.getElementById('detailBody').innerHTML =
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+            '<div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><div class="text-[11px] text-slate-500">Всего авто</div><div class="text-xl font-bold text-slate-900">' + total + '</div></div>' +
+            '<div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200"><div class="text-[11px] text-emerald-700">Прибыло</div><div class="text-xl font-bold text-emerald-700">' + arrived + '</div></div>' +
+            '<div class="bg-amber-50 rounded-xl p-3 border border-amber-200"><div class="text-[11px] text-amber-700">Остаток</div><div class="text-xl font-bold text-amber-700">' + rem + '</div></div>' +
+            '<div class="bg-blue-50 rounded-xl p-3 border border-blue-200"><div class="text-[11px] text-blue-700">Выполнено</div><div class="text-xl font-bold text-blue-700">' + pct + '%</div></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 rounded-xl p-4 border border-slate-200">' +
+            '<div><div class="text-xs text-slate-500">Логистическая компания</div><div class="font-semibold text-slate-900 mt-0.5">' + escapeHtml(c.logisticsCompany || 'Уточняется') + '</div></div>' +
+            '<div><div class="text-xs text-slate-500">Примерное время доставки (ETA)</div><div class="font-semibold text-slate-900 mt-0.5">' + escapeHtml(c.eta || '—') + '</div></div>' +
+            '<div class="sm:col-span-2"><div class="text-xs text-slate-500">Цвета (кузов / салон)</div><div class="text-slate-800 mt-0.5">' + escapeHtml(c.colors || '—') + '</div></div>' +
+            '<div class="sm:col-span-2"><div class="text-xs text-slate-500">Партии, документы и примечания</div><div class="text-slate-800 mt-0.5 whitespace-pre-line">' + escapeHtml(c.notes || '—') + '</div></div>' +
+          '</div>' +
+          '<div class="space-y-2">' +
+            '<div class="flex items-center justify-between">' +
+              '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Привязанные VIN-номера (' + linkedVins.length + ')</h4>' +
+            '</div>' +
+            vinRowsHtml +
+          '</div>';
+
+        openModal('modalContractDetail');
+      }
+
+      function openContractForm(contract) {
+        const form = document.getElementById('contractForm');
+        form.reset();
+        if (contract) {
+          document.getElementById('contractFormTitle').textContent = 'Редактировать контракт: ' + contract.contractNo;
+          document.getElementById('cfId').value = contract.id;
+          document.getElementById('cfContractNo').value = contract.contractNo || '';
+          document.getElementById('cfBrand').value = contract.brand || '';
+          document.getElementById('cfModel').value = contract.model || '';
+          document.getElementById('cfTotalQty').value = contract.totalQty || 0;
+          document.getElementById('cfArrivedQty').value = contract.arrivedQty || 0;
+          document.getElementById('cfStatus').value = contract.status || 'В заказе';
+          document.getElementById('cfLogistics').value = contract.logisticsCompany || '';
+          document.getElementById('cfEta').value = contract.eta || '';
+          document.getElementById('cfColors').value = contract.colors || '';
+          document.getElementById('cfNotes').value = contract.notes || '';
+        } else {
+          document.getElementById('contractFormTitle').textContent = 'Новый заказ / контракт';
+          document.getElementById('cfId').value = '';
+          document.getElementById('cfArrivedQty').value = 0;
+          document.getElementById('cfStatus').value = 'В заказе';
+        }
+        openModal('modalContractForm');
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function csvEscape(val) {
+        const s = String(val === null || val === undefined ? '' : val).replace(/"/g, '""');
+        return '"' + s + '"';
+      }
+
+      function renderAll() {
+        populateFilterDropdowns();
+        renderKPIs();
+        renderOverviewCards();
+        renderContractsTable();
+        renderVinsTable();
+        if (state.activeTab === 'overview') {
+          renderCharts();
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          const nav = document.getElementById('mobileNav');
+          nav.classList.toggle('hidden');
+        });
+
+        document.getElementById('btnGoAllContracts').addEventListener('click', function () {
+          switchTab('contracts');
+        });
+
+        // Quick add contract buttons
+        document.getElementById('btnRefreshLive').addEventListener('click', function () {
+          fetchRemoteData(true);
+        });
+        document.getElementById('btnQuickAddOrder').addEventListener('click', function () {
+          openContractForm(null);
+        });
+        document.getElementById('btnAddContractFromTab').addEventListener('click', function () {
+          openContractForm(null);
+        });
+
+        // Close modals
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        // Contract filters
+        ['contractSearch', 'filterBrand', 'filterLogistics', 'filterStatus'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', renderContractsTable);
+          document.getElementById(id).addEventListener('change', renderContractsTable);
+        });
+
+        // VIN filters
+        ['vinSearch', 'filterVinContract', 'filterVinWarehouse'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', renderVinsTable);
+          document.getElementById(id).addEventListener('change', renderVinsTable);
+        });
+
+        // Delegated clicks for opening contract detail, copying VIN/Engine, deleting VIN
+        document.addEventListener('click', function (e) {
+          const openBtn = e.target.closest('[data-open-contract]');
+          if (openBtn) {
+            openContractDetail(openBtn.getAttribute('data-open-contract'));
+            return;
+          }
+          const copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            copyToClipboard(copyBtn.getAttribute('data-copy'), copyBtn.getAttribute('data-copy-label'));
+            return;
+          }
+          const delVinBtn = e.target.closest('[data-delete-vin]');
+          if (delVinBtn) {
+            const vid = delVinBtn.getAttribute('data-delete-vin');
+            openConfirm('Удалить автомобиль?', 'Запись VIN будет удалена из локальной базы.', function () {
+              state.vins = state.vins.filter(function (v) { return v.id !== vid; });
+              saveState();
+              renderAll();
+              showToast('Запись VIN удалена');
+            });
+          }
+        });
+
+        // Detail modal Edit & Delete
+        document.getElementById('btnDetailEdit').addEventListener('click', function () {
+          const c = state.contracts.find(function (item) { return item.id === state.selectedContractId; });
+          if (!c) return;
+          closeModal('modalContractDetail');
+          openContractForm(c);
+        });
+
+        document.getElementById('btnDetailDelete').addEventListener('click', function () {
+          const cid = state.selectedContractId;
+          const c = state.contracts.find(function (item) { return item.id === cid; });
+          if (!c) return;
+          openConfirm('Удалить контракт ' + c.contractNo + '?', 'Контракт будет удалён из списка.', function () {
+            state.contracts = state.contracts.filter(function (item) { return item.id !== cid; });
+            saveState();
+            closeModal('modalContractDetail');
+            renderAll();
+            showToast('Контракт удалён');
+          });
+        });
+
+        // Save Contract Form
+        document.getElementById('contractForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = document.getElementById('cfId').value;
+          const totalQty = Math.max(1, parseInt(document.getElementById('cfTotalQty').value, 10) || 1);
+          const arrivedQty = Math.max(0, parseInt(document.getElementById('cfArrivedQty').value, 10) || 0);
+          const record = {
+            id: id || ('c-' + Date.now()),
+            contractNo: document.getElementById('cfContractNo').value.trim(),
+            brand: document.getElementById('cfBrand').value.trim(),
+            model: document.getElementById('cfModel').value.trim(),
+            totalQty: totalQty,
+            arrivedQty: Math.min(arrivedQty, totalQty),
+            status: document.getElementById('cfStatus').value,
+            logisticsCompany: document.getElementById('cfLogistics').value.trim() || 'Уточняется',
+            eta: document.getElementById('cfEta').value.trim() || 'Уточняется',
+            colors: document.getElementById('cfColors').value.trim(),
+            notes: document.getElementById('cfNotes').value.trim()
+          };
+
+          if (id) {
+            state.contracts = state.contracts.map(function (c) { return c.id === id ? record : c; });
+            showToast('Контракт обновлён: ' + record.contractNo);
+          } else {
+            state.contracts.unshift(record);
+            showToast('Добавлен новый контракт: ' + record.contractNo);
+          }
+          saveState();
+          closeModal('modalContractForm');
+          renderAll();
+        });
+
+        // Single VIN modal
+        document.getElementById('btnAddSingleVin').addEventListener('click', function () {
+          document.getElementById('vinForm').reset();
+          openModal('modalVinForm');
+        });
+
+        document.getElementById('vinForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const rec = {
+            id: 'v-' + Date.now(),
+            contractNo: document.getElementById('vfContractNo').value.trim(),
+            invoice: document.getElementById('vfInvoice').value.trim() || '—',
+            model: document.getElementById('vfModel').value.trim(),
+            vin: document.getElementById('vfVin').value.trim().toUpperCase(),
+            engineNo: document.getElementById('vfEngine').value.trim().toUpperCase(),
+            color: document.getElementById('vfColor').value.trim() || '—',
+            cmr: document.getElementById('vfCmr').value.trim() || '—',
+            warehouse: document.getElementById('vfWarehouse').value.trim() || 'В пути',
+            date: document.getElementById('vfDate').value.trim() || '28.11.2026'
+          };
+          state.vins.unshift(rec);
+          saveState();
+          closeModal('modalVinForm');
+          renderAll();
+          showToast('VIN добавлен: ' + rec.vin);
+        });
+
+        // Bulk VIN modal
+        document.getElementById('btnBulkAddVins').addEventListener('click', function () {
+          document.getElementById('bulkVinForm').reset();
+          openModal('modalBulkVin');
+        });
+
+        document.getElementById('bulkVinForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const contractNo = document.getElementById('bvContract').value.trim();
+          const defaultModel = document.getElementById('bvModel').value.trim() || 'Авто';
+          const warehouse = document.getElementById('bvWarehouse').value.trim() || 'В пути';
+          const lines = document.getElementById('bvLines').value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+
+          let added = 0;
+          lines.forEach(function (line, idx) {
+            const parts = line.split(/[;,\t]+/).map(function (p) { return p.trim(); });
+            if (!parts[0]) return;
+            state.vins.unshift({
+              id: 'v-' + Date.now() + '-' + idx,
+              contractNo: contractNo,
+              model: defaultModel,
+              vin: parts[0].toUpperCase(),
+              engineNo: (parts[1] || '').toUpperCase(),
+              color: parts[2] || '—',
+              cmr: parts[3] || '—',
+              warehouse: warehouse,
+              date: '28.11.2026'
+            });
+            added++;
+          });
+
+          saveState();
+          closeModal('modalBulkVin');
+          renderAll();
+          showToast('Импортировано VIN: ' + added);
+        });
+
+        // Confirm modal buttons
+        document.getElementById('btnConfirmCancel').addEventListener('click', function () {
+          pendingConfirmCallback = null;
+          closeModal('modalConfirm');
+        });
+        document.getElementById('btnConfirmOk').addEventListener('click', function () {
+          const cb = pendingConfirmCallback;
+          pendingConfirmCallback = null;
+          closeModal('modalConfirm');
+          if (typeof cb === 'function') cb();
+        });
+
+        // Export / Import
+        document.getElementById('btnExportContractsCsv').addEventListener('click', function () {
+          const header = ['Контракт', 'Бренд', 'Модель', 'Всего', 'Прибыло', 'Остаток', 'Логистика', 'ETA', 'Статус', 'Цвета', 'Примечания'];
+          const rows = state.contracts.map(function (c) {
+            const rem = Math.max(0, (Number(c.totalQty) || 0) - (Number(c.arrivedQty) || 0));
+            return [c.contractNo, c.brand, c.model, c.totalQty, c.arrivedQty, rem, c.logisticsCompany, c.eta, c.status, c.colors, c.notes].map(csvEscape).join(',');
+          });
+          downloadFile('contracts_orders.csv', '\uFEFF' + [header.join(',')].concat(rows).join('\n'), 'text/csv;charset=utf-8;');
+          showToast('Выгружен файл contracts_orders.csv');
+        });
+
+        document.getElementById('btnExportVinsCsv').addEventListener('click', function () {
+          const header = ['Контракт', 'Инвойс', 'Модель', 'VIN', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад', 'Дата'];
+          const rows = state.vins.map(function (v) {
+            return [v.contractNo, v.invoice || '', v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date].map(csvEscape).join(',');
+          });
+          downloadFile('vins_registry.csv', '\uFEFF' + [header.join(',')].concat(rows).join('\n'), 'text/csv;charset=utf-8;');
+          showToast('Выгружен файл vins_registry.csv');
+        });
+
+        document.getElementById('btnExportJson').addEventListener('click', function () {
+          downloadFile('auto_orders_backup.json', JSON.stringify({ contracts: state.contracts, vins: state.vins }, null, 2), 'application/json');
+          showToast('Скачана резервная копия JSON');
+        });
+
+        document.getElementById('btnResetBaseline').addEventListener('click', function () {
+          openConfirm('Сбросить базу к исходным данным?', 'Локальные правки в браузере будут заменены базовыми данными из чата.', function () {
+            const base = cloneBaseline();
+            state.contracts = base.contracts;
+            state.vins = base.vins;
+            saveState();
+            renderAll();
+            showToast('Данные сброшены к исходным');
+          });
+        });
+
+        function handleJsonImport(replace) {
+          const raw = document.getElementById('importJsonInput').value.trim();
+          if (!raw) {
+            showToast('Вставь JSON-данные в поле');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            const newContracts = Array.isArray(parsed.contracts) ? parsed.contracts : [];
+            const newVins = Array.isArray(parsed.vins) ? parsed.vins : [];
+            if (replace) {
+              state.contracts = newContracts;
+              state.vins = newVins;
+            } else {
+              state.contracts = newContracts.concat(state.contracts);
+              state.vins = newVins.concat(state.vins);
+            }
+            saveState();
+            renderAll();
+            document.getElementById('importJsonInput').value = '';
+            showToast('Импорт выполнен (' + newContracts.length + ' контр., ' + newVins.length + ' VIN)');
+          } catch (err) {
+            showToast('Ошибка JSON: проверь формат');
+          }
+        }
+
+        document.getElementById('btnImportJsonMerge').addEventListener('click', function () { handleJsonImport(false); });
+        document.getElementById('btnImportJsonReplace').addEventListener('click', function () { handleJsonImport(true); });
+      }
+
+      // Initialize
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
