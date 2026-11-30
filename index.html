@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
@@ -81,6 +82,7 @@
         <!-- Right Quick Action + Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
+          <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
           <button type="button" id="btnQuickAddOrder" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Новый заказ</span>
@@ -329,11 +331,11 @@
                 <th class="py-3 px-4">Контракт / Инвойс</th>
                 <th class="py-3 px-4">Модель</th>
                 <th class="py-3 px-4">VIN-номер</th>
+                <th class="py-3 px-4">Акт дефектов</th>
                 <th class="py-3 px-4">Номер двигателя</th>
                 <th class="py-3 px-4">Цвет</th>
                 <th class="py-3 px-4">Автовоз / СМР</th>
                 <th class="py-3 px-4">Склад / Дата</th>
-                <th class="py-3 px-4">Акт дефектов</th>
                 <th class="py-3 px-4 text-right">Удалить</th>
               </tr>
             </thead>
@@ -361,6 +363,7 @@
             </div>
           </div>
 
+          <button type="button" id="btnExportFullExcel" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition shadow-sm"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span>Скачать всю базу одним файлом Excel (.xlsx — 3 листа)</span></button>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <button type="button" id="btnExportContractsCsv" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
@@ -651,7 +654,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'auto_orders_portal_v9_defects';
+      const STORAGE_KEY = 'auto_orders_portal_v10_hkcar50';
 
       // Grounded initial data from user's Google Drive spreadsheets (Buyurtmalar, ЛОГИСТИКА 2026, Новая таблица)
       const INITIAL_CONTRACTS = [
@@ -680,6 +683,19 @@
     "status": "В пути",
     "colors": "Белый (White / 白) — 14 ед.",
     "notes": "Продавец: HONG KONG HRLDA TRADING LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $208 600 ($14 900/ед., EXW Хоргос)\nАдрес разгрузки: AUTOCENTER LLC, Tashkent ring road, Bunyodobod MFY, 54D\nТаможенный пост: Sergeli TIF\nПартия A (инвойс XGHRXS-2026-701-A от 09.11.2026, автовоз 鲁RY3099 / прицеп 鲁RES56挂, CMR KBB250384 от 25.11.2026): 5 ед. ($74 500)\nПартия B (инвойс XGHRXS-2026-701-B от 09.11.2026, автовоз 鲁RQ8935 / прицеп 鲁R718R挂, CMR KBB250382 от 25.11.2026): 5 ед. ($74 500)\nОстаток по контракту: 4 ед. (ожидают отгрузки и VIN-лист)."
+  },
+  {
+    "id": "c-hkcar260929-2",
+    "contractNo": "HKCAR260929-2",
+    "brand": "Dongfeng",
+    "model": "Aeolus L7 EV 530 (DFM6473M5FBBEV, 135 кВт, 530 км)",
+    "totalQty": 50,
+    "arrivedQty": 0,
+    "logisticsCompany": "Khorgos Honger",
+    "eta": "Инвойсы 20.10.2026 (Хоргос) → 27 авто ТКАД 54D / 23 авто Сырдарья",
+    "status": "В пути",
+    "colors": "Чёрный (黑) — 20 ед., Чёрно-белый (黑/白) — 30 ед.",
+    "notes": "Продавец: CHINA AUTOMOTIVE ROVER CO., LIMITED (Гонконг) | Отправитель: Xinjiang Dongqi Trading Co., Ltd. | Покупатель: AUTOCENTER LLC\nДата контракта: 29.09.2026 | Сумма: $645 000 ($12 900/ед., FCA Хоргос)\nВсе 50 авто распределены по 6 автовозам (инвойсы от 20.10.2026):\n• DQSMPV-26230A — автовоз 鄂ABQ911 (9 ед., $116 100) → ТКАД 54D\n• DQSMPV-26230B — автовоз 鄂ABQ971 (9 ед., $116 100) → ТКАД 54D\n• DQSMPV-26230C — автовоз 鄂ABQ927 (9 ед., $116 100) → ТКАД 54D\n• DQSMPV-26230D — автовоз 鄂ABQ966 (9 ед., $116 100) → Сырдарья\n• DQSMPV-26230E — автовоз 鄂ABQ999 (9 ед., $116 100) → Сырдарья\n• DQSMPV-26230F — автовоз 吉ARF981 (5 ед., $64 500) → Сырдарья"
   }
 ];
 
@@ -1101,6 +1117,706 @@
     "cmr": "鲁RQ8935 / CMR KBB250382",
     "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
     "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-31",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B96XTG568137",
+    "engineNo": "DEV222T707987770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-32",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B961TG568186",
+    "engineNo": "DEV222T611347770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-33",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B962TG568066",
+    "engineNo": "DEV222T705180770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-34",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B967TG568192",
+    "engineNo": "DEV222T702632770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-35",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B965TG568143",
+    "engineNo": "DEV222T706579770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-36",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B965TG568014",
+    "engineNo": "DEV222T611145770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-37",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B963TG567444",
+    "engineNo": "DEV222T715489770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-38",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B964TG567453",
+    "engineNo": "DEV222T702659770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-39",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230A",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B968TG567651",
+    "engineNo": "DEV222T611609770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ911",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-40",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B964TG568229",
+    "engineNo": "DEV222T705119770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-41",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B962TG568083",
+    "engineNo": "DEV222T610564770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-42",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B968TG568086",
+    "engineNo": "DEV222T715299770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-43",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B966TG568071",
+    "engineNo": "DEV222T611449770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-44",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B966TG568135",
+    "engineNo": "DEV222T702636770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-45",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B961TG568138",
+    "engineNo": "DEV222T705199770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-46",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B964TG568084",
+    "engineNo": "DEV222T611134770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-47",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG568082",
+    "engineNo": "DEV222T611500770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-48",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230B",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B966TG568085",
+    "engineNo": "DEV222T706577770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ971",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-49",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B967TG568189",
+    "engineNo": "DEV222T705146770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-50",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B965TG568191",
+    "engineNo": "DEV222T611165770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-51",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B968TG568069",
+    "engineNo": "DEV222T610581770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-52",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B961TG568141",
+    "engineNo": "DEV222T707803770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-53",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B966TG568183",
+    "engineNo": "DEV222T706645770017",
+    "color": "Чёрный (黑)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-54",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B967TG567463",
+    "engineNo": "DEV222T615175770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-55",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B961TG567457",
+    "engineNo": "DEV222T705116770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-56",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B962TG567807",
+    "engineNo": "DEV222T707957770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-57",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230C",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B969TG567304",
+    "engineNo": "DEV222T508165770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ927",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-58",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567305",
+    "engineNo": "DEV222T405048770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-59",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B966TG567468",
+    "engineNo": "DEV222T611606770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-60",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B968TG567648",
+    "engineNo": "DEV222T707988770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-61",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B969TG567450",
+    "engineNo": "DEV222T705015770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-62",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B961TG567653",
+    "engineNo": "DEV222T601138770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-63",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567465",
+    "engineNo": "DEV222T615115770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-64",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B96XTG567473",
+    "engineNo": "DEV222T707800770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-65",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B969TG567657",
+    "engineNo": "DEV222T705184770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-66",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230D",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B962TG567306",
+    "engineNo": "DEV222T702668770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ966",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-67",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B967TG567303",
+    "engineNo": "DEV222T706696770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-68",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B96XTG567456",
+    "engineNo": "DEV222T705037770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-69",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B969TG567805",
+    "engineNo": "DEV222T715553770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-70",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B962TG567449",
+    "engineNo": "DEV222T702683770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-71",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567448",
+    "engineNo": "DEV222T702618770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-72",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B969TG567318",
+    "engineNo": "DEV222T702647770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-73",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567806",
+    "engineNo": "DEV222T715270770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-74",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B964TG567307",
+    "engineNo": "DEV222T705011770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-75",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230E",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567479",
+    "engineNo": "DEV222T707984770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "鄂ABQ999",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-76",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230F",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B968TG567472",
+    "engineNo": "DEV222T706518770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ARF981",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-77",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230F",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B965TG567302",
+    "engineNo": "DEV222T705043770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ARF981",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-78",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230F",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B965TG567462",
+    "engineNo": "DEV222T615116770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ARF981",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-79",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230F",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B960TG567658",
+    "engineNo": "DEV222T702691770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ARF981",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-80",
+    "contractNo": "HKCAR260929-2",
+    "invoice": "DQSMPV-26230F",
+    "model": "Dongfeng L7 EV 530",
+    "vin": "LDP45B967TG567477",
+    "engineNo": "DEV222T705093770017",
+    "color": "Чёрно-белый (黑/白)",
+    "cmr": "吉ARF981",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "20.10.2026 (В пути)",
     "defect": "",
     "defectCost": 0
   }
@@ -1612,6 +2328,16 @@
                   '</button>' +
                 '</div>' +
               '</td>' +
+              '<td class="py-3 px-4 text-xs max-w-[220px]">' +
+                (function () {
+                  const hasDef = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
+                  if (!hasDef) {
+                    return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Без дефектов</span>';
+                  }
+                  const costStr = Number(v.defectCost) > 0 ? ('<div class="font-bold text-rose-700 mt-0.5">$' + Number(v.defectCost).toLocaleString('ru-RU') + '</div>') : '';
+                  return '<div class="text-rose-700 font-medium leading-snug">' + escapeHtml(v.defect || 'Зафиксирован дефект') + '</div>' + costStr;
+                })() +
+              '</td>' +
               '<td class="py-3 px-4 whitespace-nowrap">' +
                 '<div class="flex items-center gap-1.5">' +
                   '<span class="font-mono-code text-xs text-slate-700">' + escapeHtml(v.engineNo || '—') + '</span>' +
@@ -1627,16 +2353,6 @@
               '<td class="py-3 px-4 text-xs text-slate-700 whitespace-nowrap">' +
                 '<div>' + escapeHtml(v.warehouse || '—') + '</div>' +
                 '<div class="text-[11px] text-slate-400">' + escapeHtml(v.date || '') + '</div>' +
-              '</td>' +
-              '<td class="py-3 px-4 text-xs max-w-[220px]">' +
-                (function () {
-                  const hasDef = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
-                  if (!hasDef) {
-                    return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Без дефектов</span>';
-                  }
-                  const costStr = Number(v.defectCost) > 0 ? ('<div class="font-bold text-rose-700 mt-0.5">$' + Number(v.defectCost).toLocaleString('ru-RU') + '</div>') : '';
-                  return '<div class="text-rose-700 font-medium leading-snug">' + escapeHtml(v.defect || 'Зафиксирован дефект') + '</div>' + costStr;
-                })() +
               '</td>' +
               '<td class="py-3 px-4 text-right whitespace-nowrap">' +
                 '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Удалить запись">' +
@@ -1731,6 +2447,119 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function exportFullExcel() {
+        if (typeof XLSX === 'undefined') {
+          showToast('Библиотека Excel ещё загружается, попробуй через пару секунд');
+          return;
+        }
+        try {
+          const wb = XLSX.utils.book_new();
+
+          // Build contract lookup for logistics company
+          const contractMap = {};
+          state.contracts.forEach(function (c) {
+            contractMap[c.contractNo] = c;
+          });
+
+          // Sheet 1: Сводка
+          const totalCars = state.contracts.reduce(function (a, c) { return a + (Number(c.totalQty) || 0); }, 0);
+          const arrivedCars = state.contracts.reduce(function (a, c) { return a + (Number(c.arrivedQty) || 0); }, 0);
+          const remCars = Math.max(0, totalCars - arrivedCars);
+          const defectCars = state.vins.filter(function (v) { return Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0); }).length;
+          const defectSum = state.vins.reduce(function (a, v) { return a + (Number(v.defectCost) || 0); }, 0);
+
+          const summaryRows = [
+            ['AUTOCENTER × LUXE MOTORS — СВОДКА ПО ЗАКАЗАМ И ЛОГИСТИКЕ', ''],
+            ['Дата выгрузки', new Date().toLocaleString('ru-RU')],
+            ['', ''],
+            ['Показатель', 'Значение'],
+            ['Всего контрактов', state.contracts.length],
+            ['Всего автомобилей по контрактам', totalCars],
+            ['Прибыло автомобилей', arrivedCars],
+            ['В пути / Остаток', remCars],
+            ['Всего VIN в базе', state.vins.length],
+            ['Авто с актом дефектов', defectCars],
+            ['Общая сумма дефектов ($)', defectSum],
+            ['', ''],
+            ['Логистическая компания', 'Кол-во авто по контрактам']
+          ];
+          const byLog = {};
+          state.contracts.forEach(function (c) {
+            const k = c.logisticsCompany || 'Уточняется';
+            byLog[k] = (byLog[k] || 0) + (Number(c.totalQty) || 0);
+          });
+          Object.keys(byLog).forEach(function (k) {
+            summaryRows.push([k, byLog[k]]);
+          });
+          summaryRows.push(['', '']);
+          summaryRows.push(['Склад / Пункт разгрузки (по VIN)', 'Кол-во авто']);
+          const byWh = {};
+          state.vins.forEach(function (v) {
+            const k = v.warehouse || 'Не указан';
+            byWh[k] = (byWh[k] || 0) + 1;
+          });
+          Object.keys(byWh).forEach(function (k) {
+            summaryRows.push([k, byWh[k]]);
+          });
+
+          const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
+          wsSummary['!cols'] = [{ wch: 52 }, { wch: 24 }];
+          XLSX.utils.book_append_sheet(wb, wsSummary, 'Сводка');
+
+          // Sheet 2: Контракты
+          const contractHeaders = ['№ Контракта', 'Бренд', 'Модель и комплектация', 'Всего авто', 'Прибыло', 'Остаток', 'Логистическая компания', 'Примерная доставка (ETA)', 'Статус', 'Цвета', 'Примечания / Партии'];
+          const contractRows = [contractHeaders].concat(state.contracts.map(function (c) {
+            const tot = Number(c.totalQty) || 0;
+            const arr = Number(c.arrivedQty) || 0;
+            return [c.contractNo, c.brand, c.model, tot, arr, Math.max(0, tot - arr), c.logisticsCompany || '', c.eta || '', c.status || '', c.colors || '', c.notes || ''];
+          }));
+          const wsContracts = XLSX.utils.aoa_to_sheet(contractRows);
+          wsContracts['!cols'] = [
+            { wch: 18 }, { wch: 15 }, { wch: 42 }, { wch: 11 }, { wch: 10 }, { wch: 10 },
+            { wch: 24 }, { wch: 38 }, { wch: 16 }, { wch: 30 }, { wch: 60 }
+          ];
+          XLSX.utils.book_append_sheet(wb, wsContracts, 'Контракты');
+
+          // Sheet 3: Автомобили (VIN)
+          const vinHeaders = ['№', 'Контракт', 'Логистическая компания', 'Инвойс', 'Модель', 'VIN-номер', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад / Таможенный пост', 'Дата / Статус', 'Акт дефектов', 'Сумма дефекта ($)'];
+          const vinRows = [vinHeaders].concat(state.vins.map(function (v, idx) {
+            const c = contractMap[v.contractNo];
+            const logName = c ? (c.logisticsCompany || '') : '';
+            return [
+              idx + 1,
+              v.contractNo || '',
+              logName,
+              v.invoice || '',
+              v.model || '',
+              v.vin || '',
+              v.engineNo || '',
+              v.color || '',
+              v.cmr || '',
+              v.warehouse || '',
+              v.date || '',
+              (v.defect && v.defect.trim()) ? v.defect : 'Без дефектов',
+              Number(v.defectCost) || 0
+            ];
+          }));
+          const wsVins = XLSX.utils.aoa_to_sheet(vinRows);
+          wsVins['!cols'] = [
+            { wch: 5 }, { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 24 }, { wch: 20 },
+            { wch: 22 }, { wch: 20 }, { wch: 22 }, { wch: 46 }, { wch: 20 }, { wch: 28 }, { wch: 16 }
+          ];
+          XLSX.utils.book_append_sheet(wb, wsVins, 'Автомобили_VIN');
+
+          const today = new Date();
+          const yyyy = today.getFullYear();
+          const mm = String(today.getMonth() + 1).padStart(2, '0');
+          const dd = String(today.getDate()).padStart(2, '0');
+          const fileName = 'AutoCenter_Orders_' + yyyy + '-' + mm + '-' + dd + '.xlsx';
+          XLSX.writeFile(wb, fileName);
+          showToast('Скачан Excel-файл: ' + fileName);
+        } catch (err) {
+          showToast('Ошибка при создании Excel');
+        }
       }
 
       function csvEscape(val) {
@@ -1954,6 +2783,8 @@
         });
 
         // Export / Import
+        document.getElementById('btnHeaderExportExcel').addEventListener('click', exportFullExcel);
+        document.getElementById('btnExportFullExcel').addEventListener('click', exportFullExcel);
         document.getElementById('btnExportContractsCsv').addEventListener('click', function () {
           const header = ['Контракт', 'Бренд', 'Модель', 'Всего', 'Прибыло', 'Остаток', 'Логистика', 'ETA', 'Статус', 'Цвета', 'Примечания'];
           const rows = state.contracts.map(function (c) {
