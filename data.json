@@ -1,5 +1,5 @@
 {
-  "updatedAt": "28.11.2026 14:35",
+  "updatedAt": "30.11.2026 09:38",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -12,7 +12,7 @@
       "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
       "status": "В пути",
       "colors": "Чёрно-белый (黑/白) — 20 ед.",
-      "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nПартия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nПартия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nОстальные 10 ед.: все VIN и № двигателей внесены из сертификатов (ожидают данные по автовозам)."
+      "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nВсе 20 авто отгружены (ГТД 941920260000105447 от 21.11.2026, 5 автовозов):\n• Партия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824): 5 ед. ($64 500)\n• Партия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097): 5 ед. ($64 500)\n• Партия 1C (инвойс JSLQ-20261027-1C, автовоз 吉ARS129, CMR 573097): 2 ед. ($25 800)\n• Партия 1D (инвойс JSLQ-20261027-1D, автовоз 新F79141, CMR 573097): 4 ед. ($51 600)\n• Партия 1E (инвойс JSLQ-20261027-1E, автовоз 新F78209, CMR 573097): 4 ед. ($51 600)"
     },
     {
       "id": "c-xghrxs-2026-701",
@@ -152,122 +152,122 @@
     {
       "id": "v-11",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1D",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B966TG572718",
       "engineNo": "DEV222T904539770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-12",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1D",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B966TG572752",
       "engineNo": "DEV222T905567770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-13",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1E",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B969TG572762",
       "engineNo": "DEV222T904337770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-14",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1D",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B96XTG572785",
       "engineNo": "DEV222T900029770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-15",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1D",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B965TG572791",
       "engineNo": "DEV222T904566770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-16",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1E",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B968TG572817",
       "engineNo": "DEV222T900236770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-17",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1C",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B961TG572822",
       "engineNo": "DEV222T901785770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-18",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1C",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B963TG572837",
       "engineNo": "DEV222T707978770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-19",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1E",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B965TG572841",
       "engineNo": "DEV222T707982770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-20",
       "contractNo": "JSLQ-20261027-1",
-      "invoice": "Ожидает инвойс",
+      "invoice": "JSLQ-20261027-1E",
       "model": "Dongfeng L7 EV",
       "vin": "LDP45B969TG572843",
       "engineNo": "DEV222T904328770017",
       "color": "Чёрно-белый (黑/白)",
-      "cmr": "Ожидает автовоз",
+      "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "Выпуск 26.09.2026"
+      "date": "21.11.2026 (В пути)"
     },
     {
       "id": "v-21",
