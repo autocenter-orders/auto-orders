@@ -123,7 +123,7 @@
         <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5 sm:mt-0"></i>
         <span><strong>Обновление через чат:</strong> отправляй новые контракты, списки VIN, номера двигателей и сроки доставки прямо в чат — данные сразу появятся здесь.</span>
       </div>
-      <span id="lastUpdatedBadge" class="text-xs font-medium text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">Обновлено: 28.11.2026</span>
+      <span id="lastUpdatedBadge" class="text-xs font-medium text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">Обновлено: 30.11.2026</span>
     </div>
 
     <!-- TAB 1: OVERVIEW -->
@@ -295,10 +295,10 @@
         </div>
 
         <!-- VIN Filters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="relative lg:col-span-2">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="vinSearch" placeholder="Поиск по VIN, № двигателя, инвойсу, модели, автовозу СМР..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="text" id="vinSearch" placeholder="Поиск по VIN, двигателю, инвойсу, дефекту, автовозу..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
           <select id="filterVinContract" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Все контракты</option>
@@ -306,10 +306,18 @@
           <select id="filterVinWarehouse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Все склады / локации</option>
           </select>
+          <select id="filterVinDefect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Акт дефектов: Все</option>
+            <option value="with">Только с дефектами</option>
+            <option value="without">Без дефектов</option>
+          </select>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-slate-500">
-          <span id="vinResultCounter">Показано: 0 авто</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-3">
+            <span id="vinResultCounter">Показано: 0 авто</span>
+            <span id="vinDefectSummary" class="font-semibold text-slate-700">Акт дефектов: 0 авто ($0)</span>
+          </div>
           <span>Нажми на иконку копирования рядом с VIN или № двигателя</span>
         </div>
 
@@ -325,6 +333,7 @@
                 <th class="py-3 px-4">Цвет</th>
                 <th class="py-3 px-4">Автовоз / СМР</th>
                 <th class="py-3 px-4">Склад / Дата</th>
+                <th class="py-3 px-4">Акт дефектов</th>
                 <th class="py-3 px-4 text-right">Удалить</th>
               </tr>
             </thead>
@@ -556,7 +565,17 @@
           </div>
           <div>
             <label for="vfDate" class="block text-xs font-semibold text-slate-700 mb-1">Дата / ETA</label>
-            <input type="text" id="vfDate" placeholder="28.11.2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <input type="text" id="vfDate" placeholder="30.11.2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="vfDefect" class="block text-xs font-semibold text-slate-700 mb-1">Акт дефектов (описание)</label>
+            <input type="text" id="vfDefect" placeholder="Оставь пустым, если без дефектов" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="vfDefectCost" class="block text-xs font-semibold text-slate-700 mb-1">Сумма ($)</label>
+            <input type="number" id="vfDefectCost" min="0" step="1" placeholder="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
           </div>
         </div>
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -632,7 +651,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'auto_orders_portal_v6_eng11';
+      const STORAGE_KEY = 'auto_orders_portal_v9_defects';
 
       // Grounded initial data from user's Google Drive spreadsheets (Buyurtmalar, ЛОГИСТИКА 2026, Новая таблица)
       const INITIAL_CONTRACTS = [
@@ -647,7 +666,20 @@
     "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
     "status": "В пути",
     "colors": "Чёрно-белый (黑/白) — 20 ед.",
-    "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nПартия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nПартия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097, ГТД 941920260000105447 от 21.11.2026): 5 ед.\nОстальные 10 ед.: все VIN и № двигателей внесены из сертификатов (ожидают данные по автовозам)."
+    "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF\nВсе 20 авто отгружены (ГТД 941920260000105447 от 21.11.2026, 5 автовозов):\n• Партия 1A (инвойс JSLQ-20261027-1A, автовоз 吉ASE255, CMR 572824): 5 ед. ($64 500)\n• Партия 1B (инвойс JSLQ-20261027-1B, автовоз 吉ASG909, CMR 573097): 5 ед. ($64 500)\n• Партия 1C (инвойс JSLQ-20261027-1C, автовоз 吉ARS129, CMR 573097): 2 ед. ($25 800)\n• Партия 1D (инвойс JSLQ-20261027-1D, автовоз 新F79141, CMR 573097): 4 ед. ($51 600)\n• Партия 1E (инвойс JSLQ-20261027-1E, автовоз 新F78209, CMR 573097): 4 ед. ($51 600)"
+  },
+  {
+    "id": "c-xghrxs-2026-701",
+    "contractNo": "XGHRXS-2026-701",
+    "brand": "Changan Nevo",
+    "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)",
+    "totalQty": 14,
+    "arrivedQty": 0,
+    "logisticsCompany": "Khorgos Honger",
+    "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF",
+    "status": "В пути",
+    "colors": "Белый (White / 白) — 14 ед.",
+    "notes": "Продавец: HONG KONG HRLDA TRADING LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $208 600 ($14 900/ед., EXW Хоргос)\nАдрес разгрузки: AUTOCENTER LLC, Tashkent ring road, Bunyodobod MFY, 54D\nТаможенный пост: Sergeli TIF\nПартия A (инвойс XGHRXS-2026-701-A от 09.11.2026, автовоз 鲁RY3099 / прицеп 鲁RES56挂, CMR KBB250384 от 25.11.2026): 5 ед. ($74 500)\nПартия B (инвойс XGHRXS-2026-701-B от 09.11.2026, автовоз 鲁RQ8935 / прицеп 鲁R718R挂, CMR KBB250382 от 25.11.2026): 5 ед. ($74 500)\nОстаток по контракту: 4 ед. (ожидают отгрузки и VIN-лист)."
   }
 ];
 
@@ -662,7 +694,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASE255 / CMR 572824",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-2",
@@ -674,7 +708,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASE255 / CMR 572824",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-3",
@@ -686,7 +722,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASE255 / CMR 572824",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-4",
@@ -698,7 +736,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASE255 / CMR 572824",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-5",
@@ -710,7 +750,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASE255 / CMR 572824",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-6",
@@ -722,7 +764,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASG909 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-7",
@@ -734,7 +778,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASG909 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-8",
@@ -746,7 +792,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASG909 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-9",
@@ -758,7 +806,9 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASG909 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-10",
@@ -770,127 +820,289 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ASG909 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-11",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1D",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B966TG572718",
     "engineNo": "DEV222T904539770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F79141 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-12",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1D",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B966TG572752",
     "engineNo": "DEV222T905567770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F79141 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-13",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1E",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B969TG572762",
     "engineNo": "DEV222T904337770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F78209 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-14",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1D",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B96XTG572785",
     "engineNo": "DEV222T900029770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F79141 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-15",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1D",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B965TG572791",
     "engineNo": "DEV222T904566770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F79141 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-16",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1E",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B968TG572817",
     "engineNo": "DEV222T900236770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F78209 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-17",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1C",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B961TG572822",
     "engineNo": "DEV222T901785770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "吉ARS129 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-18",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1C",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B963TG572837",
     "engineNo": "DEV222T707978770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "吉ARS129 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-19",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1E",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B965TG572841",
     "engineNo": "DEV222T707982770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F78209 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   },
   {
     "id": "v-20",
     "contractNo": "JSLQ-20261027-1",
-    "invoice": "Ожидает инвойс",
+    "invoice": "JSLQ-20261027-1E",
     "model": "Dongfeng L7 EV",
     "vin": "LDP45B969TG572843",
     "engineNo": "DEV222T904328770017",
     "color": "Чёрно-белый (黑/白)",
-    "cmr": "Ожидает автовоз",
+    "cmr": "新F78209 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "Выпуск 26.09.2026"
+    "date": "21.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-21",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-A",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F1VB107081",
+    "engineNo": "TADABK02210",
+    "color": "Белый (白)",
+    "cmr": "鲁RY3099 / CMR KBB250384",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-22",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-A",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F4VB107124",
+    "engineNo": "TADABK02206",
+    "color": "Белый (白)",
+    "cmr": "鲁RY3099 / CMR KBB250384",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-23",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-A",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F8VB107014",
+    "engineNo": "TADABK01009",
+    "color": "Белый (白)",
+    "cmr": "鲁RY3099 / CMR KBB250384",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-24",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-A",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F7VB107117",
+    "engineNo": "TADABK01015",
+    "color": "Белый (白)",
+    "cmr": "鲁RY3099 / CMR KBB250384",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-25",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-A",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F2VB107123",
+    "engineNo": "TADABK00973",
+    "color": "Белый (白)",
+    "cmr": "鲁RY3099 / CMR KBB250384",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-26",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-B",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F9VB107121",
+    "engineNo": "TADABK02569",
+    "color": "Белый (白)",
+    "cmr": "鲁RQ8935 / CMR KBB250382",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-27",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-B",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F0VB107122",
+    "engineNo": "TADABK02573",
+    "color": "Белый (白)",
+    "cmr": "鲁RQ8935 / CMR KBB250382",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-28",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-B",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F0VB107119",
+    "engineNo": "TADABK02566",
+    "color": "Белый (白)",
+    "cmr": "鲁RQ8935 / CMR KBB250382",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-29",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-B",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F7VB107084",
+    "engineNo": "TADABK02568",
+    "color": "Белый (白)",
+    "cmr": "鲁RQ8935 / CMR KBB250382",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-30",
+    "contractNo": "XGHRXS-2026-701",
+    "invoice": "XGHRXS-2026-701-B",
+    "model": "Changan Nevo Q05 506MAX+",
+    "vin": "LS6CME0F2VB107087",
+    "engineNo": "TADABK02575",
+    "color": "Белый (白)",
+    "cmr": "鲁RQ8935 / CMR KBB250382",
+    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+    "date": "25.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
   }
 ];
 
@@ -1353,17 +1565,28 @@
         const q = (document.getElementById('vinSearch').value || '').trim().toLowerCase();
         const contractFilter = document.getElementById('filterVinContract').value;
         const warehouseFilter = document.getElementById('filterVinWarehouse').value;
+        const defectFilter = document.getElementById('filterVinDefect') ? document.getElementById('filterVinDefect').value : '';
 
         const filtered = state.vins.filter(function (v) {
           if (contractFilter && v.contractNo !== contractFilter) return false;
           if (warehouseFilter && v.warehouse !== warehouseFilter) return false;
+          const hasDefect = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
+          if (defectFilter === 'with' && !hasDefect) return false;
+          if (defectFilter === 'without' && hasDefect) return false;
           if (q) {
-            const hay = [v.contractNo, v.invoice, v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date].join(' ').toLowerCase();
+            const hay = [v.contractNo, v.invoice, v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date, v.defect, v.defectCost].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
 
+        const defectCount = filtered.filter(function (v) { return Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0); }).length;
+        const defectTotal = filtered.reduce(function (acc, v) { return acc + (Number(v.defectCost) || 0); }, 0);
+        const defectSummaryEl = document.getElementById('vinDefectSummary');
+        if (defectSummaryEl) {
+          defectSummaryEl.textContent = 'Акт дефектов: ' + defectCount + ' авто ($' + defectTotal.toLocaleString('ru-RU') + ')';
+          defectSummaryEl.className = defectCount > 0 ? 'font-semibold text-rose-600' : 'font-semibold text-emerald-700';
+        }
         counter.textContent = 'Показано: ' + filtered.length + ' из ' + state.vins.length + ' авто';
 
         if (filtered.length === 0) {
@@ -1405,6 +1628,16 @@
                 '<div>' + escapeHtml(v.warehouse || '—') + '</div>' +
                 '<div class="text-[11px] text-slate-400">' + escapeHtml(v.date || '') + '</div>' +
               '</td>' +
+              '<td class="py-3 px-4 text-xs max-w-[220px]">' +
+                (function () {
+                  const hasDef = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
+                  if (!hasDef) {
+                    return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Без дефектов</span>';
+                  }
+                  const costStr = Number(v.defectCost) > 0 ? ('<div class="font-bold text-rose-700 mt-0.5">$' + Number(v.defectCost).toLocaleString('ru-RU') + '</div>') : '';
+                  return '<div class="text-rose-700 font-medium leading-snug">' + escapeHtml(v.defect || 'Зафиксирован дефект') + '</div>' + costStr;
+                })() +
+              '</td>' +
               '<td class="py-3 px-4 text-right whitespace-nowrap">' +
                 '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Удалить запись">' +
                   '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
@@ -1432,9 +1665,10 @@
         document.getElementById('detailBrandModel').textContent = c.brand + ' — ' + c.model;
 
         const vinRowsHtml = linkedVins.length > 0
-          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Инвойс / Автовоз</th><th class="py-2 px-3">VIN</th><th class="py-2 px-3">№ двигателя</th><th class="py-2 px-3">Цвет</th></tr></thead><tbody class="divide-y divide-slate-100">' +
+          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Инвойс / Автовоз</th><th class="py-2 px-3">VIN</th><th class="py-2 px-3">№ двигателя</th><th class="py-2 px-3">Акт дефектов</th></tr></thead><tbody class="divide-y divide-slate-100">' +
             linkedVins.map(function (v) {
-              return '<tr><td class="py-2 px-3 whitespace-nowrap"><div class="font-mono-code font-semibold text-blue-700">' + escapeHtml(v.invoice || '—') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(v.cmr || '—') + '</div></td><td class="py-2 px-3 font-mono-code font-semibold">' + escapeHtml(v.vin) + '</td><td class="py-2 px-3 font-mono-code">' + escapeHtml(v.engineNo || '—') + '</td><td class="py-2 px-3">' + escapeHtml(v.color || '—') + '</td></tr>';
+              const defTxt = ((v.defect && v.defect.trim()) || Number(v.defectCost) > 0) ? ('<span class="text-rose-700 font-medium">' + escapeHtml(v.defect || 'Дефект') + (Number(v.defectCost) > 0 ? ' ($' + Number(v.defectCost).toLocaleString('ru-RU') + ')' : '') + '</span>') : '<span class="text-emerald-700">Без дефектов</span>';
+              return '<tr><td class="py-2 px-3 whitespace-nowrap"><div class="font-mono-code font-semibold text-blue-700">' + escapeHtml(v.invoice || '—') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(v.cmr || '—') + '</div></td><td class="py-2 px-3 font-mono-code font-semibold">' + escapeHtml(v.vin) + '</td><td class="py-2 px-3 font-mono-code">' + escapeHtml(v.engineNo || '—') + '</td><td class="py-2 px-3">' + defTxt + '</td></tr>';
             }).join('') +
             '</tbody></table></div>'
           : '<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3">Для этого контракта VIN-номера ещё не загружены. Отправь VIN-лист в чат или добавь во вкладке «VIN и двигатели».</div>';
@@ -1559,7 +1793,7 @@
         });
 
         // VIN filters
-        ['vinSearch', 'filterVinContract', 'filterVinWarehouse'].forEach(function (id) {
+        ['vinSearch', 'filterVinContract', 'filterVinWarehouse', 'filterVinDefect'].forEach(function (id) {
           document.getElementById(id).addEventListener('input', renderVinsTable);
           document.getElementById(id).addEventListener('change', renderVinsTable);
         });
@@ -1659,7 +1893,9 @@
             color: document.getElementById('vfColor').value.trim() || '—',
             cmr: document.getElementById('vfCmr').value.trim() || '—',
             warehouse: document.getElementById('vfWarehouse').value.trim() || 'В пути',
-            date: document.getElementById('vfDate').value.trim() || '28.11.2026'
+            date: document.getElementById('vfDate').value.trim() || '30.11.2026',
+            defect: document.getElementById('vfDefect').value.trim(),
+            defectCost: Math.max(0, Number(document.getElementById('vfDefectCost').value) || 0)
           };
           state.vins.unshift(rec);
           saveState();
@@ -1729,9 +1965,9 @@
         });
 
         document.getElementById('btnExportVinsCsv').addEventListener('click', function () {
-          const header = ['Контракт', 'Инвойс', 'Модель', 'VIN', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад', 'Дата'];
+          const header = ['Контракт', 'Инвойс', 'Модель', 'VIN', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад', 'Дата', 'Акт дефектов', 'Сумма дефекта ($)'];
           const rows = state.vins.map(function (v) {
-            return [v.contractNo, v.invoice || '', v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date].map(csvEscape).join(',');
+            return [v.contractNo, v.invoice || '', v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date, v.defect || 'Без дефектов', v.defectCost || 0].map(csvEscape).join(',');
           });
           downloadFile('vins_registry.csv', '\uFEFF' + [header.join(',')].concat(rows).join('\n'), 'text/csv;charset=utf-8;');
           showToast('Выгружен файл vins_registry.csv');

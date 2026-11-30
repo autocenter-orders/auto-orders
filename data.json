@@ -1,5 +1,5 @@
 {
-  "updatedAt": "30.11.2026 09:38",
+  "updatedAt": "30.11.2026 11:06",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -21,7 +21,7 @@
       "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)",
       "totalQty": 14,
       "arrivedQty": 0,
-      "logisticsCompany": "Khorgos Car Elephant",
+      "logisticsCompany": "Khorgos Honger",
       "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF",
       "status": "В пути",
       "colors": "Белый (White / 白) — 14 ед.",
@@ -39,7 +39,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASE255 / CMR 572824",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-2",
@@ -51,7 +53,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASE255 / CMR 572824",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-3",
@@ -63,7 +67,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASE255 / CMR 572824",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-4",
@@ -75,7 +81,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASE255 / CMR 572824",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-5",
@@ -87,7 +95,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASE255 / CMR 572824",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-6",
@@ -99,7 +109,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASG909 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-7",
@@ -111,7 +123,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASG909 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-8",
@@ -123,7 +137,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASG909 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-9",
@@ -135,7 +151,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASG909 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-10",
@@ -147,7 +165,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ASG909 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-11",
@@ -159,7 +179,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-12",
@@ -171,7 +193,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-13",
@@ -183,7 +207,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-14",
@@ -195,7 +221,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-15",
@@ -207,7 +235,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-16",
@@ -219,7 +249,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-17",
@@ -231,7 +263,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-18",
@@ -243,7 +277,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-19",
@@ -255,7 +291,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-20",
@@ -267,7 +305,9 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F78209 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)"
+      "date": "21.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-21",
@@ -279,7 +319,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-22",
@@ -291,7 +333,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-23",
@@ -303,7 +347,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-24",
@@ -315,7 +361,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-25",
@@ -327,7 +375,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-26",
@@ -339,7 +389,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-27",
@@ -351,7 +403,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-28",
@@ -363,7 +417,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-29",
@@ -375,7 +431,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     },
     {
       "id": "v-30",
@@ -387,7 +445,9 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)"
+      "date": "25.11.2026 (В пути)",
+      "defect": "",
+      "defectCost": 0
     }
   ]
 }
