@@ -1,5 +1,5 @@
 {
-  "updatedAt": "01.12.2026 11:28",
+  "updatedAt": "07.12.2026 09:38",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -7,7 +7,7 @@
       "brand": "Dongfeng",
       "model": "Aeolus L7 EV (DFM6473M5FBBEV, 135 кВт, 61.83 кВт·ч, 530 км CLTC)",
       "totalQty": 20,
-      "arrivedQty": 10,
+      "arrivedQty": 12,
       "logisticsCompany": "Khorgos Car Elephant",
       "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
       "status": "Частично прибыло",
@@ -46,7 +46,7 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
       "totalQty": 100,
-      "arrivedQty": 44,
+      "arrivedQty": 75,
       "logisticsCompany": "Khorgos Honger",
       "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
       "status": "Частично прибыло",
@@ -289,7 +289,7 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -303,7 +303,7 @@
       "color": "Чёрно-белый (黑/白)",
       "cmr": "吉ARS129 / CMR 573097",
       "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1801,7 +1801,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1815,7 +1815,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1829,7 +1829,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1843,7 +1843,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1857,7 +1857,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1871,7 +1871,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1885,7 +1885,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1899,7 +1899,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1913,7 +1913,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1927,7 +1927,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1941,7 +1941,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1955,7 +1955,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1969,7 +1969,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1983,7 +1983,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -1997,7 +1997,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2011,7 +2011,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2025,7 +2025,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2039,7 +2039,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2053,7 +2053,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2067,7 +2067,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2081,7 +2081,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2095,7 +2095,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2109,7 +2109,7 @@
       "color": "Белый (晨曦白) / Коричневый салон",
       "cmr": "新F72594/新FD269挂 / CMR ZB26023",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2123,7 +2123,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2137,7 +2137,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2151,7 +2151,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2165,7 +2165,7 @@
       "color": "Белый (晨曦白) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2179,7 +2179,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2193,7 +2193,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2207,7 +2207,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2221,7 +2221,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "29.10.2026 (В пути)",
+      "date": "07.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
