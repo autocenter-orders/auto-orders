@@ -297,7 +297,7 @@
         </div>
 
         <!-- VIN Filters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div class="relative lg:col-span-2">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input type="text" id="vinSearch" placeholder="Поиск по VIN, двигателю, инвойсу, дефекту, автовозу..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -305,8 +305,14 @@
           <select id="filterVinContract" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Все контракты</option>
           </select>
+          <select id="filterVinLocation" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Положение: Все</option>
+            <option value="Ташкент">Ташкент</option>
+            <option value="Сырдарья">Сырдарья</option>
+            <option value="В пути">В пути</option>
+          </select>
           <select id="filterVinWarehouse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">Все склады / локации</option>
+            <option value="">Все склады / посты</option>
           </select>
           <select id="filterVinDefect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Акт дефектов: Все</option>
@@ -316,8 +322,9 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <div class="flex items-center gap-3">
-            <span id="vinResultCounter">Показано: 0 авто</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="vinResultCounter" class="font-medium text-slate-700">Показано: 0 авто</span>
+            <span id="vinLocationSummary" class="flex flex-wrap items-center gap-1.5"></span>
             <span id="vinDefectSummary" class="font-semibold text-slate-700">Акт дефектов: 0 авто ($0)</span>
           </div>
           <span>Нажми на иконку копирования рядом с VIN или № двигателя</span>
@@ -331,6 +338,7 @@
                 <th class="py-3 px-4">Контракт / Инвойс</th>
                 <th class="py-3 px-4">Модель</th>
                 <th class="py-3 px-4">VIN-номер</th>
+                <th class="py-3 px-4">Положение</th>
                 <th class="py-3 px-4">Акт дефектов</th>
                 <th class="py-3 px-4">Номер двигателя</th>
                 <th class="py-3 px-4">Цвет</th>
@@ -654,7 +662,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'auto_orders_portal_v15_arrivals_100';
+      const STORAGE_KEY = 'auto_orders_portal_v18_l8_40';
 
       // Grounded initial data from user's Google Drive spreadsheets (Buyurtmalar, ЛОГИСТИКА 2026, Новая таблица)
       const INITIAL_CONTRACTS = [
@@ -664,7 +672,7 @@
     "brand": "Dongfeng",
     "model": "Aeolus L7 EV (DFM6473M5FBBEV, 135 кВт, 61.83 кВт·ч, 530 км CLTC)",
     "totalQty": 20,
-    "arrivedQty": 10,
+    "arrivedQty": 12,
     "logisticsCompany": "Khorgos Car Elephant",
     "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
     "status": "Частично прибыло",
@@ -703,12 +711,25 @@
     "brand": "Dongfeng eπ",
     "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
     "totalQty": 100,
-    "arrivedQty": 40,
+    "arrivedQty": 75,
     "logisticsCompany": "Khorgos Honger",
     "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
     "status": "Частично прибыло",
     "colors": "Белый (晨曦白) / Чёрный салон — 41 ед.; Чёрный (夜影黑) / Чёрный салон — 33 ед.; Белый (晨曦白) / Коричневый салон — 14 ед.; Чёрный (夜影黑) / Коричневый салон — 12 ед.",
     "notes": "Продавец: NINGBO HENG HAN IMPORT AND EXPORT CO., LTD. (Китай/Гонконг) | Покупатель: ООО «AUTOCENTER»\nДата контракта: 20.08.2026 | Сумма контракта: $2 238 000 (по 15 инвойсам: 100 ед. × $22 300 = $2 230 000, FOB Хоргос)\nЛогистика: Khorgos Honger | Склад выгрузки: ТКАД 54D (Sergeli TIF)\nПримечание по 2F (吉ARF981): в CMR KBB250353 указаны 5 других VIN (LDP45B96...), а в инвойсе/упаковочном HH-20260820-2F — 4 VIN (LDP45G96...); в базу внесены 4 VIN из инвойса.\nРаспределение по 15 автовозам:\n• HH-20260820-2A — автовоз 吉ATC829-吉A411W挂 / CMR ZB26013 (8 ед.  $178 400)\n• HH-20260820-2B — автовоз 鲁RW9836-鲁RDE21挂 / CMR ZB26014 (8 ед.  $178 400)\n• HH-20260820-2C — автовоз 吉ATQ338-吉A116Y挂 / CMR ZB26015 (8 ед.  $178 400)\n• HH-20260820-2D — автовоз 鲁RT9726-鲁R547Y挂 / CMR ZB26020 (8 ед.  $178 400)\n• HH-20260820-2E — автовоз 吉ARL543-吉A000L挂 / CMR ZB26022 (8 ед.  $178 400)\n• HH-20260820-2F — автовоз 吉ARF981-吉A2G56挂 / CMR KBB250353 (4 ед.  $89 200  отгр. 26.10.2026)\n• HH-20260820-2G — автовоз 鲁RP5176-鲁REX40挂 / CMR KBB250360 (8 ед.  $178 400  отгр. 29.10.2026)\n• HH-20260820-2H — автовоз 鲁RW7909-鲁RBJ80挂 / CMR KBB250358 (8 ед.  $178 400  отгр. 29.10.2026)\n• HH-20260820-2J — автовоз 新F72594/新FD269挂 / CMR ZB26023 (7 ед.  $156 100  отгр. 30.10.2026)\n• HH-20260820-2K — автовоз 鲁RV8738-鲁R6G57挂 / CMR KBB250359 (8 ед.  $178 400  отгр. 29.10.2026)\n• HH-20260820-2L — автовоз 鲁RQ8935-鲁R718R挂 / CMR KBB250383 (4 ед.  $89 200  отгр. 25.11.2026)\n• HH-20260820-2M — автовоз 鲁RY3099-鲁RES56挂 / CMR KBB250386 (3 ед.  $66 900  отгр. 25.11.2026)\n• HH-20260820-2N — автовоз 鲁RX1861-鲁RCL31挂 / CMR HRA2234948 (6 ед.  $133 800  отгр. 30.11.2026)\n• HH-20260820-2P — автовоз 鲁RR9577-鲁REU72挂 / CMR HRA2234950 (6 ед.  $133 800  отгр. 30.11.2026)\n• HH-20260820-2Q — автовоз 鲁RW9836-鲁RDE21挂 / CMR HRA2234951 (6 ед.  $133 800  отгр. 30.11.2026)"
+  },
+  {
+    "id": "c-df26pv-193uz018-l8",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "brand": "Dongfeng",
+    "model": "Aeolus L8 112plus Top (2025, PHEV)",
+    "totalQty": 40,
+    "arrivedQty": 0,
+    "logisticsCompany": "Khorgos Honger",
+    "eta": "7 автовозов (отгр. 07.12.2026, Хоргос) → план 20 Ташкент / 20 Сырдарья",
+    "status": "В пути",
+    "colors": "Серый / Белый салон — 29 ед., Серебристый / Оранжевый салон — 11 ед.",
+    "notes": "Продавец: Xinjiang Dongqi Trading Co., Ltd. | Покупатель: AUTOCENTER LLC\nКонтракт №DF26PV-193UZ018 от 21/25.04.2026 (общий контракт: 120 авто на $1 924 000, в т.ч. 60 Paladin 4WD, 20 Dongfeng Z9 4WD, 40 L8)\nТекущая отгрузка (Item 4): 40 ед. Dongfeng L8 112plus Top × $14 500 = $580 000 (FCA/FOB Хоргос)\nЛогистика: Khorgos Honger | Выгрузка: предварительно 20 авто Ташкент (ТКАД 54D) + 20 авто Сырдарья (в CMR указан ТКАД 54D)\nРаспределение по 7 автовозам:\n• DF26PV-193UZ018-A — автовоз 鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-B — автовоз 鲁RU5590-鲁RBX25挂 / CMR HRA2234956 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-C — автовоз 鲁RW5285-鲁RCV57挂 / CMR HRA2234958 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-D — автовоз 鲁RM1582-鲁RBG07挂 / CMR HRA2234960 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-E — автовоз 鲁RU2691-鲁RAT52挂 / CMR HRA2234962 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-F — автовоз 鲁RQ8935-鲁R718R挂 / CMR HRA2234964 (6 ед.  $87 000  отгр. 07.12.2026)\n• DF26PV-193UZ018-G — автовоз 鲁RM1862-鲁RCX23挂 / CMR HRA2234966 (4 ед.  $58 000  отгр. 07.12.2026)"
   }
 ];
 
@@ -947,7 +968,7 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ARS129 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -961,7 +982,7 @@
     "color": "Чёрно-белый (黑/白)",
     "cmr": "吉ARS129 / CMR 573097",
     "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-    "date": "21.11.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2403,7 +2424,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "吉ARF981-吉A2G56挂 / CMR KBB250353",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "26.10.2026 (В пути)",
+    "date": "01.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2417,7 +2438,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "吉ARF981-吉A2G56挂 / CMR KBB250353",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "26.10.2026 (В пути)",
+    "date": "01.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2431,7 +2452,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "吉ARF981-吉A2G56挂 / CMR KBB250353",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "26.10.2026 (В пути)",
+    "date": "01.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2445,7 +2466,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "吉ARF981-吉A2G56挂 / CMR KBB250353",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "26.10.2026 (В пути)",
+    "date": "01.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2459,7 +2480,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2473,7 +2494,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2487,7 +2508,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2501,7 +2522,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2515,7 +2536,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2529,7 +2550,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2543,7 +2564,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2557,7 +2578,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RP5176-鲁REX40挂 / CMR KBB250360",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2571,7 +2592,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2585,7 +2606,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2599,7 +2620,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2613,7 +2634,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2627,7 +2648,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2641,7 +2662,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2655,7 +2676,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2669,7 +2690,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2683,7 +2704,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2697,7 +2718,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2711,7 +2732,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2725,7 +2746,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2739,7 +2760,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2753,7 +2774,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2767,7 +2788,7 @@
     "color": "Белый (晨曦白) / Коричневый салон",
     "cmr": "新F72594/新FD269挂 / CMR ZB26023",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2781,7 +2802,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2795,7 +2816,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2809,7 +2830,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2823,7 +2844,7 @@
     "color": "Белый (晨曦白) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2837,7 +2858,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2851,7 +2872,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2865,7 +2886,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -2879,7 +2900,7 @@
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RV8738-鲁R6G57挂 / CMR KBB250359",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "29.10.2026 (В пути)",
+    "date": "07.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -3230,6 +3251,566 @@
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
     "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
     "date": "30.11.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-181",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G901SG435211",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-182",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G903SG435212",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-183",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G903SG435209",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-184",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G901SG435208",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-185",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G908SG435206",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-186",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-A",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G906SG435205",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-187",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG435204",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-188",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G902SG435203",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-189",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G909SG435201",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-190",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G900SG435197",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-191",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G909SG435196",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-192",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-B",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G907SG435195",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-193",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G907SG435178",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-194",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G905SG435177",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-195",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G906SG434507",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-196",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG434506",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-197",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G908SG432273",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-198",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-C",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G902SG432270",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-199",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G900SG432171",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-200",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G909SG432170",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-201",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G905SG432165",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-202",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G903SG432150",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-203",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G905SG432148",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-204",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-D",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G90XSG432145",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-205",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG429984",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-206",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG428723",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-207",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG431153",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-208",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G908SG435769",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-209",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G909SG435764",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-210",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-E",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G90XSG428452",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-211",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G905SG432201",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-212",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G903SG432200",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-213",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G906SG428075",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-214",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG432187",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-215",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G904SG427071",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-216",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-F",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G908SG432192",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-217",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-G",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G909SG430001",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-218",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-G",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G905SG439525",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-219",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-G",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G908SG430006",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
+    "defect": "",
+    "defectCost": 0
+  },
+  {
+    "id": "v-220",
+    "contractNo": "DF26PV-193UZ018 (L8)",
+    "invoice": "DF26PV-193UZ018-G",
+    "model": "Dongfeng Aeolus L8 112plus Top (2025)",
+    "vin": "LDP45G903SG432178",
+    "engineNo": "— (нет сертификата)",
+    "color": "Серый/Белый или Серебристый/Оранжевый (уточнить по 合格证)",
+    "cmr": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966",
+    "warehouse": "ТКАД 54D / Сырдарья (план 20+20; по CMR — ТКАД 54D)",
+    "date": "07.12.2026 (В пути)",
     "defect": "",
     "defectCost": 0
   }
@@ -3685,6 +4266,28 @@
         }).join('');
       }
 
+      
+      function getVinLocationInfo(v) {
+        const dt = (v.date || '').toLowerCase();
+        const isArrived = dt.indexOf('прибыло') !== -1;
+        if (!isArrived) {
+          return { label: 'В пути', arrived: false, badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' };
+        }
+        const wh = (v.warehouse || '').toLowerCase();
+        if (wh.indexOf('ткад') !== -1 || wh.indexOf('tkad') !== -1 || wh.indexOf('ташкент') !== -1 || wh.indexOf('tashkent') !== -1 || wh.indexOf('sergeli') !== -1) {
+          return { label: 'Ташкент', arrived: true, badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+        if (wh.indexOf('гулистан') !== -1 || wh.indexOf('gulistan') !== -1 || wh.indexOf('сырдарь') !== -1 || wh.indexOf('сирдарь') !== -1 || wh.indexOf('syrdarya') !== -1) {
+          return { label: 'Сырдарья', arrived: true, badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' };
+        }
+        return { label: 'Прибыло', arrived: true, badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      }
+
+      function renderLocBadge(v) {
+        const info = getVinLocationInfo(v);
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ' + info.badgeClass + '">' + escapeHtml(info.label) + '</span>';
+      }
+
       function renderVinsTable() {
         const tbody = document.getElementById('vinsTableBody');
         const emptyEl = document.getElementById('vinsEmptyState');
@@ -3693,21 +4296,35 @@
 
         const q = (document.getElementById('vinSearch').value || '').trim().toLowerCase();
         const contractFilter = document.getElementById('filterVinContract').value;
+        const locFilter = document.getElementById('filterVinLocation') ? document.getElementById('filterVinLocation').value : '';
         const warehouseFilter = document.getElementById('filterVinWarehouse').value;
         const defectFilter = document.getElementById('filterVinDefect') ? document.getElementById('filterVinDefect').value : '';
 
         const filtered = state.vins.filter(function (v) {
           if (contractFilter && v.contractNo !== contractFilter) return false;
+          const loc = getVinLocationInfo(v).label;
+          if (locFilter && loc !== locFilter) return false;
           if (warehouseFilter && v.warehouse !== warehouseFilter) return false;
           const hasDefect = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
           if (defectFilter === 'with' && !hasDefect) return false;
           if (defectFilter === 'without' && hasDefect) return false;
           if (q) {
-            const hay = [v.contractNo, v.invoice, v.model, v.vin, v.engineNo, v.color, v.cmr, v.warehouse, v.date, v.defect, v.defectCost].join(' ').toLowerCase();
+            const hay = [v.contractNo, v.invoice, v.model, v.vin, loc, v.engineNo, v.color, v.cmr, v.warehouse, v.date, v.defect, v.defectCost].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
+
+        const tashCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'Ташкент'; }).length;
+        const syrCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'Сырдарья'; }).length;
+        const transitCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'В пути'; }).length;
+        const locSumEl = document.getElementById('vinLocationSummary');
+        if (locSumEl) {
+          locSumEl.innerHTML =
+            '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Ташкент: ' + tashCnt + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Сырдарья: ' + syrCnt + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">В пути: ' + transitCnt + '</span>';
+        }
 
         const defectCount = filtered.filter(function (v) { return Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0); }).length;
         const defectTotal = filtered.reduce(function (acc, v) { return acc + (Number(v.defectCost) || 0); }, 0);
@@ -3741,6 +4358,7 @@
                   '</button>' +
                 '</div>' +
               '</td>' +
+              '<td class="py-3 px-4 whitespace-nowrap">' + renderLocBadge(v) + '</td>' +
               '<td class="py-3 px-4 text-xs max-w-[220px]">' +
                 (function () {
                   const hasDef = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
@@ -3793,11 +4411,94 @@
         document.getElementById('detailContractNo').textContent = c.contractNo;
         document.getElementById('detailBrandModel').textContent = c.brand + ' — ' + c.model;
 
+        const noteLines = (c.notes || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+        const metaRows = [];
+        const extraBullets = [];
+        noteLines.forEach(function (line) {
+          if (line.startsWith('•') || line.startsWith('-')) {
+            extraBullets.push(line.replace(/^[•-]\s*/, ''));
+            return;
+          }
+          if (line.endsWith(':') && linkedVins.length > 0) return;
+          const parts = line.split('|').map(function (p) { return p.trim(); }).filter(Boolean);
+          parts.forEach(function (p) {
+            const colonIdx = p.indexOf(':');
+            if (colonIdx > 0 && colonIdx < 45) {
+              metaRows.push([p.slice(0, colonIdx).trim(), p.slice(colonIdx + 1).trim()]);
+            } else {
+              metaRows.push(['Примечание', p]);
+            }
+          });
+        });
+
+        const passportRows = [
+          ['Логистическая компания', c.logisticsCompany || 'Уточняется'],
+          ['Примерная доставка (ETA)', c.eta || '—'],
+          ['Цвета (кузов / салон)', c.colors || '—']
+        ].concat(metaRows);
+
+        const passportTableHtml =
+          '<div class="border border-slate-200 rounded-xl overflow-hidden bg-white">' +
+            '<table class="w-full text-left text-xs">' +
+              '<thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3 w-1/3">Параметр</th><th class="py-2 px-3">Значение</th></tr></thead>' +
+              '<tbody class="divide-y divide-slate-100">' +
+                passportRows.map(function (row) {
+                  return '<tr><td class="py-2 px-3 font-medium text-slate-500 align-top">' + escapeHtml(row[0]) + '</td><td class="py-2 px-3 text-slate-900 font-medium">' + escapeHtml(row[1]) + '</td></tr>';
+                }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
+
+        const batchMap = {};
+        const batchOrder = [];
+        linkedVins.forEach(function (v) {
+          const invKey = v.invoice || 'Без инвойса';
+          if (!batchMap[invKey]) {
+            batchMap[invKey] = { invoice: invKey, cmr: v.cmr || '—', vins: [], tash: 0, syr: 0, transit: 0, sampleDate: v.date || '' };
+            batchOrder.push(invKey);
+          }
+          batchMap[invKey].vins.push(v);
+          const loc = getVinLocationInfo(v).label;
+          if (loc === 'Ташкент') batchMap[invKey].tash++;
+          else if (loc === 'Сырдарья') batchMap[invKey].syr++;
+          else batchMap[invKey].transit++;
+        });
+
+        const batchesTableHtml = batchOrder.length > 0
+          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto bg-white">' +
+              '<table class="w-full text-left text-xs">' +
+                '<thead class="bg-slate-50 border-b border-slate-200 text-slate-500">' +
+                  '<tr><th class="py-2 px-3">Партия / Инвойс</th><th class="py-2 px-3">Автовоз / CMR</th><th class="py-2 px-3 text-right">Кол-во</th><th class="py-2 px-3">Положение</th><th class="py-2 px-3">Дата / Статус</th></tr>' +
+                '</thead>' +
+                '<tbody class="divide-y divide-slate-100">' +
+                  batchOrder.map(function (k) {
+                    const b = batchMap[k];
+                    const locBadges = [];
+                    if (b.tash > 0) locBadges.push('<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ташкент (' + b.tash + ')</span>');
+                    if (b.syr > 0) locBadges.push('<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">Сырдарья (' + b.syr + ')</span>');
+                    if (b.transit > 0) locBadges.push('<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">В пути (' + b.transit + ')</span>');
+                    return '<tr>' +
+                      '<td class="py-2 px-3 font-mono-code font-semibold text-blue-700 whitespace-nowrap">' + escapeHtml(b.invoice) + '</td>' +
+                      '<td class="py-2 px-3 text-slate-700 whitespace-nowrap">' + escapeHtml(b.cmr) + '</td>' +
+                      '<td class="py-2 px-3 text-right font-bold text-slate-900 whitespace-nowrap">' + b.vins.length + ' ед.</td>' +
+                      '<td class="py-2 px-3 whitespace-nowrap"><div class="flex flex-wrap gap-1">' + locBadges.join('') + '</div></td>' +
+                      '<td class="py-2 px-3 text-slate-500 whitespace-nowrap">' + escapeHtml(b.sampleDate || '—') + '</td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>'
+          : (extraBullets.length > 0
+              ? '<div class="border border-slate-200 rounded-xl overflow-hidden bg-white"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Партии и отгрузки</th></tr></thead><tbody class="divide-y divide-slate-100">' +
+                extraBullets.map(function (b) { return '<tr><td class="py-2 px-3 text-slate-800">' + escapeHtml(b) + '</td></tr>'; }).join('') +
+                '</tbody></table></div>'
+              : '');
+
         const vinRowsHtml = linkedVins.length > 0
-          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Инвойс / Автовоз</th><th class="py-2 px-3">VIN</th><th class="py-2 px-3">№ двигателя</th><th class="py-2 px-3">Акт дефектов</th></tr></thead><tbody class="divide-y divide-slate-100">' +
+          ? '<div class="border border-slate-200 rounded-xl overflow-x-auto bg-white"><table class="w-full text-left text-xs"><thead class="bg-slate-50 border-b border-slate-200 text-slate-500"><tr><th class="py-2 px-3">Инвойс / Автовоз</th><th class="py-2 px-3">VIN</th><th class="py-2 px-3">Положение</th><th class="py-2 px-3">№ двигателя</th><th class="py-2 px-3">Акт дефектов</th></tr></thead><tbody class="divide-y divide-slate-100">' +
             linkedVins.map(function (v) {
               const defTxt = ((v.defect && v.defect.trim()) || Number(v.defectCost) > 0) ? ('<span class="text-rose-700 font-medium">' + escapeHtml(v.defect || 'Дефект') + (Number(v.defectCost) > 0 ? ' ($' + Number(v.defectCost).toLocaleString('ru-RU') + ')' : '') + '</span>') : '<span class="text-emerald-700">Без дефектов</span>';
-              return '<tr><td class="py-2 px-3 whitespace-nowrap"><div class="font-mono-code font-semibold text-blue-700">' + escapeHtml(v.invoice || '—') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(v.cmr || '—') + '</div></td><td class="py-2 px-3 font-mono-code font-semibold">' + escapeHtml(v.vin) + '</td><td class="py-2 px-3 font-mono-code">' + escapeHtml(v.engineNo || '—') + '</td><td class="py-2 px-3">' + defTxt + '</td></tr>';
+              return '<tr><td class="py-2 px-3 whitespace-nowrap"><div class="font-mono-code font-semibold text-blue-700">' + escapeHtml(v.invoice || '—') + '</div><div class="text-[11px] text-slate-500">' + escapeHtml(v.cmr || '—') + '</div></td><td class="py-2 px-3 font-mono-code font-semibold whitespace-nowrap">' + escapeHtml(v.vin) + '</td><td class="py-2 px-3 whitespace-nowrap">' + renderLocBadge(v) + '</td><td class="py-2 px-3 font-mono-code whitespace-nowrap">' + escapeHtml(v.engineNo || '—') + '</td><td class="py-2 px-3">' + defTxt + '</td></tr>';
             }).join('') +
             '</tbody></table></div>'
           : '<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3">Для этого контракта VIN-номера ещё не загружены. Отправь VIN-лист в чат или добавь во вкладке «VIN и двигатели».</div>';
@@ -3809,12 +4510,16 @@
             '<div class="bg-amber-50 rounded-xl p-3 border border-amber-200"><div class="text-[11px] text-amber-700">Остаток</div><div class="text-xl font-bold text-amber-700">' + rem + '</div></div>' +
             '<div class="bg-blue-50 rounded-xl p-3 border border-blue-200"><div class="text-[11px] text-blue-700">Выполнено</div><div class="text-xl font-bold text-blue-700">' + pct + '%</div></div>' +
           '</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 rounded-xl p-4 border border-slate-200">' +
-            '<div><div class="text-xs text-slate-500">Логистическая компания</div><div class="font-semibold text-slate-900 mt-0.5">' + escapeHtml(c.logisticsCompany || 'Уточняется') + '</div></div>' +
-            '<div><div class="text-xs text-slate-500">Примерное время доставки (ETA)</div><div class="font-semibold text-slate-900 mt-0.5">' + escapeHtml(c.eta || '—') + '</div></div>' +
-            '<div class="sm:col-span-2"><div class="text-xs text-slate-500">Цвета (кузов / салон)</div><div class="text-slate-800 mt-0.5">' + escapeHtml(c.colors || '—') + '</div></div>' +
-            '<div class="sm:col-span-2"><div class="text-xs text-slate-500">Партии, документы и примечания</div><div class="text-slate-800 mt-0.5 whitespace-pre-line">' + escapeHtml(c.notes || '—') + '</div></div>' +
+          '<div class="space-y-2">' +
+            '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Паспорт контракта</h4>' +
+            passportTableHtml +
           '</div>' +
+          (batchesTableHtml ? (
+            '<div class="space-y-2">' +
+              '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Партии и отгрузки (' + batchOrder.length + ')</h4>' +
+              batchesTableHtml +
+            '</div>'
+          ) : '') +
           '<div class="space-y-2">' +
             '<div class="flex items-center justify-between">' +
               '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Привязанные VIN-номера (' + linkedVins.length + ')</h4>' +
@@ -3936,7 +4641,7 @@
           XLSX.utils.book_append_sheet(wb, wsContracts, 'Контракты');
 
           // Sheet 3: Автомобили (VIN)
-          const vinHeaders = ['№', 'Контракт', 'Логистическая компания', 'Инвойс', 'Модель', 'VIN-номер', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад / Таможенный пост', 'Дата / Статус', 'Акт дефектов', 'Сумма дефекта ($)'];
+          const vinHeaders = ['№', 'Контракт', 'Логистическая компания', 'Инвойс', 'Модель', 'VIN-номер', 'Текущее положение', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад / Таможенный пост', 'Дата / Статус', 'Акт дефектов', 'Сумма дефекта ($)'];
           const vinRows = [vinHeaders].concat(state.vins.map(function (v, idx) {
             const c = contractMap[v.contractNo];
             const logName = c ? (c.logisticsCompany || '') : '';
@@ -3947,6 +4652,7 @@
               v.invoice || '',
               v.model || '',
               v.vin || '',
+              getVinLocationInfo(v).label,
               v.engineNo || '',
               v.color || '',
               v.cmr || '',
@@ -4035,7 +4741,7 @@
         });
 
         // VIN filters
-        ['vinSearch', 'filterVinContract', 'filterVinWarehouse', 'filterVinDefect'].forEach(function (id) {
+        ['vinSearch', 'filterVinContract', 'filterVinLocation', 'filterVinWarehouse', 'filterVinDefect'].forEach(function (id) {
           document.getElementById(id).addEventListener('input', renderVinsTable);
           document.getElementById(id).addEventListener('change', renderVinsTable);
         });
