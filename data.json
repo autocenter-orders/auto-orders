@@ -1,5 +1,5 @@
 {
-  "updatedAt": "12.12.2026 11:11",
+  "updatedAt": "12.12.2026 12:18",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -86,7 +86,7 @@
       "model": "E-QM5 500KM",
       "totalQty": 40,
       "arrivedQty": 0,
-      "logisticsCompany": "Khorgos Kaibo",
+      "logisticsCompany": "Khorgos Honger",
       "eta": "5 автовозов (отгр. 18.11.2026, Хоргос) → ТКАД 54D",
       "status": "В пути",
       "colors": "Чёрный (黑色/Black) — 40 ед.",
