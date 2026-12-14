@@ -1,5 +1,5 @@
 {
-  "updatedAt": "14.12.2026 11:23",
+  "updatedAt": "14.12.2026 11:27",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -20,10 +20,10 @@
       "brand": "Changan Nevo",
       "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)",
       "totalQty": 14,
-      "arrivedQty": 0,
+      "arrivedQty": 5,
       "logisticsCompany": "Khorgos Honger",
       "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF",
-      "status": "В пути",
+      "status": "Частично прибыло",
       "colors": "Белый (White / 白) — 14 ед.",
       "notes": "Продавец: HONG KONG HRLDA TRADING LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $208 600 ($14 900/ед., EXW Хоргос)\nАдрес разгрузки: AUTOCENTER LLC, Tashkent ring road, Bunyodobod MFY, 54D | Пост: Sergeli TIF\nОстаток по контракту: 4 ед. (ожидают отгрузки и VIN-лист)."
     },
@@ -46,7 +46,7 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
       "totalQty": 100,
-      "arrivedQty": 75,
+      "arrivedQty": 79,
       "logisticsCompany": "Khorgos Honger",
       "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
       "status": "Частично прибыло",
@@ -72,10 +72,10 @@
       "brand": "Dongfeng",
       "model": "Fengxing T5 (Forthing T5)",
       "totalQty": 60,
-      "arrivedQty": 0,
+      "arrivedQty": 3,
       "logisticsCompany": "Khorgos Honger",
       "eta": "10 автовозов (30.11–07.12.2026, Хоргос) → ТКАД 54D",
-      "status": "В пути",
+      "status": "Частично прибыло",
       "colors": "Белый — 30, Зелёный — 15, Серый — 10 (по 55 серт.; 5 ед. уточняются)",
       "notes": "Продавец: Ningbo Yijin Import and Export Trade Co., Ltd (Китай) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $762 000 ($12 700/ед., FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nОтгружено по 10 инвойсам (A–K): 32 ед. ($406 400) | В базе: 60 из 60 VIN (сертификаты: 55 ед.)"
     },
@@ -85,10 +85,10 @@
       "brand": "Hongqi",
       "model": "E-QM5 500KM",
       "totalQty": 40,
-      "arrivedQty": 0,
+      "arrivedQty": 40,
       "logisticsCompany": "Khorgos Honger",
       "eta": "5 автовозов (отгр. 18.11.2026, Хоргос) → ТКАД 54D",
-      "status": "В пути",
+      "status": "Прибыло",
       "colors": "Чёрный (黑色/Black) — 40 ед.",
       "notes": "Продавец: Yingkou Jinshiqi Automobile Rental Co., Ltd | Покупатель: AUTOCENTER LLC\nДата контракта: 17.10.2026 | Сумма: $472 000 ($11 800/ед., FCA/FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nПеревозчик по CMR: 霍尔果斯市凯博国际货运代理有限公司 (5 автовозов по 8 ед., $94 400 каждый)"
     }
@@ -454,7 +454,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -468,7 +468,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -482,7 +482,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -496,7 +496,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -510,7 +510,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935 / CMR KBB250382",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2273,8 +2273,8 @@
       "engineNo": "T0711357",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR KBB250383",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2287,8 +2287,8 @@
       "engineNo": "T0721951",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR KBB250383",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2301,8 +2301,8 @@
       "engineNo": "T0711386",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR KBB250383",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2315,8 +2315,8 @@
       "engineNo": "T0719182",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR KBB250383",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3520,7 +3520,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "07.12.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3534,7 +3534,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "07.12.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3548,7 +3548,7 @@
       "color": "Зелёный (绿)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "07.12.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3968,7 +3968,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3982,7 +3982,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3996,7 +3996,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4010,7 +4010,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4024,7 +4024,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4038,7 +4038,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4052,7 +4052,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4066,7 +4066,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU2691-鲁RAT52挂 / CMR THW26110801",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4080,7 +4080,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4094,7 +4094,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4108,7 +4108,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4122,7 +4122,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4136,7 +4136,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4150,7 +4150,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4164,7 +4164,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4178,7 +4178,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1582-鲁RBG07挂 / CMR THW26110802",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4192,7 +4192,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4206,7 +4206,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4220,7 +4220,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4234,7 +4234,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4248,7 +4248,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4262,7 +4262,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4276,7 +4276,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4290,7 +4290,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RM1862-鲁RCX23挂 / CMR THW26110803",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4304,7 +4304,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4318,7 +4318,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4332,7 +4332,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4346,7 +4346,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4360,7 +4360,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4374,7 +4374,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4388,7 +4388,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4402,7 +4402,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RU5590-鲁RBX25挂 / CMR THW26110804",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4416,7 +4416,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4430,7 +4430,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4444,7 +4444,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4458,7 +4458,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4472,7 +4472,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4486,7 +4486,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4500,7 +4500,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -4514,7 +4514,7 @@
       "color": "Чёрный (黑色)",
       "cmr": "鲁RW5285-鲁RCV57挂 / CMR THW26110805",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "18.11.2026 (В пути)",
+      "date": "14.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
