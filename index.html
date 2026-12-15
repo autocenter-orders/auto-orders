@@ -87,6 +87,8 @@
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
           <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
+          <button type="button" id="btnManualSave" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Сохранить все изменения в браузере"><i data-lucide="save" class="w-4 h-4"></i><span class="hidden lg:inline">Сохранить</span></button>
+          <button type="button" id="btnQuickExportJson" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать data.json со всеми правками"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden lg:inline">data.json</span></button>
           <button type="button" id="btnQuickAddOrder" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Новый заказ</span>
@@ -343,11 +345,14 @@
       <div id="vinBulkBar" class="hidden bg-slate-900 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="text-xs font-semibold">Выбрано VIN: <span id="vinBulkCount" class="text-emerald-400 font-bold">0</span></div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="bulkSetVinStatus('Ташкент')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">Прибыло: Ташкент</button>
-          <button type="button" onclick="bulkSetVinStatus('Сырдарья')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">Прибыло: Сырдарья</button>
-          <button type="button" onclick="bulkSetVinStatus('В пути')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-semibold transition">Отметить: В пути</button>
-          <button type="button" onclick="bulkSetVinCmr()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">Указать автовоз / CMR</button>
-          <button type="button" onclick="selectedVinIds.clear(); renderVinsTable();" class="px-2 py-1 text-xs text-slate-300 hover:text-white">Снять выделение</button>
+          <button type="button" id="btnBulkTashkent" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">Прибыло: Ташкент</button>
+          <button type="button" id="btnBulkSyrdarya" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">Прибыло: Сырдарья</button>
+          <button type="button" id="btnBulkTransit" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-semibold transition">Отметить: В пути</button>
+          <div class="flex items-center gap-1">
+            <input type="text" id="bulkCmrInput" placeholder="Автовоз / CMR" class="w-32 px-2 py-1 rounded-lg text-xs text-slate-900 bg-white outline-none" />
+            <button type="button" id="btnBulkCmrApply" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">Применить CMR</button>
+          </div>
+          <button type="button" id="btnBulkClear" class="px-2 py-1 text-xs text-slate-300 hover:text-white">Снять выделение</button>
         </div>
       </div>
       <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
@@ -444,6 +449,7 @@
             </div>
           </div>
 
+          <div class="flex items-center gap-2"><input type="file" id="importJsonFile" accept=".json,application/json" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" /></div>
           <textarea id="importJsonInput" rows="6" placeholder='{"contracts": [...], "vins": [...]}' class="w-full p-3 text-xs font-mono-code border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -747,7 +753,7 @@
             state.contracts = remote.contracts;
             state.vins = remote.vins;
             if (Array.isArray(remote.logisticsPayments)) state.logisticsPayments = remote.logisticsPayments;
-            saveState();
+            saveState(true);
             renderAll();
             if (badge && remote.updatedAt) {
               badge.textContent = 'Обновлено: ' + remote.updatedAt;
@@ -760,6 +766,7 @@
       }
 
       function loadState() {
+        let hasLocalEdits = false;
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
@@ -767,31 +774,57 @@
             if (Array.isArray(parsed.contracts) && Array.isArray(parsed.vins)) {
               state.contracts = parsed.contracts;
               state.vins = parsed.vins;
+              state.logisticsPayments = Array.isArray(parsed.logisticsPayments)
+                ? parsed.logisticsPayments
+                : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
+              hasLocalEdits = Boolean(parsed.userEdited);
+              const badge = document.getElementById('lastUpdatedBadge');
+              if (badge && hasLocalEdits && parsed.updatedAt) {
+                badge.textContent = 'Локальные правки: ' + parsed.updatedAt;
+              }
             } else {
               const base = cloneBaseline();
               state.contracts = base.contracts;
               state.vins = base.vins;
+              state.logisticsPayments = base.logisticsPayments;
             }
           } else {
             const base = cloneBaseline();
             state.contracts = base.contracts;
             state.vins = base.vins;
+            state.logisticsPayments = base.logisticsPayments;
           }
         } catch (e) {
           const base = cloneBaseline();
           state.contracts = base.contracts;
           state.vins = base.vins;
+          state.logisticsPayments = base.logisticsPayments;
         }
-        fetchRemoteData(false);
+        if (!hasLocalEdits) {
+          fetchRemoteData(false);
+        }
       }
 
-      function saveState() {
+      function nowStamp() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function saveState(fromServer) {
         try {
+          const ts = nowStamp();
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            updatedAt: ts,
+            userEdited: fromServer ? false : true,
             contracts: state.contracts,
             vins: state.vins,
             logisticsPayments: state.logisticsPayments
           }));
+          const badge = document.getElementById('lastUpdatedBadge');
+          if (badge && !fromServer) {
+            badge.textContent = 'Сохранено локально: ' + ts;
+          }
         } catch (e) {
           // Ignore storage quota / sandbox restrictions
         }
@@ -1210,7 +1243,7 @@
             const cid = btn.getAttribute('data-delete-contract');
             if (!confirm('Удалить контракт?')) return;
             state.contracts = state.contracts.filter(function (x) { return x.id !== cid; });
-            saveState();
+            saveState(true);
             renderAll();
           });
         });
@@ -1240,6 +1273,11 @@
           return { label: 'Ташкент', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
         }
         return { label: 'В пути', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' };
+      }
+
+      function renderLocBadge(v) {
+        const info = getVinLocationInfo(v);
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ' + info.badgeClass + '">' + escapeHtml(info.label) + '</span>';
       }
 
       function renderVinsTable() {
@@ -1396,12 +1434,7 @@
         tbody.querySelectorAll('[data-delete-vin]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const vid = btn.getAttribute('data-delete-vin');
-            if (!confirm('Удалить запись VIN?')) return;
-            state.vins = state.vins.filter(function (x) { return x.id !== vid; });
-            selectedVinIds.delete(vid);
-            saveState();
-            renderVinsTable();
-            renderKPIs();
+            openConfirm('Удалить автомобиль?', 'Запись VIN будет удалена из локальной базы.', function () { state.vins = state.vins.filter(function (x) { return x.id !== vid; }); selectedVinIds.delete(vid); saveState(); renderVinsTable(); renderKPIs(); showToast('Запись VIN удалена'); });
           });
         });
 
@@ -1801,7 +1834,10 @@
             (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') +
             '">' + escapeHtml(p.label) + '</button>';
         }).join('') +
-        '<button type="button" id="btnAddLogisticsCompany" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50 transition">+ Компания</button>';
+        '<div class="inline-flex items-center gap-1 ml-1">' +
+          '<input type="text" id="newLogisticsCompName" placeholder="Новая компания..." class="w-36 px-2.5 py-1 rounded-lg text-xs border border-slate-300 bg-white outline-none focus:border-slate-500" />' +
+          '<button type="button" id="btnAddLogisticsCompany" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">+ Компания</button>' +
+        '</div>';
 
         pillsEl.querySelectorAll('[data-log-company]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1813,8 +1849,9 @@
         const addCompBtn = document.getElementById('btnAddLogisticsCompany');
         if (addCompBtn) {
           addCompBtn.addEventListener('click', function () {
-            const name = prompt('Название логистической компании:');
-            if (!name || !name.trim()) return;
+            const inp = document.getElementById('newLogisticsCompName');
+            const name = inp ? inp.value : '';
+            if (!name || !name.trim()) { showToast('Введите название компании'); return; }
             companies.push({ company: name.trim(), contractNo: '', items: [] });
             selectedLogisticsCompany = name.trim();
             saveState();
@@ -1972,6 +2009,30 @@
         document.getElementById('btnRefreshLive').addEventListener('click', function () {
           fetchRemoteData(true);
         });
+        document.getElementById('btnBulkTashkent').addEventListener('click', function () { bulkSetVinStatus('Ташкент'); });
+        document.getElementById('btnBulkSyrdarya').addEventListener('click', function () { bulkSetVinStatus('Сырдарья'); });
+        document.getElementById('btnBulkTransit').addEventListener('click', function () { bulkSetVinStatus('В пути'); });
+        document.getElementById('btnBulkCmrApply').addEventListener('click', function () {
+          const val = (document.getElementById('bulkCmrInput').value || '').trim();
+          if (!val) { showToast('Введите номер автовоза / CMR'); return; }
+          state.vins.forEach(function (v) { if (selectedVinIds.has(v.id)) v.cmr = val; });
+          saveState();
+          renderVinsTable();
+          showToast('Автовоз / CMR обновлён для выбранных VIN');
+        });
+        document.getElementById('btnBulkClear').addEventListener('click', function () {
+          selectedVinIds.clear();
+          renderVinsTable();
+        });
+        document.getElementById('btnManualSave').addEventListener('click', function () {
+          saveState(false);
+          showToast('Все изменения сохранены в браузере!');
+        });
+        document.getElementById('btnQuickExportJson').addEventListener('click', function () {
+          saveState(false);
+          downloadFile('data.json', JSON.stringify({ updatedAt: nowStamp(), contracts: state.contracts, vins: state.vins, logisticsPayments: state.logisticsPayments }, null, 2), 'application/json');
+          showToast('Файл data.json скачан — можно загрузить на GitHub');
+        });
         document.getElementById('btnQuickAddOrder').addEventListener('click', function () {
           openContractForm(null);
         });
@@ -2010,16 +2071,7 @@
             copyToClipboard(copyBtn.getAttribute('data-copy'), copyBtn.getAttribute('data-copy-label'));
             return;
           }
-          const delVinBtn = e.target.closest('[data-delete-vin]');
-          if (delVinBtn) {
-            const vid = delVinBtn.getAttribute('data-delete-vin');
-            openConfirm('Удалить автомобиль?', 'Запись VIN будет удалена из локальной базы.', function () {
-              state.vins = state.vins.filter(function (v) { return v.id !== vid; });
-              saveState();
-              renderAll();
-              showToast('Запись VIN удалена');
-            });
-          }
+          
         });
 
         // Detail modal Edit & Delete
@@ -2176,7 +2228,7 @@
         });
 
         document.getElementById('btnExportJson').addEventListener('click', function () {
-          downloadFile('auto_orders_backup.json', JSON.stringify({ contracts: state.contracts, vins: state.vins }, null, 2), 'application/json');
+          downloadFile('auto_orders_backup.json', JSON.stringify({ updatedAt: nowStamp(), contracts: state.contracts, vins: state.vins, logisticsPayments: state.logisticsPayments }, null, 2), 'application/json');
           showToast('Скачана резервная копия JSON');
         });
 
@@ -2185,7 +2237,7 @@
             const base = cloneBaseline();
             state.contracts = base.contracts;
             state.vins = base.vins;
-            saveState();
+            saveState(true);
             renderAll();
             showToast('Данные сброшены к исходным');
           });
@@ -2208,7 +2260,7 @@
               state.contracts = newContracts.concat(state.contracts);
               state.vins = newVins.concat(state.vins);
             }
-            saveState();
+            saveState(true);
             renderAll();
             document.getElementById('importJsonInput').value = '';
             showToast('Импорт выполнен (' + newContracts.length + ' контр., ' + newVins.length + ' VIN)');
@@ -2217,6 +2269,16 @@
           }
         }
 
+        document.getElementById('importJsonFile').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            document.getElementById('importJsonInput').value = ev.target.result || '';
+            showToast('Файл прочитан — нажмите «Заменить базу» или «Добавить»');
+          };
+          reader.readAsText(file);
+        });
         document.getElementById('btnImportJsonMerge').addEventListener('click', function () { handleJsonImport(false); });
         document.getElementById('btnImportJsonReplace').addEventListener('click', function () { handleJsonImport(true); });
       }
