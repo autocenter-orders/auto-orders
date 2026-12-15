@@ -56,6 +56,34 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- AUTH GATE SCREEN (blocks all data until authenticated) -->
+  <div id="authGateScreen" class="fixed inset-0 z-50 bg-slate-950 text-white flex items-center justify-center p-4" style="display:flex">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow-lg">AC</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">AUTOCENTER ORDERS</h1>
+          <p class="text-xs text-slate-400">Закрытый корпоративный портал • Требуется вход</p>
+        </div>
+      </div>
+      <form id="gateLoginForm" class="space-y-4">
+        <div>
+          <label for="gateUsername" class="block text-xs font-semibold text-slate-300 mb-1.5">Пользователь</label>
+          <input type="text" id="gateUsername" required autocomplete="username" placeholder="Behzod, Mardon или Botir" class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <div>
+          <label for="gatePassword" class="block text-xs font-semibold text-slate-300 mb-1.5">Пароль</label>
+          <input type="password" id="gatePassword" required autocomplete="current-password" placeholder="Введите пароль" class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <p id="gateLoginError" class="hidden text-xs font-medium text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+        <button type="submit" class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg">Войти в портал</button>
+      </form>
+      <p class="mt-5 text-[11px] text-slate-500 text-center">Данные скрыты до подтверждения авторизации</p>
+    </div>
+  </div>
+
+  <!-- APP SHELL (hidden until authenticated) -->
+  <div id="appShell" class="hidden" style="display:none">
   <!-- Top Navigation -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -502,6 +530,7 @@
       </div>
     </section>
   </main>
+  </div><!-- /#appShell -->
 
   <!-- MODAL: CONTRACT DETAILS -->
   <div id="modalContractDetail" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
@@ -927,52 +956,18 @@
         const editor = isEditor();
         const gateEl = document.getElementById('authGateScreen');
         const shellEl = document.getElementById('appShell');
-        if (gateEl) gateEl.classList.toggle('hidden', editor);
-        if (shellEl) shellEl.classList.toggle('hidden', !editor);
+        if (gateEl) {
+          gateEl.classList.toggle('hidden', editor);
+          gateEl.style.display = editor ? 'none' : 'flex';
+        }
+        if (shellEl) {
+          shellEl.classList.toggle('hidden', !editor);
+          shellEl.style.display = editor ? 'block' : 'none';
+        }
         document.querySelectorAll('.editor-only').forEach(function (el) {
           el.classList.toggle('hidden', !editor);
         });
         const badge = document.getElementById('roleStatusBadge');
-        const gateForm = document.getElementById('gateLoginForm');
-        if (gateForm) {
-          gateForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const uname = (document.getElementById('gateUsername').value || '').trim().toLowerCase();
-            const pwd = (document.getElementById('gatePassword').value || '').trim();
-            const errEl = document.getElementById('gateLoginError');
-            const matched = EDITORS_CONFIG.find(function (ed) { return ed.username === uname; });
-            if (!matched) {
-              errEl.textContent = 'Неверный логин';
-              errEl.classList.remove('hidden');
-              return;
-            }
-            const h = await sha256Hex(pwd);
-            if (h !== matched.hash) {
-              errEl.textContent = 'Неверный пароль';
-              errEl.classList.remove('hidden');
-              return;
-            }
-            errEl.classList.add('hidden');
-            currentEditor = { username: matched.username, displayName: matched.displayName, loginAt: nowStamp() };
-            try { localStorage.setItem(EDITOR_SESSION_KEY, JSON.stringify(currentEditor)); } catch (ex) {}
-            applyRolePermissions();
-            const maybePromise = loadState();
-            switchTab(state.activeTab || 'overview');
-            renderAll();
-            if (typeof requestAnimationFrame !== 'undefined') {
-              requestAnimationFrame(function () {
-                if (state.activeTab === 'overview') renderCharts();
-              });
-            }
-            if (maybePromise && typeof maybePromise.then === 'function') {
-              maybePromise.then(function () {
-                resetHistoryBaseline();
-                renderAll();
-              });
-            }
-            showToast('Добро пожаловать, ' + matched.displayName + '!');
-          });
-        }
         const loginBtn = document.getElementById('btnEditorLogin');
         const logoutBtn = document.getElementById('btnEditorLogout');
         if (badge) {
@@ -2883,6 +2878,46 @@
           selectedVinIds.clear();
           renderVinsTable();
         });
+        const gateForm = document.getElementById('gateLoginForm');
+        if (gateForm) {
+          gateForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const uname = (document.getElementById('gateUsername').value || '').trim().toLowerCase();
+            const pwd = (document.getElementById('gatePassword').value || '').trim();
+            const errEl = document.getElementById('gateLoginError');
+            const matched = EDITORS_CONFIG.find(function (ed) { return ed.username === uname; });
+            if (!matched) {
+              errEl.textContent = 'Неверный логин';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            const h = await sha256Hex(pwd);
+            if (h !== matched.hash) {
+              errEl.textContent = 'Неверный пароль';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            errEl.classList.add('hidden');
+            currentEditor = { username: matched.username, displayName: matched.displayName, loginAt: nowStamp() };
+            try { localStorage.setItem(EDITOR_SESSION_KEY, JSON.stringify(currentEditor)); } catch (ex) {}
+            applyRolePermissions();
+            const maybePromise = loadState();
+            switchTab(state.activeTab || 'overview');
+            renderAll();
+            if (typeof requestAnimationFrame !== 'undefined') {
+              requestAnimationFrame(function () {
+                if (state.activeTab === 'overview') renderCharts();
+              });
+            }
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              maybePromise.then(function () {
+                resetHistoryBaseline();
+                renderAll();
+              });
+            }
+            showToast('Добро пожаловать, ' + matched.displayName + '!');
+          });
+        }
         const loginBtn = document.getElementById('btnEditorLogin');
         if (loginBtn) {
           loginBtn.addEventListener('click', function () {
