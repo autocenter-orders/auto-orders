@@ -1,5 +1,5 @@
 {
-  "updatedAt": "15.12.2026 14:15",
+  "updatedAt": "15.12.2026 14:52",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -112,7 +112,7 @@
       "model": "BJ40e (17) · BJ60e Flagship (35) · Titan700 Glory (5) · Titan700 Flagship (3)",
       "totalQty": 60,
       "arrivedQty": 12,
-      "logisticsCompany": "Уточняется",
+      "logisticsCompany": "Chongqing Kude",
       "eta": "12 ед. прибыли (13.11 и 23.11.2026); 35 ед. с VIN в пути/ожидают отгрузки; 13 ед. ожидают VIN",
       "status": "Частично прибыло",
       "colors": "По базе (47 VIN): Чёрный (极夜黑) — 29, Белый (雪域白) — 15, Серый (未来灰) — 3",
@@ -5957,6 +5957,114 @@
       "date": "В пути / ожидает отгрузки",
       "defect": "",
       "defectCost": 0
+    }
+  ],
+  "logisticsPayments": [
+    {
+      "company": "Xinwoqi Zhejiang",
+      "contractNo": "AC-KH1802-26",
+      "items": [
+        {
+          "id": "lp-1",
+          "invoice": "HH-20260625-CH-1,2,3,4,5,6",
+          "model": "008 ULTRA (50 ед.)",
+          "amount": 47980,
+          "paid": "Оплачено"
+        },
+        {
+          "id": "lp-2",
+          "invoice": "HH-20260729-CH-1,2,3,4,5,6,7",
+          "model": "008 MAX (56 ед.)",
+          "amount": 55830,
+          "paid": "Оплачено"
+        },
+        {
+          "id": "lp-3",
+          "invoice": "DF26PV-193UZ018-CH-1..8,14",
+          "model": "Dongfeng Paladin (60 ед.)",
+          "amount": 63260,
+          "paid": "Оплачено"
+        },
+        {
+          "id": "lp-4",
+          "invoice": "HH-20260729-CH-8,9,10,11",
+          "model": "008 MAX (24 ед.)",
+          "amount": 25910,
+          "paid": "Не оплачено"
+        },
+        {
+          "id": "lp-5",
+          "invoice": "HH-20260820-7-CH-1,2,3",
+          "model": "008 MAX EV (15 ед.)",
+          "amount": 16200,
+          "paid": "Не оплачено"
+        },
+        {
+          "id": "lp-6",
+          "invoice": "HH-20260729-CH-12..26",
+          "model": "008 ULTRA (70 ед.)",
+          "amount": 75870,
+          "paid": "Не оплачено"
+        },
+        {
+          "id": "lp-7",
+          "invoice": "BAW202604184-CH-1..10",
+          "model": "212 Navigator (40 ед.)",
+          "amount": 42970,
+          "paid": "Не оплачено"
+        },
+        {
+          "id": "lp-8",
+          "invoice": "DF26PV-193UZ018-CH-9..20",
+          "model": "Dongfeng Z9 (20 ед.)",
+          "amount": 18600,
+          "paid": "Не подтверждено"
+        },
+        {
+          "id": "lp-9",
+          "invoice": "YKJSQ-26080302-CH-1,2,3",
+          "model": "Hongqi E-QM5 (20 ед.)",
+          "amount": 21390,
+          "paid": "Не оплачено"
+        }
+      ]
+    },
+    {
+      "company": "Horgos Honger",
+      "contractNo": "",
+      "items": [
+        {
+          "id": "lp-10",
+          "invoice": "HH-20260820-2 / 2A,2B,2C",
+          "model": "008 MAX (24 ед.)",
+          "amount": 25896,
+          "paid": "Оплачено"
+        },
+        {
+          "id": "lp-11",
+          "invoice": "—",
+          "model": "Aeolus L7 (50 ед.)",
+          "amount": 54420,
+          "paid": "Не оплачено"
+        },
+        {
+          "id": "lp-12",
+          "invoice": "—",
+          "model": "008 MAX (51 ед.)",
+          "amount": 55510,
+          "paid": "Не подтверждено"
+        }
+      ]
+    },
+    {
+      "company": "Khorgos Car Elephant",
+      "contractNo": "",
+      "items": []
+    },
+    {
+      "company": "Chongqing Kude",
+      "contractNo": "",
+      "items": []
     }
   ]
 }
