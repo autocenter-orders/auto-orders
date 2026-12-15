@@ -418,6 +418,7 @@
 
       <div id="logisticsSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
+      <datalist id="recipientSuggestions"><option value="Autocenter LLC"><option value="Luxe Motors LLC"><option value="China-Auto Motors LLC"><option value="Rador Auto LLC"><option value="Globaldrive LLC"></datalist>
       <div id="logisticsCompaniesContainer" class="space-y-5"></div>
     </section>
 
@@ -833,10 +834,41 @@
 
       function applyRolePermissions() {
         const editor = isEditor();
+        const gateEl = document.getElementById('authGateScreen');
+        const shellEl = document.getElementById('appShell');
+        if (gateEl) gateEl.classList.toggle('hidden', editor);
+        if (shellEl) shellEl.classList.toggle('hidden', !editor);
         document.querySelectorAll('.editor-only').forEach(function (el) {
           el.classList.toggle('hidden', !editor);
         });
         const badge = document.getElementById('roleStatusBadge');
+        const gateForm = document.getElementById('gateLoginForm');
+        if (gateForm) {
+          gateForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const uname = (document.getElementById('gateUsername').value || '').trim().toLowerCase();
+            const pwd = (document.getElementById('gatePassword').value || '').trim();
+            const errEl = document.getElementById('gateLoginError');
+            const matched = EDITORS_CONFIG.find(function (ed) { return ed.username === uname; });
+            if (!matched) {
+              errEl.textContent = 'Неверный логин';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            const h = await sha256Hex(pwd);
+            if (h !== matched.hash) {
+              errEl.textContent = 'Неверный пароль';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            errEl.classList.add('hidden');
+            currentEditor = { username: matched.username, displayName: matched.displayName, loginAt: nowStamp() };
+            try { localStorage.setItem(EDITOR_SESSION_KEY, JSON.stringify(currentEditor)); } catch (ex) {}
+            loadState();
+            renderAll();
+            showToast('Добро пожаловать, ' + matched.displayName + '!');
+          });
+        }
         const loginBtn = document.getElementById('btnEditorLogin');
         const logoutBtn = document.getElementById('btnEditorLogout');
         if (badge) {
@@ -883,7 +915,7 @@
           .replace(/'/g, '&#39;');
       }
 
-            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "actStatus": "Сдан", "model": "008 ULTRA", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 7020, "amount": 47980, "paymentDate": "13.10.2026", "paid": "Оплачено"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "actStatus": "Сдан", "model": "008 MAX", "qty": 56, "tariff": 1100, "agreedAmount": 61600, "defectAmount": 5770, "amount": 55830, "paymentDate": "28.10.2026", "paid": "Оплачено"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "actStatus": "Сдан", "model": "Dongfeng Paladin", "qty": 60, "tariff": 1100, "agreedAmount": 66000, "defectAmount": 2740, "amount": 63260, "paymentDate": "24.11.2026", "paid": "Оплачено"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "actStatus": "Не сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 490, "amount": 25910, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "actStatus": "Не сдан", "model": "008 MAX EV", "qty": 15, "tariff": 1100, "agreedAmount": 16500, "defectAmount": 300, "amount": 16200, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "actStatus": "Не сдан", "model": "008 ULTRA", "qty": 70, "tariff": 1100, "agreedAmount": 77000, "defectAmount": 1130, "amount": 75870, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "actStatus": "Не сдан", "model": "212 Navigator", "qty": 40, "tariff": 1100, "agreedAmount": 44000, "defectAmount": 1030, "amount": 42970, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "actStatus": "Не сдан", "model": "Dongfeng Z9", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 3400, "amount": 18600, "paymentDate": "", "paid": "Не подтверждено"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "actStatus": "Не сдан", "model": "Hongqi E-QM5", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 610, "amount": 21390, "paymentDate": "", "paid": "Не оплачено"}]}, {"company": "Horgos Honger", "contractNo": "HH-20260820-2", "items": [{"id": "lp-10", "invoice": "HH-20260820-2A,2B,2C", "actStatus": "Сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 504, "amount": 25896, "paymentDate": "17.11.2026", "paid": "Оплачено"}, {"id": "lp-11", "invoice": "—", "actStatus": "Не сдан", "model": "Aeolus L7", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 580, "amount": 54420, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-12", "invoice": "—", "actStatus": "Не сдан", "model": "008 MAX", "qty": 51, "tariff": 1100, "agreedAmount": 56100, "defectAmount": 590, "amount": 55510, "paymentDate": "", "paid": "Не подтверждено"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
+            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "actStatus": "Сдан", "model": "008 ULTRA", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 7020, "amount": 47980, "paymentDate": "13.10.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "actStatus": "Сдан", "model": "008 MAX", "qty": 56, "tariff": 1100, "agreedAmount": 61600, "defectAmount": 5770, "amount": 55830, "paymentDate": "28.10.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "actStatus": "Сдан", "model": "Dongfeng Paladin", "qty": 60, "tariff": 1100, "agreedAmount": 66000, "defectAmount": 2740, "amount": 63260, "paymentDate": "24.11.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "actStatus": "Не сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 490, "amount": 25910, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "actStatus": "Не сдан", "model": "008 MAX EV", "qty": 15, "tariff": 1100, "agreedAmount": 16500, "defectAmount": 300, "amount": 16200, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "actStatus": "Не сдан", "model": "008 ULTRA", "qty": 70, "tariff": 1100, "agreedAmount": 77000, "defectAmount": 1130, "amount": 75870, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "actStatus": "Не сдан", "model": "212 Navigator", "qty": 40, "tariff": 1100, "agreedAmount": 44000, "defectAmount": 1030, "amount": 42970, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "actStatus": "Не сдан", "model": "Dongfeng Z9", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 3400, "amount": 18600, "paymentDate": "", "paid": "Не подтверждено", "recipient": "Autocenter LLC"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "actStatus": "Не сдан", "model": "Hongqi E-QM5", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 610, "amount": 21390, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}]}, {"company": "Horgos Honger", "contractNo": "HH-20260820-2", "items": [{"id": "lp-10", "invoice": "HH-20260820-2A,2B,2C", "actStatus": "Сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 504, "amount": 25896, "paymentDate": "17.11.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-11", "invoice": "—", "actStatus": "Не сдан", "model": "Aeolus L7", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 580, "amount": 54420, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-12", "invoice": "—", "actStatus": "Не сдан", "model": "008 MAX", "qty": 51, "tariff": 1100, "agreedAmount": 56100, "defectAmount": 590, "amount": 55510, "paymentDate": "", "paid": "Не подтверждено", "recipient": "Autocenter LLC"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
 
       function cloneBaseline() {
         return {
@@ -2207,9 +2239,9 @@
           if (mode === 'all' || mode === 'overview' || mode === 'logistics') {
             const ws = wb.addWorksheet('Логистика_и_оплаты', { views: [{ state: 'frozen', ySplit: 4 }] });
             setupPrint(ws);
-            const headers = ['№', 'Логистическая компания', '№ Договора', 'Инвойс / Акт', 'Модель', 'Кол-во', 'Тариф ($)', 'Договорённая ($)', 'Дефекты (− $)', 'Окончательная ($)', 'Статус оплаты', 'Оплачено ($)', 'Остаток ($)'];
+            const headers = ['№', 'Получатель', 'Логистическая компания', '№ Договора', 'Инвойс / Акт', 'Модель', 'Кол-во', 'Тариф ($)', 'Договорённая ($)', 'Дефекты (− $)', 'Окончательная ($)', 'Статус оплаты', 'Оплачено ($)', 'Остаток ($)'];
             ws.columns = [
-              { width: 5 }, { width: 22 }, { width: 16 }, { width: 26 }, { width: 20 },
+              { width: 5 }, { width: 20 }, { width: 22 }, { width: 16 }, { width: 26 }, { width: 20 },
               { width: 9 }, { width: 12 }, { width: 16 }, { width: 15 }, { width: 17 },
               { width: 17 }, { width: 15 }, { width: 15 }
             ];
@@ -2217,7 +2249,7 @@
 
             const hdrRowIdx = 4;
             headers.forEach(function (h, i) { ws.getCell(hdrRowIdx, i + 1).value = h; });
-            styleHeaderRow(ws, hdrRowIdx, headers.length, ['center', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'right', 'center', 'right', 'right']);
+            styleHeaderRow(ws, hdrRowIdx, headers.length, ['center', 'left', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'right', 'center', 'right', 'right']);
 
             let rIdx = hdrRowIdx + 1;
             let rowCounter = 1;
@@ -2234,24 +2266,24 @@
                 const isPaid = it.paid === 'Оплачено';
                 const paidVal = isPaid ? im.finalAmt : 0;
                 const unpaidVal = isPaid ? 0 : im.finalAmt;
-                const vals = [rowCounter++, comp.company, comp.contractNo || '—', it.invoice || '—', it.model || '—', Number(it.qty || 0), Number(it.tariff || 0), im.agreed, im.defect, im.finalAmt, it.paid || 'Не оплачено', paidVal, unpaidVal];
+                const vals = [rowCounter++, it.recipient || 'Autocenter LLC', comp.company, comp.contractNo || '—', it.invoice || '—', it.model || '—', Number(it.qty || 0), Number(it.tariff || 0), im.agreed, im.defect, im.finalAmt, it.paid || 'Не оплачено', paidVal, unpaidVal];
                 const row = ws.getRow(rIdx);
                 row.height = 22;
                 vals.forEach(function (val, ci) {
                   const cell = row.getCell(ci + 1);
                   cell.value = val;
                   cell.border = borderThin;
-                  cell.font = { name: 'Calibri', size: 10, bold: (ci === 9) };
+                  cell.font = { name: 'Calibri', size: 10, bold: (ci === 10 || ci === 1) };
                   if (rowCounter % 2 === 0) cell.fill = zebraFill;
                   cell.alignment = {
                     vertical: 'middle',
-                    horizontal: ci === 0 || ci === 10 ? 'center' : (ci >= 5 && ci <= 9 || ci >= 11 ? 'right' : 'left')
+                    horizontal: ci === 0 || ci === 11 ? 'center' : (ci >= 6 && ci <= 10 || ci >= 12 ? 'right' : 'left')
                   };
-                  if (ci === 5) cell.numFmt = '#,##0';
-                  if (ci >= 6 && ci <= 9 || ci >= 11) cell.numFmt = '$#,##0';
-                  if (ci === 8 && im.defect > 0) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFB45309' } };
-                  if (ci === 9) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1D4ED8' } };
-                  if (ci === 10) applyStatusStyle(cell, val);
+                  if (ci === 6) cell.numFmt = '#,##0';
+                  if (ci >= 7 && ci <= 10 || ci >= 12) cell.numFmt = '$#,##0';
+                  if (ci === 9 && im.defect > 0) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFB45309' } };
+                  if (ci === 10) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1D4ED8' } };
+                  if (ci === 11) applyStatusStyle(cell, val);
                 });
                 rIdx++;
               });
@@ -2264,11 +2296,11 @@
                 c.border = borderThin;
                 c.font = { name: 'Calibri', size: 10, bold: true };
               }
-              subRow.getCell(2).value = 'Итого: ' + comp.company;
-              [6, 8, 9, 10, 12, 13].forEach(function (colIdx) {
+              subRow.getCell(3).value = 'Итого: ' + comp.company;
+              [7, 9, 10, 11, 13, 14].forEach(function (colIdx) {
                 const colLetter = String.fromCharCode(64 + colIdx);
                 subRow.getCell(colIdx).value = { formula: 'SUM(' + colLetter + startCompRow + ':' + colLetter + endCompRow + ')' };
-                subRow.getCell(colIdx).numFmt = colIdx === 6 ? '#,##0' : '$#,##0';
+                subRow.getCell(colIdx).numFmt = colIdx === 7 ? '#,##0' : '$#,##0';
               });
               rIdx++;
             });
@@ -2282,19 +2314,19 @@
                 c.border = borderThin;
                 c.font = { name: 'Calibri', size: 10.5, bold: true };
               }
-              totRow.getCell(2).value = 'ОБЩИЙ ИТОГ ПО ЛОГИСТИКЕ';
+              totRow.getCell(3).value = 'ОБЩИЙ ИТОГ ПО ЛОГИСТИКЕ';
               let tQty = 0, tAg = 0, tDef = 0, tFin = 0, tPaid = 0, tUnpaid = 0;
               exportComps.forEach(function (comp) {
                 const m = getCompanyLogisticsMetrics(comp);
                 tQty += m.totalQty; tAg += m.agreedTotal; tDef += m.defectTotal;
                 tFin += m.finalTotal; tPaid += m.paidTotal; tUnpaid += m.unpaidTotal;
               });
-              totRow.getCell(6).value = tQty; totRow.getCell(6).numFmt = '#,##0';
-              totRow.getCell(8).value = tAg; totRow.getCell(8).numFmt = '$#,##0';
-              totRow.getCell(9).value = tDef; totRow.getCell(9).numFmt = '$#,##0';
-              totRow.getCell(10).value = tFin; totRow.getCell(10).numFmt = '$#,##0';
-              totRow.getCell(12).value = tPaid; totRow.getCell(12).numFmt = '$#,##0';
-              totRow.getCell(13).value = tUnpaid; totRow.getCell(13).numFmt = '$#,##0';
+              totRow.getCell(7).value = tQty; totRow.getCell(7).numFmt = '#,##0';
+              totRow.getCell(9).value = tAg; totRow.getCell(9).numFmt = '$#,##0';
+              totRow.getCell(10).value = tDef; totRow.getCell(10).numFmt = '$#,##0';
+              totRow.getCell(11).value = tFin; totRow.getCell(11).numFmt = '$#,##0';
+              totRow.getCell(13).value = tPaid; totRow.getCell(13).numFmt = '$#,##0';
+              totRow.getCell(14).value = tUnpaid; totRow.getCell(14).numFmt = '$#,##0';
               rIdx++;
             }
 
@@ -2503,6 +2535,9 @@
             return '<tr class="border-t border-slate-100 hover:bg-slate-50/70">' +
               '<td class="px-2.5 py-2 text-xs text-slate-400">' + (idx + 1) + '</td>' +
               '<td class="px-2.5 py-2">' +
+                '<input type="text" list="recipientSuggestions"' + (isEditor() ? '' : ' readonly') + ' data-lp-field="recipient" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.recipient || 'Autocenter LLC') + '" placeholder="Получатель" class="w-full min-w-[140px] px-2 py-1 text-xs font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '</td>' +
+              '<td class="px-2.5 py-2">' +
                 '<input type="text" data-lp-field="invoice"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.invoice || '') + '" placeholder="Инвойс / акт" class="w-full min-w-[130px] px-2 py-1 text-xs font-mono text-slate-700 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2.5 py-2">' +
@@ -2534,7 +2569,7 @@
                 '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-lp-del="1" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" title="Удалить строку" class="text-slate-300 hover:text-rose-600 px-1.5 py-0.5 text-sm font-bold transition">×</button>' +
               '</td>' +
             '</tr>';
-          }).join('') : '<tr><td colspan="10" class="px-4 py-5 text-center text-sm text-slate-400">Пока нет актов — нажмите «+ Добавить акт», чтобы внести расчёт</td></tr>';
+          }).join('') : '<tr><td colspan="11" class="px-4 py-5 text-center text-sm text-slate-400">Пока нет актов — нажмите «+ Добавить акт», чтобы внести расчёт</td></tr>';
 
           return '<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">' +
             '<div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
@@ -2575,6 +2610,7 @@
                 '<thead>' +
                   '<tr class="bg-slate-50/50 text-[11px] uppercase tracking-wider text-slate-500">' +
                     '<th class="px-2.5 py-2.5 w-8">№</th>' +
+                    '<th class="px-2.5 py-2.5">Получатель</th>' +
                     '<th class="px-2.5 py-2.5">Инвойс / Акт</th>' +
                     '<th class="px-2.5 py-2.5">Модель</th>' +
                     '<th class="px-2 py-2.5 text-right">Кол-во</th>' +
@@ -2645,6 +2681,7 @@
             const ci = Number(btn.getAttribute('data-lp-add'));
             companies[ci].items.push({
               id: 'lp-' + Date.now(),
+              recipient: 'Autocenter LLC',
               invoice: '',
               actStatus: 'Не сдан',
               model: '',
@@ -2675,6 +2712,7 @@
       }
       function renderAll() {
         applyRolePermissions();
+        if (!isEditor()) return;
         populateFilterDropdowns();
         renderKPIs();
         renderOverviewCards();
@@ -2756,7 +2794,8 @@
             try { localStorage.removeItem(EDITOR_SESSION_KEY); } catch (e) {}
             selectedVinIds.clear();
             renderAll();
-            showToast('Вы вышли в режим «Только просмотр»');
+            document.getElementById('gatePassword').value = '';
+            showToast('Вы вышли из системы');
           });
         }
         const loginForm = document.getElementById('editorLoginForm');
@@ -3049,9 +3088,14 @@
       }
 
       // Initialize
-      loadState();
+      loadEditorSession();
       bindEvents();
-      renderAll();
+      if (isEditor()) {
+        loadState();
+        renderAll();
+      } else {
+        applyRolePermissions();
+      }
     })();
   </script>
 </body>

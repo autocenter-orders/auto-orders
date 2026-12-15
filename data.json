@@ -5975,7 +5975,8 @@
           "defectAmount": 7020,
           "amount": 47980,
           "paymentDate": "13.10.2026",
-          "paid": "Оплачено"
+          "paid": "Оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-2",
@@ -5988,7 +5989,8 @@
           "defectAmount": 5770,
           "amount": 55830,
           "paymentDate": "28.10.2026",
-          "paid": "Оплачено"
+          "paid": "Оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-3",
@@ -6001,7 +6003,8 @@
           "defectAmount": 2740,
           "amount": 63260,
           "paymentDate": "24.11.2026",
-          "paid": "Оплачено"
+          "paid": "Оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-4",
@@ -6014,7 +6017,8 @@
           "defectAmount": 490,
           "amount": 25910,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-5",
@@ -6027,7 +6031,8 @@
           "defectAmount": 300,
           "amount": 16200,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-6",
@@ -6040,7 +6045,8 @@
           "defectAmount": 1130,
           "amount": 75870,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-7",
@@ -6053,7 +6059,8 @@
           "defectAmount": 1030,
           "amount": 42970,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-8",
@@ -6066,7 +6073,8 @@
           "defectAmount": 3400,
           "amount": 18600,
           "paymentDate": "",
-          "paid": "Не подтверждено"
+          "paid": "Не подтверждено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-9",
@@ -6079,7 +6087,8 @@
           "defectAmount": 610,
           "amount": 21390,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         }
       ]
     },
@@ -6098,7 +6107,8 @@
           "defectAmount": 504,
           "amount": 25896,
           "paymentDate": "17.11.2026",
-          "paid": "Оплачено"
+          "paid": "Оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-11",
@@ -6111,7 +6121,8 @@
           "defectAmount": 580,
           "amount": 54420,
           "paymentDate": "",
-          "paid": "Не оплачено"
+          "paid": "Не оплачено",
+          "recipient": "Autocenter LLC"
         },
         {
           "id": "lp-12",
@@ -6124,7 +6135,8 @@
           "defectAmount": 590,
           "amount": 55510,
           "paymentDate": "",
-          "paid": "Не подтверждено"
+          "paid": "Не подтверждено",
+          "recipient": "Autocenter LLC"
         }
       ]
     },
