@@ -388,7 +388,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Логистика и оплаты</h2>
-          <p class="text-sm text-slate-500">Суммы к оплате и статус расчётов по каждой логистической компании</p>
+          <p class="text-sm text-slate-500">Договорённая сумма, сумма дефектов по актам (минусуем) и окончательная сумма к оплате</p>
         </div>
         <div id="logisticsCompanyPills" class="flex flex-wrap gap-2"></div>
       </div>
@@ -733,7 +733,7 @@
           .replace(/'/g, '&#39;');
       }
 
-            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "model": "008 ULTRA (50 ед.)", "amount": 47980, "paid": "Оплачено"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "model": "008 MAX (56 ед.)", "amount": 55830, "paid": "Оплачено"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "model": "Dongfeng Paladin (60 ед.)", "amount": 63260, "paid": "Оплачено"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "model": "008 MAX (24 ед.)", "amount": 25910, "paid": "Не оплачено"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "model": "008 MAX EV (15 ед.)", "amount": 16200, "paid": "Не оплачено"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "model": "008 ULTRA (70 ед.)", "amount": 75870, "paid": "Не оплачено"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "model": "212 Navigator (40 ед.)", "amount": 42970, "paid": "Не оплачено"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "model": "Dongfeng Z9 (20 ед.)", "amount": 18600, "paid": "Не подтверждено"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "model": "Hongqi E-QM5 (20 ед.)", "amount": 21390, "paid": "Не оплачено"}]}, {"company": "Horgos Honger", "contractNo": "", "items": [{"id": "lp-10", "invoice": "HH-20260820-2 / 2A,2B,2C", "model": "008 MAX (24 ед.)", "amount": 25896, "paid": "Оплачено"}, {"id": "lp-11", "invoice": "—", "model": "Aeolus L7 (50 ед.)", "amount": 54420, "paid": "Не оплачено"}, {"id": "lp-12", "invoice": "—", "model": "008 MAX (51 ед.)", "amount": 55510, "paid": "Не подтверждено"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
+            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "actStatus": "Сдан", "model": "008 ULTRA", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 7020, "amount": 47980, "paymentDate": "13.10.2026", "paid": "Оплачено"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "actStatus": "Сдан", "model": "008 MAX", "qty": 56, "tariff": 1100, "agreedAmount": 61600, "defectAmount": 5770, "amount": 55830, "paymentDate": "28.10.2026", "paid": "Оплачено"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "actStatus": "Сдан", "model": "Dongfeng Paladin", "qty": 60, "tariff": 1100, "agreedAmount": 66000, "defectAmount": 2740, "amount": 63260, "paymentDate": "24.11.2026", "paid": "Оплачено"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "actStatus": "Не сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 490, "amount": 25910, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "actStatus": "Не сдан", "model": "008 MAX EV", "qty": 15, "tariff": 1100, "agreedAmount": 16500, "defectAmount": 300, "amount": 16200, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "actStatus": "Не сдан", "model": "008 ULTRA", "qty": 70, "tariff": 1100, "agreedAmount": 77000, "defectAmount": 1130, "amount": 75870, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "actStatus": "Не сдан", "model": "212 Navigator", "qty": 40, "tariff": 1100, "agreedAmount": 44000, "defectAmount": 1030, "amount": 42970, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "actStatus": "Не сдан", "model": "Dongfeng Z9", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 3400, "amount": 18600, "paymentDate": "", "paid": "Не подтверждено"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "actStatus": "Не сдан", "model": "Hongqi E-QM5", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 610, "amount": 21390, "paymentDate": "", "paid": "Не оплачено"}]}, {"company": "Horgos Honger", "contractNo": "HH-20260820-2", "items": [{"id": "lp-10", "invoice": "HH-20260820-2A,2B,2C", "actStatus": "Сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 504, "amount": 25896, "paymentDate": "17.11.2026", "paid": "Оплачено"}, {"id": "lp-11", "invoice": "—", "actStatus": "Не сдан", "model": "Aeolus L7", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 580, "amount": 54420, "paymentDate": "", "paid": "Не оплачено"}, {"id": "lp-12", "invoice": "—", "actStatus": "Не сдан", "model": "008 MAX", "qty": 51, "tariff": 1100, "agreedAmount": 56100, "defectAmount": 590, "amount": 55510, "paymentDate": "", "paid": "Не подтверждено"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
 
       function cloneBaseline() {
         return {
@@ -1770,6 +1770,43 @@
         return '$' + Number(num || 0).toLocaleString('ru-RU');
       }
 
+      function getLpItemMetrics(it) {
+        const hasAgreed = it.agreedAmount !== undefined && it.agreedAmount !== null && it.agreedAmount !== '';
+        const agreed = hasAgreed ? Number(it.agreedAmount || 0) : Number(it.amount || 0);
+        const defect = Number(it.defectAmount || 0);
+        const finalAmt = agreed - defect;
+        return { agreed: agreed, defect: defect, finalAmt: finalAmt };
+      }
+
+      function getCompanyLogisticsMetrics(c) {
+        const items = Array.isArray(c.items) ? c.items : [];
+        let totalQty = 0;
+        let agreedTotal = 0;
+        let defectTotal = 0;
+        let finalTotal = 0;
+        let paidTotal = 0;
+        let unpaidTotal = 0;
+
+        items.forEach(function (it) {
+          totalQty += Number(it.qty || 0);
+          const m = getLpItemMetrics(it);
+          agreedTotal += m.agreed;
+          defectTotal += m.defect;
+          finalTotal += m.finalAmt;
+          if (it.paid === 'Оплачено') paidTotal += m.finalAmt;
+          else unpaidTotal += m.finalAmt;
+        });
+
+        return {
+          totalQty: totalQty,
+          agreedTotal: agreedTotal,
+          defectTotal: defectTotal,
+          finalTotal: finalTotal,
+          paidTotal: paidTotal,
+          unpaidTotal: unpaidTotal
+        };
+      }
+
       function updateLogisticsSummaries() {
         const summaryEl = document.getElementById('logisticsSummaryGrid');
         const companies = state.logisticsPayments || INITIAL_LOGISTICS_PAYMENTS;
@@ -1777,40 +1814,52 @@
           ? companies
           : companies.filter(function (c) { return c.company === selectedLogisticsCompany; });
 
-        let totalAll = 0, paidAll = 0, unpaidAll = 0;
-        visible.forEach(function (c) {
-          let cTotal = 0, cPaid = 0, cUnpaid = 0;
-          (c.items || []).forEach(function (it) {
-            const amt = Number(it.amount || 0);
-            cTotal += amt;
-            if (it.paid === 'Оплачено') cPaid += amt;
-            else cUnpaid += amt;
-          });
-          totalAll += cTotal;
-          paidAll += cPaid;
-          unpaidAll += cUnpaid;
+        let agreedAll = 0, defectAll = 0, finalAll = 0, paidAll = 0, unpaidAll = 0, qtyAll = 0;
 
-          const cSumEl = document.querySelector('[data-comp-total="' + CSS.escape(c.company) + '"]');
-          const cPaidEl = document.querySelector('[data-comp-paid="' + CSS.escape(c.company) + '"]');
-          const cUnpaidEl = document.querySelector('[data-comp-unpaid="' + CSS.escape(c.company) + '"]');
-          if (cSumEl) cSumEl.textContent = formatUsd(cTotal);
-          if (cPaidEl) cPaidEl.textContent = formatUsd(cPaid);
-          if (cUnpaidEl) cUnpaidEl.textContent = formatUsd(cUnpaid);
+        visible.forEach(function (c) {
+          const m = getCompanyLogisticsMetrics(c);
+          qtyAll += m.totalQty;
+          agreedAll += m.agreedTotal;
+          defectAll += m.defectTotal;
+          finalAll += m.finalTotal;
+          paidAll += m.paidTotal;
+          unpaidAll += m.unpaidTotal;
+
+          const escName = CSS.escape(c.company);
+          const cAgreedEl = document.querySelector('[data-comp-agreed="' + escName + '"]');
+          const cDefectEl = document.querySelector('[data-comp-defect="' + escName + '"]');
+          const cFinalEl = document.querySelector('[data-comp-final="' + escName + '"]');
+          const cPaidEl = document.querySelector('[data-comp-paid="' + escName + '"]');
+          const cUnpaidEl = document.querySelector('[data-comp-unpaid="' + escName + '"]');
+          if (cAgreedEl) cAgreedEl.textContent = formatUsd(m.agreedTotal);
+          if (cDefectEl) cDefectEl.textContent = '−' + formatUsd(m.defectTotal);
+          if (cFinalEl) cFinalEl.textContent = formatUsd(m.finalTotal);
+          if (cPaidEl) cPaidEl.textContent = formatUsd(m.paidTotal);
+          if (cUnpaidEl) cUnpaidEl.textContent = formatUsd(m.unpaidTotal);
         });
 
         if (summaryEl) {
+          summaryEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
           summaryEl.innerHTML =
             '<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">' +
-              '<div class="text-xs font-medium text-slate-500">Общая сумма</div>' +
-              '<div class="text-2xl font-bold text-slate-900 mt-1">' + formatUsd(totalAll) + '</div>' +
+              '<div class="text-xs font-medium text-slate-500">Договорённая сумма</div>' +
+              '<div class="text-2xl font-bold text-slate-900 mt-1">' + formatUsd(agreedAll) + '</div>' +
+              '<div class="text-[11px] text-slate-400 mt-1">Автомобилей: ' + qtyAll + ' ед.</div>' +
+            '</div>' +
+            '<div class="bg-white rounded-xl border border-amber-200 p-4 shadow-sm">' +
+              '<div class="text-xs font-medium text-amber-800">Минусуем (дефекты по актам)</div>' +
+              '<div class="text-2xl font-bold text-amber-700 mt-1">−' + formatUsd(defectAll) + '</div>' +
+              '<div class="text-[11px] text-amber-700/80 mt-1">Удержание за ущерб</div>' +
+            '</div>' +
+            '<div class="bg-white rounded-xl border border-blue-200 p-4 shadow-sm">' +
+              '<div class="text-xs font-medium text-blue-800">Окончательная сумма</div>' +
+              '<div class="text-2xl font-bold text-blue-900 mt-1">' + formatUsd(finalAll) + '</div>' +
+              '<div class="text-[11px] text-blue-700/80 mt-1">Договорённая − Дефекты</div>' +
             '</div>' +
             '<div class="bg-white rounded-xl border border-emerald-200 p-4 shadow-sm">' +
-              '<div class="text-xs font-medium text-emerald-700">Оплачено</div>' +
-              '<div class="text-2xl font-bold text-emerald-700 mt-1">' + formatUsd(paidAll) + '</div>' +
-            '</div>' +
-            '<div class="bg-white rounded-xl border border-rose-200 p-4 shadow-sm">' +
-              '<div class="text-xs font-medium text-rose-700">Остаток к оплате</div>' +
-              '<div class="text-2xl font-bold text-rose-700 mt-1">' + formatUsd(unpaidAll) + '</div>' +
+              '<div class="text-xs font-medium text-slate-500">Оплачено / Остаток</div>' +
+              '<div class="text-lg font-bold text-emerald-700 mt-1">' + formatUsd(paidAll) + '</div>' +
+              '<div class="text-xs font-semibold text-rose-700 mt-0.5">Остаток: ' + formatUsd(unpaidAll) + '</div>' +
             '</div>';
         }
       }
@@ -1865,25 +1914,40 @@
 
         containerEl.innerHTML = visible.map(function (comp) {
           const compIdx = companies.indexOf(comp);
-          const items = comp.items || [];
+          if (!Array.isArray(comp.items)) comp.items = [];
+          const items = comp.items;
+          const m = getCompanyLogisticsMetrics(comp);
 
           const rowsHtml = items.length ? items.map(function (it, idx) {
+            const im = getLpItemMetrics(it);
             let selectCls = 'bg-rose-50 text-rose-700 border-rose-200';
             if (it.paid === 'Оплачено') selectCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
             else if (it.paid === 'Не подтверждено') selectCls = 'bg-amber-50 text-amber-700 border-amber-200';
 
             return '<tr class="border-t border-slate-100 hover:bg-slate-50/70">' +
-              '<td class="px-3 py-2 text-xs text-slate-400">' + (idx + 1) + '</td>' +
-              '<td class="px-3 py-2">' +
-                '<input type="text" data-lp-field="invoice" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.invoice || '') + '" placeholder="Инвойс / партия" class="w-full min-w-[140px] px-2 py-1 text-xs font-mono text-slate-700 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '<td class="px-2.5 py-2 text-xs text-slate-400">' + (idx + 1) + '</td>' +
+              '<td class="px-2.5 py-2">' +
+                '<input type="text" data-lp-field="invoice" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.invoice || '') + '" placeholder="Инвойс / акт" class="w-full min-w-[130px] px-2 py-1 text-xs font-mono text-slate-700 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
-              '<td class="px-3 py-2">' +
-                '<input type="text" data-lp-field="model" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.model || '') + '" placeholder="Модель и кол-во" class="w-full min-w-[160px] px-2 py-1 text-sm font-medium text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '<td class="px-2.5 py-2">' +
+                '<input type="text" data-lp-field="model" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.model || '') + '" placeholder="Модель" class="w-full min-w-[120px] px-2 py-1 text-sm font-medium text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
-              '<td class="px-3 py-2 text-right">' +
-                '<input type="number" step="any" data-lp-field="amount" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.amount || 0) + '" class="w-28 px-2 py-1 text-sm font-bold text-slate-900 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '<td class="px-2 py-2 text-right">' +
+                '<input type="number" step="1" data-lp-field="qty" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.qty || 0) + '" class="w-16 px-1.5 py-1 text-xs font-semibold text-slate-700 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
-              '<td class="px-3 py-2 text-right whitespace-nowrap">' +
+              '<td class="px-2 py-2 text-right">' +
+                '<input type="number" step="any" data-lp-field="tariff" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.tariff || 0) + '" class="w-20 px-1.5 py-1 text-xs text-slate-600 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '</td>' +
+              '<td class="px-2.5 py-2 text-right">' +
+                '<input type="number" step="any" data-lp-field="agreedAmount" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.agreed + '" class="w-24 px-2 py-1 text-sm font-semibold text-slate-900 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+              '</td>' +
+              '<td class="px-2.5 py-2 text-right">' +
+                '<input type="number" step="any" data-lp-field="defectAmount" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.defect + '" class="w-24 px-2 py-1 text-sm font-semibold text-amber-700 text-right bg-amber-50/50 border border-transparent hover:border-amber-200 focus:border-amber-400 focus:bg-white rounded outline-none" />' +
+              '</td>' +
+              '<td class="px-2.5 py-2 text-right whitespace-nowrap">' +
+                '<span data-lp-row-final="' + compIdx + '-' + idx + '" class="text-sm font-bold text-blue-900">' + formatUsd(im.finalAmt) + '</span>' +
+              '</td>' +
+              '<td class="px-2.5 py-2 text-right whitespace-nowrap">' +
                 '<select data-lp-field="paid" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + selectCls + '">' +
                   '<option value="Оплачено"' + (it.paid === 'Оплачено' ? ' selected' : '') + '>Оплачено</option>' +
                   '<option value="Не оплачено"' + (it.paid === 'Не оплачено' ? ' selected' : '') + '>Не оплачено</option>' +
@@ -1894,30 +1958,55 @@
                 '<button type="button" data-lp-del="1" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" title="Удалить строку" class="text-slate-300 hover:text-rose-600 px-1.5 py-0.5 text-sm font-bold transition">×</button>' +
               '</td>' +
             '</tr>';
-          }).join('') : '<tr><td colspan="6" class="px-4 py-5 text-center text-sm text-slate-400">Пока нет строк — нажмите «+ Добавить строку», чтобы внести сумму</td></tr>';
+          }).join('') : '<tr><td colspan="10" class="px-4 py-5 text-center text-sm text-slate-400">Пока нет актов — нажмите «+ Добавить акт», чтобы внести расчёт</td></tr>';
 
           return '<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">' +
             '<div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
               '<div class="flex items-center gap-2.5 flex-wrap">' +
                 '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(comp.company) + '</h3>' +
-                (comp.contractNo ? '<span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-xs font-mono">' + escapeHtml(comp.contractNo) + '</span>' : '') +
+                '<input type="text" data-lp-comp-field="contractNo" data-comp-idx="' + compIdx + '" value="' + escapeHtml(comp.contractNo || '') + '" placeholder="№ договора" class="w-36 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-mono outline-none focus:border-slate-400" />' +
               '</div>' +
-              '<div class="flex flex-wrap items-center gap-3 text-xs">' +
-                '<span class="text-slate-600">Сумма: <strong class="text-slate-900" data-comp-total="' + escapeHtml(comp.company) + '">$0</strong></span>' +
-                '<span class="text-emerald-700">Оплачено: <strong data-comp-paid="' + escapeHtml(comp.company) + '">$0</strong></span>' +
-                '<span class="text-rose-700">Остаток: <strong data-comp-unpaid="' + escapeHtml(comp.company) + '">$0</strong></span>' +
-                '<button type="button" data-lp-add="' + compIdx + '" class="ml-1 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">+ Добавить строку</button>' +
+              '<div class="flex flex-wrap items-center gap-2 text-xs">' +
+                '<button type="button" data-lp-add="' + compIdx + '" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">+ Добавить акт</button>' +
               '</div>' +
             '</div>' +
+
+            '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 p-4 bg-slate-50/50 border-b border-slate-200">' +
+              '<div class="bg-white rounded-lg border border-slate-200 p-3">' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Договорённая сумма</div>' +
+                '<div class="text-lg font-bold text-slate-900 mt-0.5" data-comp-agreed="' + escapeHtml(comp.company) + '">' + formatUsd(m.agreedTotal) + '</div>' +
+                '<div class="text-[11px] text-slate-400 mt-0.5">' + m.totalQty + ' ед.</div>' +
+              '</div>' +
+              '<div class="bg-white rounded-lg border border-amber-200 p-3">' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wide text-amber-800">Минусуем (дефекты)</div>' +
+                '<div class="text-lg font-bold text-amber-700 mt-0.5" data-comp-defect="' + escapeHtml(comp.company) + '">−' + formatUsd(m.defectTotal) + '</div>' +
+                '<div class="text-[11px] text-amber-700/80 mt-0.5">По актам осмотра</div>' +
+              '</div>' +
+              '<div class="bg-white rounded-lg border border-blue-200 p-3">' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wide text-blue-800">Окончательная сумма</div>' +
+                '<div class="text-lg font-bold text-blue-900 mt-0.5" data-comp-final="' + escapeHtml(comp.company) + '">' + formatUsd(m.finalTotal) + '</div>' +
+                '<div class="text-[11px] text-blue-700/80 mt-0.5">Договорённая − Дефекты</div>' +
+              '</div>' +
+              '<div class="bg-white rounded-lg border border-emerald-200 p-3">' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Оплачено / Остаток</div>' +
+                '<div class="text-sm font-bold text-emerald-700 mt-0.5" data-comp-paid="' + escapeHtml(comp.company) + '">' + formatUsd(m.paidTotal) + '</div>' +
+                '<div class="text-xs font-semibold text-rose-700 mt-0.5">Остаток: <span data-comp-unpaid="' + escapeHtml(comp.company) + '">' + formatUsd(m.unpaidTotal) + '</span></div>' +
+              '</div>' +
+            '</div>' +
+
             '<div class="overflow-x-auto">' +
               '<table class="w-full text-left border-collapse">' +
                 '<thead>' +
                   '<tr class="bg-slate-50/50 text-[11px] uppercase tracking-wider text-slate-500">' +
-                    '<th class="px-3 py-2.5 w-10">№</th>' +
-                    '<th class="px-3 py-2.5">Инвойс / Партия</th>' +
-                    '<th class="px-3 py-2.5">Модель</th>' +
-                    '<th class="px-3 py-2.5 text-right">Сумма ($)</th>' +
-                    '<th class="px-3 py-2.5 text-right">Статус оплаты</th>' +
+                    '<th class="px-2.5 py-2.5 w-8">№</th>' +
+                    '<th class="px-2.5 py-2.5">Инвойс / Акт</th>' +
+                    '<th class="px-2.5 py-2.5">Модель</th>' +
+                    '<th class="px-2 py-2.5 text-right">Кол-во</th>' +
+                    '<th class="px-2 py-2.5 text-right">Тариф ($)</th>' +
+                    '<th class="px-2.5 py-2.5 text-right">Договорённая ($)</th>' +
+                    '<th class="px-2.5 py-2.5 text-right text-amber-800">Дефекты (− $)</th>' +
+                    '<th class="px-2.5 py-2.5 text-right text-blue-900">Окончательная ($)</th>' +
+                    '<th class="px-2.5 py-2.5 text-right">Статус оплаты</th>' +
                     '<th class="px-2 py-2.5 w-8"></th>' +
                   '</tr>' +
                 '</thead>' +
@@ -1927,6 +2016,16 @@
           '</div>';
         }).join('');
 
+        containerEl.querySelectorAll('[data-lp-comp-field]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const ci = Number(el.getAttribute('data-comp-idx'));
+            const field = el.getAttribute('data-lp-comp-field');
+            if (!companies[ci]) return;
+            companies[ci][field] = el.value;
+            saveState();
+          });
+        });
+
         containerEl.querySelectorAll('[data-lp-field]').forEach(function (el) {
           const evt = el.tagName === 'SELECT' ? 'change' : 'input';
           el.addEventListener(evt, function () {
@@ -1935,12 +2034,30 @@
             const field = el.getAttribute('data-lp-field');
             const item = companies[ci].items[ri];
             if (!item) return;
-            item[field] = field === 'amount' ? Number(el.value || 0) : el.value;
-            if (field === 'paid') {
-              el.className = 'px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' +
-                (item.paid === 'Оплачено' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                 item.paid === 'Не подтверждено' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-                 'bg-rose-50 text-rose-700 border-rose-200');
+
+            if (field === 'qty' || field === 'tariff' || field === 'agreedAmount' || field === 'defectAmount') {
+              item[field] = Number(el.value || 0);
+              if (field === 'qty' || field === 'tariff') {
+                const q = Number(item.qty || 0);
+                const t = Number(item.tariff || 0);
+                if (q > 0 && t > 0) {
+                  item.agreedAmount = q * t;
+                  const agreedInp = containerEl.querySelector('[data-lp-field="agreedAmount"][data-comp-idx="' + ci + '"][data-row-idx="' + ri + '"]');
+                  if (agreedInp) agreedInp.value = item.agreedAmount;
+                }
+              }
+              const im = getLpItemMetrics(item);
+              item.amount = im.finalAmt;
+              const finalSpan = containerEl.querySelector('[data-lp-row-final="' + ci + '-' + ri + '"]');
+              if (finalSpan) finalSpan.textContent = formatUsd(im.finalAmt);
+            } else {
+              item[field] = el.value;
+              if (field === 'paid') {
+                el.className = 'px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' +
+                  (item.paid === 'Оплачено' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                   item.paid === 'Не подтверждено' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                   'bg-rose-50 text-rose-700 border-rose-200');
+              }
             }
             saveState();
             updateLogisticsSummaries();
@@ -1953,8 +2070,14 @@
             companies[ci].items.push({
               id: 'lp-' + Date.now(),
               invoice: '',
+              actStatus: 'Не сдан',
               model: '',
+              qty: 0,
+              tariff: 1100,
+              agreedAmount: 0,
+              defectAmount: 0,
               amount: 0,
+              paymentDate: '',
               paid: 'Не оплачено'
             });
             saveState();
@@ -2007,7 +2130,21 @@
 
         // Quick add contract buttons
         document.getElementById('btnRefreshLive').addEventListener('click', function () {
-          fetchRemoteData(true);
+          let hasEdits = false;
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              hasEdits = Boolean(parsed && parsed.userEdited);
+            }
+          } catch (e) {}
+          if (hasEdits) {
+            loadState();
+            renderAll();
+            showToast('Обновлено: ваши сохранённые правки сохранены!');
+          } else {
+            fetchRemoteData(true);
+          }
         });
         document.getElementById('btnBulkTashkent').addEventListener('click', function () { bulkSetVinStatus('Ташкент'); });
         document.getElementById('btnBulkSyrdarya').addEventListener('click', function () { bulkSetVinStatus('Сырдарья'); });
