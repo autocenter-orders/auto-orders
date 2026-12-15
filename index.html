@@ -9,6 +9,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -140,6 +141,16 @@
 
     <!-- TAB 1: OVERVIEW -->
     <section id="view-overview" class="view-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Оперативная сводка и аналитика</h2>
+          <p class="text-xs text-slate-500">Ключевые показатели по контрактам, доставке и дефектам</p>
+        </div>
+        <button type="button" id="btnExportOverviewExcel" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm self-start sm:self-auto">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>Скачать отчёт Excel (.xlsx)</span>
+        </button>
+      </div>
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
@@ -236,10 +247,16 @@
             <h2 class="text-lg font-bold text-slate-900">Реестр контрактов и заказов</h2>
             <p class="text-xs text-slate-500">Полный контроль по контрактам, количеству, логистам, цветам и срокам доставки</p>
           </div>
-          <button type="button" id="btnAddContractFromTab" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5 self-start md:self-auto">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Добавить контракт</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <button type="button" id="btnExportContractsExcel" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Скачать Excel</span>
+            </button>
+            <button type="button" id="btnAddContractFromTab" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Добавить контракт</span>
+            </button>
+          </div>
         </div>
 
         <!-- Filters -->
@@ -295,6 +312,10 @@
             <p class="text-xs text-slate-500">Мгновенный поиск по VIN, номеру двигателя, цвету, контракту и складу приёмки</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnExportVinsExcel" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Скачать Excel</span>
+            </button>
             <button type="button" id="btnBulkAddVins" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
               <i data-lucide="list-plus" class="w-4 h-4"></i>
               <span>Массово добавить VIN</span>
@@ -307,10 +328,10 @@
         </div>
 
         <!-- VIN Filters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="relative lg:col-span-2">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="vinSearch" placeholder="Поиск по VIN, двигателю, инвойсу, дефекту, автовозу..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="text" id="vinSearch" placeholder="Поиск по VIN, двигателю, инвойсу, цвету, автовозу..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
           <select id="filterVinContract" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Все контракты</option>
@@ -324,18 +345,12 @@
           <select id="filterVinWarehouse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">Все склады / посты</option>
           </select>
-          <select id="filterVinDefect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">Акт дефектов: Все</option>
-            <option value="with">Только с дефектами</option>
-            <option value="without">Без дефектов</option>
-          </select>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <div class="flex flex-wrap items-center gap-3">
             <span id="vinResultCounter" class="font-medium text-slate-700">Показано: 0 авто</span>
             <span id="vinLocationSummary" class="flex flex-wrap items-center gap-1.5"></span>
-            <span id="vinDefectSummary" class="font-semibold text-slate-700">Акт дефектов: 0 авто ($0)</span>
           </div>
           <span>Нажми на иконку копирования рядом с VIN или № двигателя</span>
         </div>
@@ -364,7 +379,6 @@
                 <th class="py-3 px-4">Модель</th>
                 <th class="py-3 px-4">VIN-номер</th>
                 <th class="py-3 px-4">Положение / Дата</th>
-                <th class="py-3 px-4">Акт дефектов</th>
                 <th class="py-3 px-4">Номер двигателя</th>
                 <th class="py-3 px-4">Цвет</th>
                 <th class="py-3 px-4">Автовоз / СМР</th>
@@ -385,12 +399,18 @@
     
     <!-- VIEW 3.5: LOGISTICS & PAYMENTS -->
     <section id="view-logistics" class="view-section hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Логистика и оплаты</h2>
           <p class="text-sm text-slate-500">Договорённая сумма, сумма дефектов по актам (минусуем) и окончательная сумма к оплате</p>
         </div>
-        <div id="logisticsCompanyPills" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnExportLogisticsExcel" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Скачать Excel</span>
+          </button>
+          <div id="logisticsCompanyPills" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
 
       <div id="logisticsSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
@@ -1290,16 +1310,11 @@
         const contractFilter = document.getElementById('filterVinContract').value;
         const locFilter = document.getElementById('filterVinLocation') ? document.getElementById('filterVinLocation').value : '';
         const warehouseFilter = document.getElementById('filterVinWarehouse').value;
-        const defectFilter = document.getElementById('filterVinDefect') ? document.getElementById('filterVinDefect').value : '';
-
         const filtered = state.vins.filter(function (v) {
           if (contractFilter && v.contractNo !== contractFilter) return false;
           const loc = getVinLocationInfo(v).label;
           if (locFilter && loc !== locFilter) return false;
           if (warehouseFilter && v.warehouse !== warehouseFilter) return false;
-          const hasDefect = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
-          if (defectFilter === 'with' && !hasDefect) return false;
-          if (defectFilter === 'without' && hasDefect) return false;
           if (q) {
             const hay = [v.contractNo, v.invoice, v.model, v.vin, loc, v.engineNo, v.color, v.cmr, v.warehouse, v.date, v.defect, v.defectCost].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
@@ -1354,10 +1369,6 @@
                   '<option value="В пути"' + (info.label === 'В пути' ? ' selected' : '') + '>В пути</option>' +
                 '</select>' +
                 '<input type="text" data-v-field="date" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.date || '') + '" placeholder="Дата / статус" class="text-[11px] text-slate-600 mt-1 ' + inpCls + '" />' +
-              '</td>' +
-              '<td class="py-2 px-2 align-top min-w-[140px]">' +
-                '<input type="text" data-v-field="defect" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.defect || '') + '" placeholder="Дефект" class="text-xs text-slate-700 ' + inpCls + '" />' +
-                '<input type="number" min="0" step="any" data-v-field="defectCost" data-v-id="' + escapeHtml(v.id) + '" value="' + Number(v.defectCost || 0) + '" placeholder="$" class="w-20 text-[11px] text-rose-700 font-semibold mt-0.5 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[145px]">' +
                 '<input type="text" data-v-field="engineNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.engineNo || '') + '" placeholder="№ двигателя" class="font-mono-code text-xs text-slate-700 ' + inpCls + '" />' +
@@ -1646,118 +1657,549 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
 
-      function exportFullExcel() {
-        if (typeof XLSX === 'undefined') {
-          showToast('Библиотека Excel ещё загружается, попробуй через пару секунд');
+      function renderChartToPngBase64(chartConfig, width, height) {
+        if (typeof Chart === 'undefined' || typeof document === 'undefined') return null;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = width * 2;
+          canvas.height = height * 2;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+          ctx.scale(2, 2);
+          const bgPlugin = {
+            id: 'whiteBgPlugin',
+            beforeDraw: function (chart) {
+              const c = chart.ctx;
+              c.save();
+              c.fillStyle = '#FFFFFF';
+              c.fillRect(0, 0, chart.width, chart.height);
+              c.restore();
+            }
+          };
+          const cfg = JSON.parse(JSON.stringify(chartConfig));
+          cfg.options = cfg.options || {};
+          cfg.options.responsive = false;
+          cfg.options.animation = false;
+          cfg.options.devicePixelRatio = 2;
+          cfg.plugins = [bgPlugin];
+          const chart = new Chart(ctx, cfg);
+          const dataUrl = canvas.toDataURL('image/png');
+          chart.destroy();
+          return dataUrl;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function exportStyledExcel(scope) {
+        const mode = scope || 'all';
+        if (typeof ExcelJS === 'undefined') {
+          showToast('Библиотека ExcelJS загружается, попробуйте через 2 секунды');
           return;
         }
         try {
-          const wb = XLSX.utils.book_new();
+          const wb = new ExcelJS.Workbook();
+          wb.creator = 'AUTOCENTER × LUXE MOTORS';
+          wb.created = new Date();
 
-          // Build contract lookup for logistics company
+          const borderThin = {
+            top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+            left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+            bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+            right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+          };
+          const headerFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+          const bannerFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+          const subBannerFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+          const zebraFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+          const totalFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+
+          function styleBanner(ws, colCount, titleText, subText) {
+            ws.mergeCells(1, 1, 1, colCount);
+            const r1 = ws.getRow(1);
+            r1.height = 30;
+            const c1 = ws.getCell(1, 1);
+            c1.value = titleText;
+            c1.font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+            c1.fill = bannerFill;
+            c1.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+
+            ws.mergeCells(2, 1, 2, colCount);
+            const r2 = ws.getRow(2);
+            r2.height = 20;
+            const c2 = ws.getCell(2, 1);
+            c2.value = subText;
+            c2.font = { name: 'Calibri', size: 9.5, italic: true, color: { argb: 'FF475569' } };
+            c2.fill = subBannerFill;
+            c2.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+          }
+
+          function styleHeaderRow(ws, rowIdx, colCount, alignments) {
+            const row = ws.getRow(rowIdx);
+            row.height = 28;
+            for (let col = 1; col <= colCount; col++) {
+              const cell = row.getCell(col);
+              cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+              cell.fill = headerFill;
+              cell.border = borderThin;
+              cell.alignment = {
+                vertical: 'middle',
+                horizontal: (alignments && alignments[col - 1]) || 'left',
+                wrapText: true
+              };
+            }
+          }
+
+          function applyStatusStyle(cell, val) {
+            const s = String(val || '').toLowerCase();
+            if (s === 'прибыло' || s === 'оплачено' || s === 'ташкент' || s === 'сдан') {
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFECFDF5' } };
+              cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF047857' } };
+            } else if (s === 'частично прибыло' || s === 'сырдарья') {
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+              cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1D4ED8' } };
+            } else if (s === 'в пути' || s === 'не подтверждено') {
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
+              cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFB45309' } };
+            } else if (s === 'не оплачено' || s === 'не сдан') {
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF1F2' } };
+              cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFBE123C' } };
+            }
+          }
+
+          function setupPrint(ws) {
+            ws.pageSetup = {
+              orientation: 'landscape',
+              paperSize: 9,
+              fitToPage: true,
+              fitToWidth: 1,
+              fitToHeight: 0
+            };
+          }
+
+          const stampStr = 'Сформировано: ' + new Date().toLocaleString('ru-RU') + ' · AUTOCENTER × LUXE MOTORS';
           const contractMap = {};
-          state.contracts.forEach(function (c) {
-            contractMap[c.contractNo] = c;
-          });
+          state.contracts.forEach(function (c) { contractMap[c.contractNo] = c; });
 
-          // Sheet 1: Сводка
           const totalCars = state.contracts.reduce(function (a, c) { return a + (Number(c.totalQty) || 0); }, 0);
           const arrivedCars = state.contracts.reduce(function (a, c) { return a + (Number(c.arrivedQty) || 0); }, 0);
           const remCars = Math.max(0, totalCars - arrivedCars);
           const defectCars = state.vins.filter(function (v) { return Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0); }).length;
           const defectSum = state.vins.reduce(function (a, v) { return a + (Number(v.defectCost) || 0); }, 0);
 
-          const summaryRows = [
-            ['AUTOCENTER × LUXE MOTORS — СВОДКА ПО ЗАКАЗАМ И ЛОГИСТИКЕ', ''],
-            ['Дата выгрузки', new Date().toLocaleString('ru-RU')],
-            ['', ''],
-            ['Показатель', 'Значение'],
-            ['Всего контрактов', state.contracts.length],
-            ['Всего автомобилей по контрактам', totalCars],
-            ['Прибыло автомобилей', arrivedCars],
-            ['В пути / Остаток', remCars],
-            ['Всего VIN в базе', state.vins.length],
-            ['Авто с актом дефектов', defectCars],
-            ['Общая сумма дефектов ($)', defectSum],
-            ['', ''],
-            ['Логистическая компания', 'Кол-во авто по контрактам']
-          ];
+          const lpCompanies = state.logisticsPayments || INITIAL_LOGISTICS_PAYMENTS;
+          let lpAgreedAll = 0, lpDefectAll = 0, lpFinalAll = 0, lpPaidAll = 0, lpUnpaidAll = 0;
+          lpCompanies.forEach(function (c) {
+            const m = getCompanyLogisticsMetrics(c);
+            lpAgreedAll += m.agreedTotal;
+            lpDefectAll += m.defectTotal;
+            lpFinalAll += m.finalTotal;
+            lpPaidAll += m.paidTotal;
+            lpUnpaidAll += m.unpaidTotal;
+          });
+
+          // Build charts as PNG base64
+          const contractLabels = state.contracts.map(function (c) { return c.contractNo; });
+          const contractArrived = state.contracts.map(function (c) { return Number(c.arrivedQty) || 0; });
+          const contractRem = state.contracts.map(function (c) { return Math.max(0, (Number(c.totalQty) || 0) - (Number(c.arrivedQty) || 0)); });
+          const chartContractsPng = renderChartToPngBase64({
+            type: 'bar',
+            data: {
+              labels: contractLabels,
+              datasets: [
+                { label: 'Прибыло (ед.)', data: contractArrived, backgroundColor: '#10B981' },
+                { label: 'В пути / Остаток (ед.)', data: contractRem, backgroundColor: '#F59E0B' }
+              ]
+            },
+            options: {
+              plugins: {
+                title: { display: true, text: 'Выполнение поставок по контрактам (ед.)', font: { size: 14, weight: 'bold' }, color: '#0F172A' },
+                legend: { position: 'bottom' }
+              },
+              scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+            }
+          }, 640, 320);
+
           const byLog = {};
           state.contracts.forEach(function (c) {
             const k = c.logisticsCompany || 'Уточняется';
             byLog[k] = (byLog[k] || 0) + (Number(c.totalQty) || 0);
           });
-          Object.keys(byLog).forEach(function (k) {
-            summaryRows.push([k, byLog[k]]);
-          });
-          summaryRows.push(['', '']);
-          summaryRows.push(['Склад / Пункт разгрузки (по VIN)', 'Кол-во авто']);
-          const byWh = {};
-          state.vins.forEach(function (v) {
-            const k = v.warehouse || 'Не указан';
-            byWh[k] = (byWh[k] || 0) + 1;
-          });
-          Object.keys(byWh).forEach(function (k) {
-            summaryRows.push([k, byWh[k]]);
-          });
+          const chartLogDistPng = renderChartToPngBase64({
+            type: 'bar',
+            data: {
+              labels: Object.keys(byLog),
+              datasets: [{ label: 'Авто по контрактам (ед.)', data: Object.values(byLog), backgroundColor: ['#0F172A', '#2563EB', '#059669', '#D97706', '#7C3AED'] }]
+            },
+            options: {
+              indexAxis: 'y',
+              plugins: {
+                title: { display: true, text: 'Распределение объёма по логистическим компаниям', font: { size: 14, weight: 'bold' }, color: '#0F172A' },
+                legend: { display: false }
+              },
+              scales: { x: { beginAtZero: true } }
+            }
+          }, 560, 300);
 
-          const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-          wsSummary['!cols'] = [{ wch: 52 }, { wch: 24 }];
-          XLSX.utils.book_append_sheet(wb, wsSummary, 'Сводка');
+          const lpNames = lpCompanies.filter(function (c) { return (c.items || []).length > 0; }).map(function (c) { return c.company; });
+          const lpAgreedArr = lpNames.map(function (name) {
+            const comp = lpCompanies.find(function (c) { return c.company === name; });
+            return getCompanyLogisticsMetrics(comp).agreedTotal;
+          });
+          const lpDefectArr = lpNames.map(function (name) {
+            const comp = lpCompanies.find(function (c) { return c.company === name; });
+            return getCompanyLogisticsMetrics(comp).defectTotal;
+          });
+          const lpFinalArr = lpNames.map(function (name) {
+            const comp = lpCompanies.find(function (c) { return c.company === name; });
+            return getCompanyLogisticsMetrics(comp).finalTotal;
+          });
+          const lpPaidArr = lpNames.map(function (name) {
+            const comp = lpCompanies.find(function (c) { return c.company === name; });
+            return getCompanyLogisticsMetrics(comp).paidTotal;
+          });
+          const chartLogisticsPng = lpNames.length ? renderChartToPngBase64({
+            type: 'bar',
+            data: {
+              labels: lpNames,
+              datasets: [
+                { label: 'Договорённая ($)', data: lpAgreedArr, backgroundColor: '#1E293B' },
+                { label: 'Дефекты (−$)', data: lpDefectArr, backgroundColor: '#D97706' },
+                { label: 'Окончательная ($)', data: lpFinalArr, backgroundColor: '#2563EB' },
+                { label: 'Оплачено ($)', data: lpPaidArr, backgroundColor: '#10B981' }
+              ]
+            },
+            options: {
+              plugins: {
+                title: { display: true, text: 'Финансовые расчёты с логистическими компаниями ($)', font: { size: 14, weight: 'bold' }, color: '#0F172A' },
+                legend: { position: 'bottom' }
+              },
+              scales: { y: { beginAtZero: true } }
+            }
+          }, 640, 320) : null;
 
-          // Sheet 2: Контракты
-          const contractHeaders = ['№ Контракта', 'Бренд', 'Модель и комплектация', 'Всего авто', 'Прибыло', 'Остаток', 'Логистическая компания', 'Примерная доставка (ETA)', 'Статус', 'Цвета', 'Примечания / Партии'];
-          const contractRows = [contractHeaders].concat(state.contracts.map(function (c) {
-            const tot = Number(c.totalQty) || 0;
-            const arr = Number(c.arrivedQty) || 0;
-            return [c.contractNo, c.brand, c.model, tot, arr, Math.max(0, tot - arr), c.logisticsCompany || '', c.eta || '', c.status || '', c.colors || '', c.notes || ''];
-          }));
-          const wsContracts = XLSX.utils.aoa_to_sheet(contractRows);
-          wsContracts['!cols'] = [
-            { wch: 18 }, { wch: 15 }, { wch: 42 }, { wch: 11 }, { wch: 10 }, { wch: 10 },
-            { wch: 24 }, { wch: 38 }, { wch: 16 }, { wch: 30 }, { wch: 60 }
-          ];
-          XLSX.utils.book_append_sheet(wb, wsContracts, 'Контракты');
+          // SHEET 1: СВОДКА И ГРАФИКИ
+          if (mode === 'all' || mode === 'overview') {
+            const ws = wb.addWorksheet('Сводка и графики', { views: [{ state: 'frozen', ySplit: 3 }] });
+            setupPrint(ws);
+            ws.columns = [{ width: 38 }, { width: 20 }, { width: 6 }, { width: 36 }, { width: 20 }];
+            styleBanner(ws, 5, 'AUTOCENTER × LUXE MOTORS — УПРАВЛЕНЧЕСКИЙ ОТЧЁТ', stampStr);
 
-          // Sheet 3: Автомобили (VIN)
-          const vinHeaders = ['№', 'Контракт', 'Логистическая компания', 'Инвойс', 'Модель', 'VIN-номер', 'Текущее положение', 'Номер двигателя', 'Цвет', 'Автовоз / СМР', 'Склад / Таможенный пост', 'Дата / Статус', 'Акт дефектов', 'Сумма дефекта ($)'];
-          const vinRows = [vinHeaders].concat(state.vins.map(function (v, idx) {
-            const c = contractMap[v.contractNo];
-            const logName = c ? (c.logisticsCompany || '') : '';
-            return [
-              idx + 1,
-              v.contractNo || '',
-              logName,
-              v.invoice || '',
-              v.model || '',
-              v.vin || '',
-              getVinLocationInfo(v).label,
-              v.engineNo || '',
-              v.color || '',
-              v.cmr || '',
-              v.warehouse || '',
-              v.date || '',
-              (v.defect && v.defect.trim()) ? v.defect : 'Без дефектов',
-              Number(v.defectCost) || 0
+            const kpiRows = [
+              ['Показатель по заказам и авто', 'Значение', '', 'Финансовые расчёты с логистикой', 'Сумма ($)'],
+              ['Всего контрактов', state.contracts.length, '', 'Договорённая сумма по актам', lpAgreedAll],
+              ['Всего авто по контрактам', totalCars, '', 'Минусуем дефекты по актам', -lpDefectAll],
+              ['Прибыло автомобилей', arrivedCars, '', 'Окончательная сумма к оплате', lpFinalAll],
+              ['В пути / Остаток', remCars, '', 'Уже оплачено логистам', lpPaidAll],
+              ['Всего VIN-номеров в базе', state.vins.length, '', 'Остаток к оплате логистам', lpUnpaidAll],
+              ['Авто с актом дефектов (VIN)', defectCars, '', 'Сумма дефектов по базе VIN', defectSum]
             ];
-          }));
-          const wsVins = XLSX.utils.aoa_to_sheet(vinRows);
-          wsVins['!cols'] = [
-            { wch: 5 }, { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 24 }, { wch: 20 },
-            { wch: 22 }, { wch: 20 }, { wch: 22 }, { wch: 46 }, { wch: 20 }, { wch: 28 }, { wch: 16 }
-          ];
-          XLSX.utils.book_append_sheet(wb, wsVins, 'Автомобили_VIN');
+            kpiRows.forEach(function (arr, idx) {
+              const rNum = 4 + idx;
+              const row = ws.getRow(rNum);
+              row.height = idx === 0 ? 24 : 21;
+              arr.forEach(function (val, cIdx) {
+                const cell = row.getCell(cIdx + 1);
+                if (cIdx === 2) return;
+                cell.value = val;
+                cell.border = borderThin;
+                if (idx === 0) {
+                  cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+                  cell.fill = headerFill;
+                  cell.alignment = { vertical: 'middle', horizontal: (cIdx === 1 || cIdx === 4) ? 'right' : 'left' };
+                } else {
+                  cell.font = { name: 'Calibri', size: 10, bold: (cIdx === 1 || cIdx === 4) };
+                  cell.fill = idx % 2 === 0 ? zebraFill : { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+                  cell.alignment = { vertical: 'middle', horizontal: (cIdx === 1 || cIdx === 4) ? 'right' : 'left' };
+                  if (cIdx === 1) cell.numFmt = '#,##0';
+                  if (cIdx === 4) cell.numFmt = '$#,##0';
+                  if (cIdx === 4 && idx === 2) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFB45309' } };
+                  if (cIdx === 4 && idx === 3) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1D4ED8' } };
+                  if (cIdx === 4 && idx === 4) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF047857' } };
+                  if (cIdx === 4 && idx === 5) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFBE123C' } };
+                }
+              });
+            });
+
+            if (chartContractsPng) {
+              const imgId1 = wb.addImage({ base64: chartContractsPng, extension: 'png' });
+              ws.addImage(imgId1, { tl: { col: 0, row: 12 }, ext: { width: 540, height: 270 } });
+            }
+            if (chartLogDistPng) {
+              const imgId2 = wb.addImage({ base64: chartLogDistPng, extension: 'png' });
+              ws.addImage(imgId2, { tl: { col: 3, row: 12 }, ext: { width: 460, height: 250 } });
+            }
+            if (chartLogisticsPng) {
+              const imgId3 = wb.addImage({ base64: chartLogisticsPng, extension: 'png' });
+              ws.addImage(imgId3, { tl: { col: 0, row: 27 }, ext: { width: 580, height: 290 } });
+            }
+          }
+
+          // SHEET 2: КОНТРАКТЫ
+          if (mode === 'all' || mode === 'overview' || mode === 'contracts') {
+            const ws = wb.addWorksheet('Контракты', { views: [{ state: 'frozen', ySplit: 4 }] });
+            setupPrint(ws);
+            const headers = ['№', '№ Контракта', 'Бренд', 'Модель и комплектация', 'Всего авто', 'Прибыло', 'Остаток', 'Прогресс', 'Логистическая компания', 'Примерная доставка (ETA)', 'Статус', 'Цвета', 'Примечания'];
+            ws.columns = [
+              { width: 5 }, { width: 20 }, { width: 13 }, { width: 34 }, { width: 12 },
+              { width: 11 }, { width: 11 }, { width: 11 }, { width: 22 }, { width: 30 },
+              { width: 18 }, { width: 26 }, { width: 42 }
+            ];
+            styleBanner(ws, headers.length, 'РЕЕСТР КОНТРАКТОВ И ЗАКАЗОВ', stampStr);
+
+            const hdrRowIdx = 4;
+            headers.forEach(function (h, i) { ws.getCell(hdrRowIdx, i + 1).value = h; });
+            styleHeaderRow(ws, hdrRowIdx, headers.length, ['center', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'left', 'left', 'center', 'left', 'left']);
+
+            state.contracts.forEach(function (c, idx) {
+              const rIdx = hdrRowIdx + 1 + idx;
+              const tot = Number(c.totalQty) || 0;
+              const arr = Number(c.arrivedQty) || 0;
+              const rem = Math.max(0, tot - arr);
+              const pct = tot > 0 ? arr / tot : 0;
+              const vals = [idx + 1, c.contractNo, c.brand, c.model, tot, arr, rem, pct, c.logisticsCompany || '—', c.eta || '—', c.status || '—', c.colors || '—', c.notes || ''];
+              const row = ws.getRow(rIdx);
+              row.height = 24;
+              vals.forEach(function (v, ci) {
+                const cell = row.getCell(ci + 1);
+                cell.value = v;
+                cell.border = borderThin;
+                cell.font = { name: 'Calibri', size: 10, bold: (ci === 1) };
+                if (idx % 2 === 1) cell.fill = zebraFill;
+                cell.alignment = {
+                  vertical: 'middle',
+                  horizontal: ci === 0 || ci === 10 ? 'center' : (ci >= 4 && ci <= 7 ? 'right' : 'left'),
+                  wrapText: true
+                };
+                if (ci >= 4 && ci <= 6) cell.numFmt = '#,##0';
+                if (ci === 7) cell.numFmt = '0%';
+                if (ci === 10) applyStatusStyle(cell, v);
+              });
+            });
+
+            const totRowIdx = hdrRowIdx + 1 + state.contracts.length;
+            const firstR = hdrRowIdx + 1;
+            const lastR = totRowIdx - 1;
+            const totRow = ws.getRow(totRowIdx);
+            totRow.height = 24;
+            for (let col = 1; col <= headers.length; col++) {
+              const cell = totRow.getCell(col);
+              cell.fill = totalFill;
+              cell.border = borderThin;
+              cell.font = { name: 'Calibri', size: 10.5, bold: true };
+            }
+            totRow.getCell(2).value = 'ИТОГО ПО КОНТРАКТАМ';
+            totRow.getCell(5).value = { formula: 'SUM(E' + firstR + ':E' + lastR + ')' };
+            totRow.getCell(5).numFmt = '#,##0';
+            totRow.getCell(6).value = { formula: 'SUM(F' + firstR + ':F' + lastR + ')' };
+            totRow.getCell(6).numFmt = '#,##0';
+            totRow.getCell(7).value = { formula: 'SUM(G' + firstR + ':G' + lastR + ')' };
+            totRow.getCell(7).numFmt = '#,##0';
+            totRow.getCell(8).value = { formula: 'IF(E' + totRowIdx + '>0,F' + totRowIdx + '/E' + totRowIdx + ',0)' };
+            totRow.getCell(8).numFmt = '0%';
+            ws.autoFilter = { from: { row: hdrRowIdx, column: 1 }, to: { row: lastR, column: headers.length } };
+
+            if (mode === 'contracts' && chartContractsPng) {
+              const imgId = wb.addImage({ base64: chartContractsPng, extension: 'png' });
+              ws.addImage(imgId, { tl: { col: 0, row: totRowIdx + 1 }, ext: { width: 640, height: 320 } });
+            }
+          }
+
+          // SHEET 3: АВТОМОБИЛИ (VIN)
+          if (mode === 'all' || mode === 'overview' || mode === 'vins') {
+            const ws = wb.addWorksheet('Автомобили_VIN', { views: [{ state: 'frozen', ySplit: 4 }] });
+            setupPrint(ws);
+            const headers = ['№', 'Контракт', 'Логистическая компания', 'Инвойс', 'Модель', 'VIN-номер', 'Положение', 'Номер двигателя', 'Цвет', 'Автовоз / CMR', 'Склад / Пост', 'Дата / Статус', 'Акт дефектов', 'Сумма дефекта ($)'];
+            ws.columns = [
+              { width: 6 }, { width: 18 }, { width: 20 }, { width: 18 }, { width: 22 },
+              { width: 20 }, { width: 13 }, { width: 18 }, { width: 18 }, { width: 20 },
+              { width: 34 }, { width: 20 }, { width: 26 }, { width: 16 }
+            ];
+            styleBanner(ws, headers.length, 'БАЗА АВТОМОБИЛЕЙ (VIN И ДВИГАТЕЛИ)', stampStr);
+
+            const hdrRowIdx = 4;
+            headers.forEach(function (h, i) { ws.getCell(hdrRowIdx, i + 1).value = h; });
+            styleHeaderRow(ws, hdrRowIdx, headers.length, ['center', 'left', 'left', 'left', 'left', 'left', 'center', 'left', 'left', 'left', 'left', 'left', 'left', 'right']);
+
+            state.vins.forEach(function (v, idx) {
+              const rIdx = hdrRowIdx + 1 + idx;
+              const c = contractMap[v.contractNo];
+              const logName = c ? (c.logisticsCompany || '') : '';
+              const loc = getVinLocationInfo(v).label;
+              const defTxt = (v.defect && v.defect.trim()) ? v.defect : 'Без дефектов';
+              const defCost = Number(v.defectCost) || 0;
+              const vals = [idx + 1, v.contractNo || '', logName, v.invoice || '', v.model || '', v.vin || '', loc, v.engineNo || '', v.color || '', v.cmr || '', v.warehouse || '', v.date || '', defTxt, defCost];
+              const row = ws.getRow(rIdx);
+              row.height = 20;
+              vals.forEach(function (val, ci) {
+                const cell = row.getCell(ci + 1);
+                cell.value = val;
+                cell.border = borderThin;
+                cell.font = { name: 'Calibri', size: 9.5, bold: (ci === 5) };
+                if (idx % 2 === 1) cell.fill = zebraFill;
+                cell.alignment = {
+                  vertical: 'middle',
+                  horizontal: ci === 0 || ci === 6 ? 'center' : (ci === 13 ? 'right' : 'left')
+                };
+                if (ci === 13) {
+                  cell.numFmt = '$#,##0';
+                  if (defCost > 0) {
+                    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF1F2' } };
+                    cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: 'FFBE123C' } };
+                  }
+                }
+                if (ci === 6) applyStatusStyle(cell, val);
+              });
+            });
+
+            const totRowIdx = hdrRowIdx + 1 + state.vins.length;
+            const firstR = hdrRowIdx + 1;
+            const lastR = totRowIdx - 1;
+            const totRow = ws.getRow(totRowIdx);
+            totRow.height = 24;
+            for (let col = 1; col <= headers.length; col++) {
+              const cell = totRow.getCell(col);
+              cell.fill = totalFill;
+              cell.border = borderThin;
+              cell.font = { name: 'Calibri', size: 10, bold: true };
+            }
+            totRow.getCell(2).value = 'ИТОГО АВТОМОБИЛЕЙ: ' + state.vins.length;
+            totRow.getCell(14).value = { formula: 'SUM(N' + firstR + ':N' + lastR + ')' };
+            totRow.getCell(14).numFmt = '$#,##0';
+            ws.autoFilter = { from: { row: hdrRowIdx, column: 1 }, to: { row: lastR, column: headers.length } };
+          }
+
+          // SHEET 4: ЛОГИСТИКА И ОПЛАТЫ
+          if (mode === 'all' || mode === 'overview' || mode === 'logistics') {
+            const ws = wb.addWorksheet('Логистика_и_оплаты', { views: [{ state: 'frozen', ySplit: 4 }] });
+            setupPrint(ws);
+            const headers = ['№', 'Логистическая компания', '№ Договора', 'Инвойс / Акт', 'Модель', 'Кол-во', 'Тариф ($)', 'Договорённая ($)', 'Дефекты (− $)', 'Окончательная ($)', 'Статус оплаты', 'Оплачено ($)', 'Остаток ($)'];
+            ws.columns = [
+              { width: 5 }, { width: 22 }, { width: 16 }, { width: 26 }, { width: 20 },
+              { width: 9 }, { width: 12 }, { width: 16 }, { width: 15 }, { width: 17 },
+              { width: 17 }, { width: 15 }, { width: 15 }
+            ];
+            styleBanner(ws, headers.length, 'ЛОГИСТИКА И ОПЛАТЫ — РАСЧЁТ ПО АКТАМ И ДЕФЕКТАМ', stampStr);
+
+            const hdrRowIdx = 4;
+            headers.forEach(function (h, i) { ws.getCell(hdrRowIdx, i + 1).value = h; });
+            styleHeaderRow(ws, hdrRowIdx, headers.length, ['center', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'right', 'center', 'right', 'right']);
+
+            let rIdx = hdrRowIdx + 1;
+            let rowCounter = 1;
+            const exportComps = (mode === 'logistics' && selectedLogisticsCompany !== 'ALL')
+              ? lpCompanies.filter(function (c) { return c.company === selectedLogisticsCompany; })
+              : lpCompanies;
+
+            exportComps.forEach(function (comp) {
+              const items = comp.items || [];
+              if (!items.length) return;
+              const startCompRow = rIdx;
+              items.forEach(function (it) {
+                const im = getLpItemMetrics(it);
+                const isPaid = it.paid === 'Оплачено';
+                const paidVal = isPaid ? im.finalAmt : 0;
+                const unpaidVal = isPaid ? 0 : im.finalAmt;
+                const vals = [rowCounter++, comp.company, comp.contractNo || '—', it.invoice || '—', it.model || '—', Number(it.qty || 0), Number(it.tariff || 0), im.agreed, im.defect, im.finalAmt, it.paid || 'Не оплачено', paidVal, unpaidVal];
+                const row = ws.getRow(rIdx);
+                row.height = 22;
+                vals.forEach(function (val, ci) {
+                  const cell = row.getCell(ci + 1);
+                  cell.value = val;
+                  cell.border = borderThin;
+                  cell.font = { name: 'Calibri', size: 10, bold: (ci === 9) };
+                  if (rowCounter % 2 === 0) cell.fill = zebraFill;
+                  cell.alignment = {
+                    vertical: 'middle',
+                    horizontal: ci === 0 || ci === 10 ? 'center' : (ci >= 5 && ci <= 9 || ci >= 11 ? 'right' : 'left')
+                  };
+                  if (ci === 5) cell.numFmt = '#,##0';
+                  if (ci >= 6 && ci <= 9 || ci >= 11) cell.numFmt = '$#,##0';
+                  if (ci === 8 && im.defect > 0) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFB45309' } };
+                  if (ci === 9) cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1D4ED8' } };
+                  if (ci === 10) applyStatusStyle(cell, val);
+                });
+                rIdx++;
+              });
+              const endCompRow = rIdx - 1;
+              const subRow = ws.getRow(rIdx);
+              subRow.height = 23;
+              for (let col = 1; col <= headers.length; col++) {
+                const c = subRow.getCell(col);
+                c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+                c.border = borderThin;
+                c.font = { name: 'Calibri', size: 10, bold: true };
+              }
+              subRow.getCell(2).value = 'Итого: ' + comp.company;
+              [6, 8, 9, 10, 12, 13].forEach(function (colIdx) {
+                const colLetter = String.fromCharCode(64 + colIdx);
+                subRow.getCell(colIdx).value = { formula: 'SUM(' + colLetter + startCompRow + ':' + colLetter + endCompRow + ')' };
+                subRow.getCell(colIdx).numFmt = colIdx === 6 ? '#,##0' : '$#,##0';
+              });
+              rIdx++;
+            });
+
+            if (rIdx > hdrRowIdx + 1) {
+              const totRow = ws.getRow(rIdx);
+              totRow.height = 26;
+              for (let col = 1; col <= headers.length; col++) {
+                const c = totRow.getCell(col);
+                c.fill = totalFill;
+                c.border = borderThin;
+                c.font = { name: 'Calibri', size: 10.5, bold: true };
+              }
+              totRow.getCell(2).value = 'ОБЩИЙ ИТОГ ПО ЛОГИСТИКЕ';
+              let tQty = 0, tAg = 0, tDef = 0, tFin = 0, tPaid = 0, tUnpaid = 0;
+              exportComps.forEach(function (comp) {
+                const m = getCompanyLogisticsMetrics(comp);
+                tQty += m.totalQty; tAg += m.agreedTotal; tDef += m.defectTotal;
+                tFin += m.finalTotal; tPaid += m.paidTotal; tUnpaid += m.unpaidTotal;
+              });
+              totRow.getCell(6).value = tQty; totRow.getCell(6).numFmt = '#,##0';
+              totRow.getCell(8).value = tAg; totRow.getCell(8).numFmt = '$#,##0';
+              totRow.getCell(9).value = tDef; totRow.getCell(9).numFmt = '$#,##0';
+              totRow.getCell(10).value = tFin; totRow.getCell(10).numFmt = '$#,##0';
+              totRow.getCell(12).value = tPaid; totRow.getCell(12).numFmt = '$#,##0';
+              totRow.getCell(13).value = tUnpaid; totRow.getCell(13).numFmt = '$#,##0';
+              rIdx++;
+            }
+
+            if (chartLogisticsPng) {
+              const imgId = wb.addImage({ base64: chartLogisticsPng, extension: 'png' });
+              ws.addImage(imgId, { tl: { col: 0, row: rIdx + 1 }, ext: { width: 640, height: 320 } });
+            }
+          }
 
           const today = new Date();
-          const yyyy = today.getFullYear();
-          const mm = String(today.getMonth() + 1).padStart(2, '0');
-          const dd = String(today.getDate()).padStart(2, '0');
-          const fileName = 'AutoCenter_Orders_' + yyyy + '-' + mm + '-' + dd + '.xlsx';
-          XLSX.writeFile(wb, fileName);
-          showToast('Скачан Excel-файл: ' + fileName);
+          const stampDate = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+          const nameMap = {
+            all: 'AutoCenter_Full_Report_',
+            overview: 'AutoCenter_Overview_Report_',
+            contracts: 'AutoCenter_Contracts_',
+            vins: 'AutoCenter_VIN_Base_',
+            logistics: 'AutoCenter_Logistics_Payments_'
+          };
+          const fileName = (nameMap[mode] || 'AutoCenter_Report_') + stampDate + '.xlsx';
+
+          const buffer = await wb.xlsx.writeBuffer();
+          const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showToast('Готово! Скачан отчёт Excel: ' + fileName);
         } catch (err) {
-          showToast('Ошибка при создании Excel');
+          console.error(err);
+          showToast('Ошибка при создании Excel-отчёта');
         }
+      }
+
+      function exportFullExcel() {
+        return exportStyledExcel('all');
       }
 
       function csvEscape(val) {
@@ -2191,7 +2633,7 @@
         });
 
         // VIN filters
-        ['vinSearch', 'filterVinContract', 'filterVinLocation', 'filterVinWarehouse', 'filterVinDefect'].forEach(function (id) {
+        ['vinSearch', 'filterVinContract', 'filterVinLocation', 'filterVinWarehouse'].forEach(function (id) {
           document.getElementById(id).addEventListener('input', renderVinsTable);
           document.getElementById(id).addEventListener('change', renderVinsTable);
         });
@@ -2343,7 +2785,11 @@
         });
 
         // Export / Import
-        document.getElementById('btnHeaderExportExcel').addEventListener('click', exportFullExcel);
+        document.getElementById('btnHeaderExportExcel').addEventListener('click', function () { exportStyledExcel('all'); });
+        document.getElementById('btnExportOverviewExcel').addEventListener('click', function () { exportStyledExcel('overview'); });
+        document.getElementById('btnExportContractsExcel').addEventListener('click', function () { exportStyledExcel('contracts'); });
+        document.getElementById('btnExportVinsExcel').addEventListener('click', function () { exportStyledExcel('vins'); });
+        document.getElementById('btnExportLogisticsExcel').addEventListener('click', function () { exportStyledExcel('logistics'); });
         document.getElementById('btnExportFullExcel').addEventListener('click', exportFullExcel);
         document.getElementById('btnExportContractsCsv').addEventListener('click', function () {
           const header = ['Контракт', 'Бренд', 'Модель', 'Всего', 'Прибыло', 'Остаток', 'Логистика', 'ETA', 'Статус', 'Цвета', 'Примечания'];
