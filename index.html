@@ -339,10 +339,22 @@
         </div>
 
         <!-- VIN Table -->
-        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+        
+      <div id="vinBulkBar" class="hidden bg-slate-900 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="text-xs font-semibold">Выбрано VIN: <span id="vinBulkCount" class="text-emerald-400 font-bold">0</span></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="bulkSetVinStatus('Ташкент')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">Прибыло: Ташкент</button>
+          <button type="button" onclick="bulkSetVinStatus('Сырдарья')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">Прибыло: Сырдарья</button>
+          <button type="button" onclick="bulkSetVinStatus('В пути')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-semibold transition">Отметить: В пути</button>
+          <button type="button" onclick="bulkSetVinCmr()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">Указать автовоз / CMR</button>
+          <button type="button" onclick="selectedVinIds.clear(); renderVinsTable();" class="px-2 py-1 text-xs text-slate-300 hover:text-white">Снять выделение</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
           <table class="w-full text-left border-collapse min-w-[860px]">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 w-8"><input type="checkbox" id="vinSelectAll" class="w-4 h-4 rounded border-slate-300 cursor-pointer" /></th>
                 <th class="py-3 px-4">Контракт / Инвойс</th>
                 <th class="py-3 px-4">Модель</th>
                 <th class="py-3 px-4">VIN-номер</th>
@@ -1108,6 +1120,8 @@
         }
         emptyEl.classList.add('hidden');
 
+        const inpCls = 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition';
+
         tbody.innerHTML = filtered.map(function (c) {
           const total = Number(c.totalQty) || 0;
           const arrived = Number(c.arrivedQty) || 0;
@@ -1116,56 +1130,102 @@
           const badgeClass = getStatusBadgeClass(c.status);
 
           return (
-            '<tr class="hover:bg-slate-50 transition">' +
-              '<td class="py-3.5 px-4 align-top">' +
-                '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" class="text-left group">' +
-                  '<div class="font-mono-code font-bold text-slate-900 group-hover:text-blue-600 transition">' + escapeHtml(c.contractNo) + '</div>' +
-                  '<div class="text-xs text-slate-500">' + escapeHtml(c.brand) + '</div>' +
-                '</button>' +
+            '<tr class="hover:bg-slate-50/80 transition">' +
+              '<td class="py-2.5 px-3 align-top min-w-[155px]">' +
+                '<input type="text" data-c-field="contractNo" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.contractNo) + '" class="font-mono-code font-bold text-slate-900 text-xs ' + inpCls + '" />' +
+                '<input type="text" data-c-field="brand" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.brand) + '" class="text-xs text-slate-500 mt-0.5 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3.5 px-4 align-top max-w-xs">' +
-                '<div class="text-slate-800 font-medium">' + escapeHtml(c.model) + '</div>' +
-                '<div class="text-xs text-slate-500 truncate mt-0.5" title="' + escapeHtml(c.colors) + '">' + escapeHtml(c.colors || '—') + '</div>' +
+              '<td class="py-2.5 px-3 align-top min-w-[200px] max-w-xs">' +
+                '<input type="text" data-c-field="model" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.model) + '" class="text-slate-800 font-medium text-xs ' + inpCls + '" />' +
+                '<input type="text" data-c-field="colors" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.colors || '') + '" placeholder="Цвета" class="text-[11px] text-slate-500 mt-0.5 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
-                '<div class="text-xs font-semibold text-slate-900">' + arrived + ' / ' + total + ' <span class="text-amber-600">(ост. ' + rem + ')</span></div>' +
-                '<div class="w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5">' +
-                  '<div class="h-full bg-emerald-500 rounded-full" style="width:' + pct + '%"></div>' +
+              '<td class="py-2.5 px-3 align-top whitespace-nowrap">' +
+                '<div class="flex items-center gap-1 text-xs font-semibold text-slate-800">' +
+                  '<input type="number" min="0" data-c-field="arrivedQty" data-c-id="' + escapeHtml(c.id) + '" value="' + arrived + '" class="w-12 px-1 py-0.5 text-center font-bold text-emerald-700 bg-emerald-50/60 border border-emerald-200 rounded outline-none" />' +
+                  '<span class="text-slate-400">/</span>' +
+                  '<input type="number" min="0" data-c-field="totalQty" data-c-id="' + escapeHtml(c.id) + '" value="' + total + '" class="w-12 px-1 py-0.5 text-center font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded outline-none" />' +
+                  '<span class="text-[11px] text-slate-400 ml-1" data-c-rem="' + escapeHtml(c.id) + '">(ост. ' + rem + ')</span>' +
+                '</div>' +
+                '<div class="w-28 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">' +
+                  '<div class="h-full bg-emerald-500 rounded-full" data-c-bar="' + escapeHtml(c.id) + '" style="width:' + pct + '%"></div>' +
                 '</div>' +
               '</td>' +
-              '<td class="py-3.5 px-4 align-top text-slate-700">' + escapeHtml(c.logisticsCompany || 'Уточняется') + '</td>' +
-              '<td class="py-3.5 px-4 align-top text-slate-700 text-xs">' + escapeHtml(c.eta || '—') + '</td>' +
-              '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
-                '<span class="px-2.5 py-1 text-xs font-semibold rounded-full border ' + badgeClass + '">' + escapeHtml(c.status) + '</span>' +
+              '<td class="py-2.5 px-3 align-top min-w-[140px]">' +
+                '<input type="text" data-c-field="logisticsCompany" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.logisticsCompany || '') + '" placeholder="Логист" class="text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3.5 px-4 align-top text-right whitespace-nowrap">' +
-                '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" class="px-2.5 py-1.5 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition">Детали</button>' +
+              '<td class="py-2.5 px-3 align-top min-w-[180px]">' +
+                '<input type="text" data-c-field="eta" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.eta || '') + '" placeholder="Маршрут / ETA" class="text-xs text-slate-700 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2.5 px-3 align-top whitespace-nowrap">' +
+                '<select data-c-field="status" data-c-id="' + escapeHtml(c.id) + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + badgeClass + '">' +
+                  '<option value="В пути"' + (c.status === 'В пути' ? ' selected' : '') + '>В пути</option>' +
+                  '<option value="Частично прибыло"' + (c.status === 'Частично прибыло' ? ' selected' : '') + '>Частично прибыло</option>' +
+                  '<option value="Прибыло"' + (c.status === 'Прибыло' ? ' selected' : '') + '>Прибыло</option>' +
+                  '<option value="Завершён"' + (c.status === 'Завершён' ? ' selected' : '') + '>Завершён</option>' +
+                '</select>' +
+              '</td>' +
+              '<td class="py-2.5 px-3 align-top text-right whitespace-nowrap">' +
+                '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" title="Подробности" class="px-2 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50 rounded">Карточка</button>' +
+                '<button type="button" data-delete-contract="' + escapeHtml(c.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
               '</td>' +
             '</tr>'
           );
         }).join('');
+
+        tbody.querySelectorAll('[data-c-field]').forEach(function (el) {
+          const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(evt, function () {
+            const cid = el.getAttribute('data-c-id');
+            const field = el.getAttribute('data-c-field');
+            const c = state.contracts.find(function (x) { return x.id === cid; });
+            if (!c) return;
+            c[field] = (field === 'arrivedQty' || field === 'totalQty') ? Number(el.value || 0) : el.value;
+            if (field === 'status') {
+              el.className = 'px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + getStatusBadgeClass(c.status);
+            }
+            if (field === 'arrivedQty' || field === 'totalQty') {
+              const t = Number(c.totalQty) || 0;
+              const a = Number(c.arrivedQty) || 0;
+              const remEl = tbody.querySelector('[data-c-rem="' + CSS.escape(cid) + '"]');
+              const barEl = tbody.querySelector('[data-c-bar="' + CSS.escape(cid) + '"]');
+              if (remEl) remEl.textContent = '(ост. ' + Math.max(0, t - a) + ')';
+              if (barEl) barEl.style.width = (t > 0 ? Math.min(100, Math.round((a / t) * 100)) : 0) + '%';
+            }
+            saveState();
+            renderKPIs();
+            renderOverviewCards();
+          });
+        });
+
+        tbody.querySelectorAll('[data-open-contract]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openContractDetail(btn.getAttribute('data-open-contract'));
+          });
+        });
+
+        tbody.querySelectorAll('[data-delete-contract]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const cid = btn.getAttribute('data-delete-contract');
+            if (!confirm('Удалить контракт?')) return;
+            state.contracts = state.contracts.filter(function (x) { return x.id !== cid; });
+            saveState();
+            renderAll();
+          });
+        });
       }
 
-      
-      function getVinLocationInfo(v) {
-        const dt = (v.date || '').toLowerCase();
-        const isArrived = dt.indexOf('прибыло') !== -1;
-        if (!isArrived) {
-          return { label: 'В пути', arrived: false, badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' };
-        }
-        const wh = (v.warehouse || '').toLowerCase();
-        if (wh.indexOf('ткад') !== -1 || wh.indexOf('tkad') !== -1 || wh.indexOf('ташкент') !== -1 || wh.indexOf('tashkent') !== -1 || wh.indexOf('sergeli') !== -1) {
-          return { label: 'Ташкент', arrived: true, badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-        }
-        if (wh.indexOf('гулистан') !== -1 || wh.indexOf('gulistan') !== -1 || wh.indexOf('сырдарь') !== -1 || wh.indexOf('сирдарь') !== -1 || wh.indexOf('syrdarya') !== -1) {
-          return { label: 'Сырдарья', arrived: true, badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' };
-        }
-        return { label: 'Прибыло', arrived: true, badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-      }
+      let selectedVinIds = new Set();
 
-      function renderLocBadge(v) {
-        const info = getVinLocationInfo(v);
-        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ' + info.badgeClass + '">' + escapeHtml(info.label) + '</span>';
+      function updateVinBulkBar() {
+        const bar = document.getElementById('vinBulkBar');
+        const cnt = document.getElementById('vinBulkCount');
+        if (!bar || !cnt) return;
+        if (selectedVinIds.size > 0) {
+          bar.classList.remove('hidden');
+          cnt.textContent = selectedVinIds.size;
+        } else {
+          bar.classList.add('hidden');
+        }
       }
 
       function renderVinsTable() {
@@ -1205,73 +1265,165 @@
             '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Сырдарья: ' + syrCnt + '</span>' +
             '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">В пути: ' + transitCnt + '</span>';
         }
-
-        const defectCount = filtered.filter(function (v) { return Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0); }).length;
-        const defectTotal = filtered.reduce(function (acc, v) { return acc + (Number(v.defectCost) || 0); }, 0);
-        const defectSummaryEl = document.getElementById('vinDefectSummary');
-        if (defectSummaryEl) {
-          defectSummaryEl.textContent = 'Акт дефектов: ' + defectCount + ' авто ($' + defectTotal.toLocaleString('ru-RU') + ')';
-          defectSummaryEl.className = defectCount > 0 ? 'font-semibold text-rose-600' : 'font-semibold text-emerald-700';
-        }
-        counter.textContent = 'Показано: ' + filtered.length + ' из ' + state.vins.length + ' авто';
+        if (counter) counter.textContent = 'Показано: ' + filtered.length + ' из ' + state.vins.length;
 
         if (filtered.length === 0) {
           tbody.innerHTML = '';
           emptyEl.classList.remove('hidden');
+          updateVinBulkBar();
           return;
         }
         emptyEl.classList.add('hidden');
 
+        const inpCls = 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition';
+
         tbody.innerHTML = filtered.map(function (v) {
+          const info = getVinLocationInfo(v);
+          const checked = selectedVinIds.has(v.id) ? ' checked' : '';
           return (
-            '<tr class="hover:bg-slate-50 transition">' +
-              '<td class="py-3 px-4 whitespace-nowrap">' +
-                '<div class="font-mono-code text-xs font-semibold text-blue-700">' + escapeHtml(v.contractNo) + '</div>' +
-                '<div class="font-mono-code text-[11px] text-slate-500 mt-0.5">' + escapeHtml(v.invoice || '—') + '</div>' +
+            '<tr class="hover:bg-slate-50/80 transition">' +
+              '<td class="py-2 px-3 align-top">' +
+                '<input type="checkbox" data-vin-chk="' + escapeHtml(v.id) + '"' + checked + ' class="w-4 h-4 rounded border-slate-300 cursor-pointer mt-1" />' +
               '</td>' +
-              '<td class="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">' + escapeHtml(v.model) + '</td>' +
-              '<td class="py-3 px-4 whitespace-nowrap">' +
-                '<div class="flex items-center gap-1.5">' +
-                  '<span class="font-mono-code text-xs font-semibold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">' + escapeHtml(v.vin) + '</span>' +
-                  '<button type="button" data-copy="' + escapeHtml(v.vin) + '" data-copy-label="VIN" class="p-1 text-slate-400 hover:text-blue-600 transition" title="Копировать VIN">' +
-                    '<i data-lucide="copy" class="w-3.5 h-3.5"></i>' +
-                  '</button>' +
-                '</div>' +
+              '<td class="py-2 px-2 align-top min-w-[140px]">' +
+                '<input type="text" data-v-field="contractNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.contractNo || '') + '" class="font-mono-code font-bold text-xs text-slate-900 ' + inpCls + '" />' +
+                '<input type="text" data-v-field="invoice" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.invoice || '') + '" placeholder="Инвойс" class="text-[11px] text-slate-500 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3 px-4 whitespace-nowrap" title="' + escapeHtml(v.warehouse || '') + '">' + renderLocBadge(v) + (v.date ? '<div class="text-[11px] text-slate-500 mt-1">' + escapeHtml(v.date) + '</div>' : '') + '</td>' +
-              '<td class="py-3 px-4 text-xs max-w-[220px]">' +
-                (function () {
-                  const hasDef = Boolean((v.defect && v.defect.trim()) || Number(v.defectCost) > 0);
-                  if (!hasDef) {
-                    return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Без дефектов</span>';
-                  }
-                  const costStr = Number(v.defectCost) > 0 ? ('<div class="font-bold text-rose-700 mt-0.5">$' + Number(v.defectCost).toLocaleString('ru-RU') + '</div>') : '';
-                  return '<div class="text-rose-700 font-medium leading-snug">' + escapeHtml(v.defect || 'Зафиксирован дефект') + '</div>' + costStr;
-                })() +
+              '<td class="py-2 px-2 align-top min-w-[140px]">' +
+                '<input type="text" data-v-field="model" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.model || '') + '" class="text-xs font-medium text-slate-800 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3 px-4 whitespace-nowrap">' +
-                '<div class="flex items-center gap-1.5">' +
-                  '<span class="font-mono-code text-xs text-slate-700">' + escapeHtml(v.engineNo || '—') + '</span>' +
-                  (v.engineNo ? (
-                    '<button type="button" data-copy="' + escapeHtml(v.engineNo) + '" data-copy-label="№ двигателя" class="p-1 text-slate-400 hover:text-blue-600 transition" title="Копировать № двигателя">' +
-                      '<i data-lucide="copy" class="w-3.5 h-3.5"></i>' +
-                    '</button>'
-                  ) : '') +
-                '</div>' +
+              '<td class="py-2 px-2 align-top min-w-[165px]">' +
+                '<input type="text" data-v-field="vin" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.vin || '') + '" class="font-mono-code text-xs font-semibold text-slate-900 ' + inpCls + '" />' +
               '</td>' +
-              '<td class="py-3 px-4 text-xs text-slate-700 whitespace-nowrap">' + escapeHtml(v.color || '—') + '</td>' +
-              '<td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">' + escapeHtml(v.cmr || '—') + '</td>' +
-              
-              '<td class="py-3 px-4 text-right whitespace-nowrap">' +
-                '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Удалить запись">' +
-                  '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
-                '</button>' +
+              '<td class="py-2 px-2 align-top min-w-[170px]">' +
+                '<select data-v-loc="' + escapeHtml(v.id) + '" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border outline-none cursor-pointer ' + info.badgeClass + '">' +
+                  '<option value="Ташкент"' + (info.label === 'Ташкент' ? ' selected' : '') + '>Ташкент (Прибыло)</option>' +
+                  '<option value="Сырдарья"' + (info.label === 'Сырдарья' ? ' selected' : '') + '>Сырдарья (Прибыло)</option>' +
+                  '<option value="В пути"' + (info.label === 'В пути' ? ' selected' : '') + '>В пути</option>' +
+                '</select>' +
+                '<input type="text" data-v-field="date" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.date || '') + '" placeholder="Дата / статус" class="text-[11px] text-slate-600 mt-1 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2 px-2 align-top min-w-[140px]">' +
+                '<input type="text" data-v-field="defect" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.defect || '') + '" placeholder="Дефект" class="text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="number" min="0" step="any" data-v-field="defectCost" data-v-id="' + escapeHtml(v.id) + '" value="' + Number(v.defectCost || 0) + '" placeholder="$" class="w-20 text-[11px] text-rose-700 font-semibold mt-0.5 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2 px-2 align-top min-w-[145px]">' +
+                '<input type="text" data-v-field="engineNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.engineNo || '') + '" placeholder="№ двигателя" class="font-mono-code text-xs text-slate-700 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2 px-2 align-top min-w-[115px]">' +
+                '<input type="text" data-v-field="color" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.color || '') + '" placeholder="Цвет" class="text-xs text-slate-700 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2 px-2 align-top min-w-[155px]">' +
+                '<input type="text" data-v-field="cmr" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.cmr || '') + '" placeholder="Автовоз / CMR" class="text-xs text-slate-700 ' + inpCls + '" />' +
+              '</td>' +
+              '<td class="py-2 px-2 align-top text-right whitespace-nowrap">' +
+                '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
               '</td>' +
             '</tr>'
           );
         }).join('');
 
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        tbody.querySelectorAll('[data-vin-chk]').forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            const vid = chk.getAttribute('data-vin-chk');
+            if (chk.checked) selectedVinIds.add(vid);
+            else selectedVinIds.delete(vid);
+            updateVinBulkBar();
+          });
+        });
+
+        const selectAllEl = document.getElementById('vinSelectAll');
+        if (selectAllEl) {
+          selectAllEl.checked = filtered.length > 0 && filtered.every(function (v) { return selectedVinIds.has(v.id); });
+          selectAllEl.onchange = function () {
+            if (selectAllEl.checked) {
+              filtered.forEach(function (v) { selectedVinIds.add(v.id); });
+            } else {
+              filtered.forEach(function (v) { selectedVinIds.delete(v.id); });
+            }
+            renderVinsTable();
+          };
+        }
+
+        tbody.querySelectorAll('[data-v-field]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const vid = el.getAttribute('data-v-id');
+            const field = el.getAttribute('data-v-field');
+            const v = state.vins.find(function (x) { return x.id === vid; });
+            if (!v) return;
+            v[field] = field === 'defectCost' ? Number(el.value || 0) : el.value;
+            saveState();
+            renderKPIs();
+          });
+        });
+
+        tbody.querySelectorAll('[data-v-loc]').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            const vid = sel.getAttribute('data-v-loc');
+            const v = state.vins.find(function (x) { return x.id === vid; });
+            if (!v) return;
+            const choice = sel.value;
+            const today = new Date().toLocaleDateString('ru-RU');
+            if (choice === 'Ташкент') {
+              v.warehouse = 'Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)';
+              v.date = today + ' (Прибыло)';
+            } else if (choice === 'Сырдарья') {
+              v.warehouse = 'Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)';
+              v.date = today + ' (Прибыло)';
+            } else {
+              v.date = 'В пути';
+            }
+            saveState();
+            renderVinsTable();
+            renderKPIs();
+          });
+        });
+
+        tbody.querySelectorAll('[data-delete-vin]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-delete-vin');
+            if (!confirm('Удалить запись VIN?')) return;
+            state.vins = state.vins.filter(function (x) { return x.id !== vid; });
+            selectedVinIds.delete(vid);
+            saveState();
+            renderVinsTable();
+            renderKPIs();
+          });
+        });
+
+        updateVinBulkBar();
+      }
+
+      
+      function bulkSetVinStatus(loc) {
+        const today = new Date().toLocaleDateString('ru-RU');
+        state.vins.forEach(function (v) {
+          if (!selectedVinIds.has(v.id)) return;
+          if (loc === 'Ташкент') {
+            v.warehouse = 'Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)';
+            v.date = today + ' (Прибыло)';
+          } else if (loc === 'Сырдарья') {
+            v.warehouse = 'Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)';
+            v.date = today + ' (Прибыло)';
+          } else {
+            v.date = 'В пути';
+          }
+        });
+        saveState();
+        renderVinsTable();
+        renderKPIs();
+        showToast('Статус обновлён для выбранных VIN');
+      }
+
+      function bulkSetVinCmr() {
+        const val = prompt('Введите номер автовоза / CMR для выбранных машин:');
+        if (val === null) return;
+        state.vins.forEach(function (v) {
+          if (selectedVinIds.has(v.id)) v.cmr = val.trim();
+        });
+        saveState();
+        renderVinsTable();
+        showToast('Автовоз / CMR обновлён');
       }
 
       function openContractDetail(contractId) {
