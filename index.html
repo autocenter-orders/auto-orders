@@ -43,6 +43,15 @@
       background: #cbd5e1;
       border-radius: 9999px;
     }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -91,6 +100,11 @@
           <span id="roleStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
           <button type="button" id="btnEditorLogin" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm"><span>Войти</span></button>
           <button type="button" id="btnEditorLogout" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition">Выйти</button>
+                    <div class="editor-only hidden inline-flex items-center rounded-lg border border-slate-700 bg-slate-800/80 overflow-hidden" title="Отменить / Вернуть изменение">
+            <button type="button" id="btnUndo" disabled class="px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-700 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition" title="Назад (Отменить)">↶</button>
+            <div class="w-px h-5 bg-slate-700"></div>
+            <button type="button" id="btnRedo" disabled class="px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-700 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition" title="Вперёд (Повторить)">↷</button>
+          </div>
           <button type="button" id="btnManualSave" class="editor-only hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Сохранить все изменения в браузере"><i data-lucide="save" class="w-4 h-4"></i><span class="hidden lg:inline">Сохранить</span></button>
           <button type="button" id="btnQuickExportJson" class="editor-only hidden bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать data.json со всеми правками"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden lg:inline">data.json</span></button>
           <button type="button" id="btnQuickAddOrder" class="editor-only hidden bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
@@ -832,6 +846,83 @@
         } catch (e) {}
       }
 
+      const undoStack = [];
+      const redoStack = [];
+      let lastSnapshotStr = '';
+      let isRestoringHistory = false;
+
+      function captureSnapshotStr() {
+        return JSON.stringify({
+          contracts: state.contracts,
+          vins: state.vins,
+          logisticsPayments: state.logisticsPayments
+        });
+      }
+
+      function updateUndoRedoButtons() {
+        const uBtn = document.getElementById('btnUndo');
+        const rBtn = document.getElementById('btnRedo');
+        if (uBtn) uBtn.disabled = undoStack.length === 0;
+        if (rBtn) rBtn.disabled = redoStack.length === 0;
+      }
+
+      function resetHistoryBaseline() {
+        undoStack.length = 0;
+        redoStack.length = 0;
+        lastSnapshotStr = captureSnapshotStr();
+        updateUndoRedoButtons();
+      }
+
+      function recordHistoryStep() {
+        if (isRestoringHistory) return;
+        const curr = captureSnapshotStr();
+        if (lastSnapshotStr && curr !== lastSnapshotStr) {
+          undoStack.push(lastSnapshotStr);
+          if (undoStack.length > 50) undoStack.shift();
+          redoStack.length = 0;
+        }
+        lastSnapshotStr = curr;
+        updateUndoRedoButtons();
+      }
+
+      function performUndo() {
+        if (!isEditor() || undoStack.length === 0) return;
+        isRestoringHistory = true;
+        try {
+          redoStack.push(captureSnapshotStr());
+          const prev = JSON.parse(undoStack.pop());
+          state.contracts = prev.contracts || [];
+          state.vins = prev.vins || [];
+          state.logisticsPayments = prev.logisticsPayments || [];
+          lastSnapshotStr = captureSnapshotStr();
+          saveState(false);
+          renderAll();
+          updateUndoRedoButtons();
+          showToast('Отменено (шаг назад)');
+        } finally {
+          isRestoringHistory = false;
+        }
+      }
+
+      function performRedo() {
+        if (!isEditor() || redoStack.length === 0) return;
+        isRestoringHistory = true;
+        try {
+          undoStack.push(captureSnapshotStr());
+          const next = JSON.parse(redoStack.pop());
+          state.contracts = next.contracts || [];
+          state.vins = next.vins || [];
+          state.logisticsPayments = next.logisticsPayments || [];
+          lastSnapshotStr = captureSnapshotStr();
+          saveState(false);
+          renderAll();
+          updateUndoRedoButtons();
+          showToast('Возвращено (шаг вперёд)');
+        } finally {
+          isRestoringHistory = false;
+        }
+      }
+
       function applyRolePermissions() {
         const editor = isEditor();
         const gateEl = document.getElementById('authGateScreen');
@@ -864,8 +955,21 @@
             errEl.classList.add('hidden');
             currentEditor = { username: matched.username, displayName: matched.displayName, loginAt: nowStamp() };
             try { localStorage.setItem(EDITOR_SESSION_KEY, JSON.stringify(currentEditor)); } catch (ex) {}
-            loadState();
+            applyRolePermissions();
+            const maybePromise = loadState();
+            switchTab(state.activeTab || 'overview');
             renderAll();
+            if (typeof requestAnimationFrame !== 'undefined') {
+              requestAnimationFrame(function () {
+                if (state.activeTab === 'overview') renderCharts();
+              });
+            }
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              maybePromise.then(function () {
+                resetHistoryBaseline();
+                renderAll();
+              });
+            }
             showToast('Добро пожаловать, ' + matched.displayName + '!');
           });
         }
@@ -982,8 +1086,9 @@
           state.vins = base.vins;
           state.logisticsPayments = base.logisticsPayments;
         }
-        if (!hasLocalEdits) {
-          fetchRemoteData(false);
+        resetHistoryBaseline();
+        if (!hasLocalEdits && typeof fetchRemoteData === 'function') {
+          return fetchRemoteData(false);
         }
       }
 
@@ -995,6 +1100,7 @@
 
       function saveState(fromServer) {
         if (!fromServer && !isEditor()) return;
+        if (!fromServer) recordHistoryStep();
         try {
           const ts = nowStamp();
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -2793,11 +2899,44 @@
             currentEditor = null;
             try { localStorage.removeItem(EDITOR_SESSION_KEY); } catch (e) {}
             selectedVinIds.clear();
-            renderAll();
+            undoStack.length = 0;
+            redoStack.length = 0;
+            applyRolePermissions();
+            ['contractsTableBody', 'vinsTableBody', 'logisticsCompaniesContainer', 'overviewContractsGrid'].forEach(function (tid) {
+              const el = document.getElementById(tid);
+              if (el) el.innerHTML = '';
+            });
             document.getElementById('gatePassword').value = '';
-            showToast('Вы вышли из системы');
+            const uInp = document.getElementById('gateUsername');
+            if (uInp) uInp.focus();
+            showToast('Портал заблокирован');
           });
         }
+        const undoBtn = document.getElementById('btnUndo');
+        if (undoBtn) undoBtn.addEventListener('click', performUndo);
+        const redoBtn = document.getElementById('btnRedo');
+        if (redoBtn) redoBtn.addEventListener('click', performRedo);
+        document.addEventListener('wheel', function (e) {
+          if (document.activeElement && document.activeElement.type === 'number') {
+            document.activeElement.blur();
+          }
+        }, { passive: true });
+        document.addEventListener('keydown', function (e) {
+          if (!isEditor()) return;
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            if (tag !== 'input' && tag !== 'textarea') {
+              e.preventDefault();
+              performUndo();
+            }
+          } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            if (tag !== 'input' && tag !== 'textarea') {
+              e.preventDefault();
+              performRedo();
+            }
+          }
+        });
         const loginForm = document.getElementById('editorLoginForm');
         if (loginForm) {
           loginForm.addEventListener('submit', async function (e) {
