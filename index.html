@@ -727,6 +727,8 @@
           .replace(/'/g, '&#39;');
       }
 
+            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "model": "008 ULTRA (50 ед.)", "amount": 47980, "paid": "Оплачено"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "model": "008 MAX (56 ед.)", "amount": 55830, "paid": "Оплачено"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "model": "Dongfeng Paladin (60 ед.)", "amount": 63260, "paid": "Оплачено"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "model": "008 MAX (24 ед.)", "amount": 25910, "paid": "Не оплачено"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "model": "008 MAX EV (15 ед.)", "amount": 16200, "paid": "Не оплачено"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "model": "008 ULTRA (70 ед.)", "amount": 75870, "paid": "Не оплачено"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "model": "212 Navigator (40 ед.)", "amount": 42970, "paid": "Не оплачено"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "model": "Dongfeng Z9 (20 ед.)", "amount": 18600, "paid": "Не подтверждено"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "model": "Hongqi E-QM5 (20 ед.)", "amount": 21390, "paid": "Не оплачено"}]}, {"company": "Horgos Honger", "contractNo": "", "items": [{"id": "lp-10", "invoice": "HH-20260820-2 / 2A,2B,2C", "model": "008 MAX (24 ед.)", "amount": 25896, "paid": "Оплачено"}, {"id": "lp-11", "invoice": "—", "model": "Aeolus L7 (50 ед.)", "amount": 54420, "paid": "Не оплачено"}, {"id": "lp-12", "invoice": "—", "model": "008 MAX (51 ед.)", "amount": 55510, "paid": "Не подтверждено"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
+
       function cloneBaseline() {
         return {
           contracts: JSON.parse(JSON.stringify(INITIAL_CONTRACTS)),
@@ -1228,6 +1230,18 @@
         }
       }
 
+      function getVinLocationInfo(v) {
+        const dt = String(v.date || '').toLowerCase();
+        const wh = String(v.warehouse || '').toLowerCase();
+        if (dt.indexOf('прибыло') !== -1 || dt.indexOf('delivered') !== -1) {
+          if (wh.indexOf('сырдар') !== -1 || wh.indexOf('syrdar') !== -1 || wh.indexOf('гулистан') !== -1 || wh.indexOf('gulistan') !== -1) {
+            return { label: 'Сырдарья', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' };
+          }
+          return { label: 'Ташкент', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+        return { label: 'В пути', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' };
+      }
+
       function renderVinsTable() {
         const tbody = document.getElementById('vinsTableBody');
         const emptyEl = document.getElementById('vinsEmptyState');
@@ -1717,9 +1731,6 @@
         const s = String(val === null || val === undefined ? '' : val).replace(/"/g, '""');
         return '"' + s + '"';
       }
-
-      
-      const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "model": "008 ULTRA (50 ед.)", "amount": 47980, "paid": "Оплачено"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "model": "008 MAX (56 ед.)", "amount": 55830, "paid": "Оплачено"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "model": "Dongfeng Paladin (60 ед.)", "amount": 63260, "paid": "Оплачено"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "model": "008 MAX (24 ед.)", "amount": 25910, "paid": "Не оплачено"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "model": "008 MAX EV (15 ед.)", "amount": 16200, "paid": "Не оплачено"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "model": "008 ULTRA (70 ед.)", "amount": 75870, "paid": "Не оплачено"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "model": "212 Navigator (40 ед.)", "amount": 42970, "paid": "Не оплачено"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "model": "Dongfeng Z9 (20 ед.)", "amount": 18600, "paid": "Не подтверждено"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "model": "Hongqi E-QM5 (20 ед.)", "amount": 21390, "paid": "Не оплачено"}]}, {"company": "Horgos Honger", "contractNo": "", "items": [{"id": "lp-10", "invoice": "HH-20260820-2 / 2A,2B,2C", "model": "008 MAX (24 ед.)", "amount": 25896, "paid": "Оплачено"}, {"id": "lp-11", "invoice": "—", "model": "Aeolus L7 (50 ед.)", "amount": 54420, "paid": "Не оплачено"}, {"id": "lp-12", "invoice": "—", "model": "008 MAX (51 ед.)", "amount": 55510, "paid": "Не подтверждено"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
       let selectedLogisticsCompany = 'ALL';
 
       function formatUsd(num) {
