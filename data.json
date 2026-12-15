@@ -1,5 +1,5 @@
 {
-  "updatedAt": "14.12.2026 11:42",
+  "updatedAt": "15.12.2026 09:20",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -72,10 +72,10 @@
       "brand": "Dongfeng",
       "model": "Fengxing T5 (Forthing T5)",
       "totalQty": 60,
-      "arrivedQty": 3,
+      "arrivedQty": 0,
       "logisticsCompany": "Khorgos Honger",
       "eta": "10 автовозов (30.11–07.12.2026, Хоргос) → ТКАД 54D",
-      "status": "Частично прибыло",
+      "status": "В пути",
       "colors": "Белый — 30, Зелёный — 15, Серый — 10 (по 55 серт.; 5 ед. уточняются)",
       "notes": "Продавец: Ningbo Yijin Import and Export Trade Co., Ltd (Китай) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $762 000 ($12 700/ед., FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nОтгружено по 10 инвойсам (A–K): 32 ед. ($406 400) | В базе: 60 из 60 VIN (сертификаты: 55 ед.)"
     },
@@ -3520,7 +3520,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "14.12.2026 (Прибыло)",
+      "date": "07.12.2026 (В пути)",
       "defect": "",
       "defectCost": 0
     },
@@ -3534,7 +3534,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "14.12.2026 (Прибыло)",
+      "date": "07.12.2026 (В пути)",
       "defect": "",
       "defectCost": 0
     },
@@ -3548,7 +3548,7 @@
       "color": "Зелёный (绿)",
       "cmr": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "14.12.2026 (Прибыло)",
+      "date": "07.12.2026 (В пути)",
       "defect": "",
       "defectCost": 0
     },
