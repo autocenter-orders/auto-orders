@@ -78,7 +78,7 @@
             <i data-lucide="wallet" class="w-4 h-4"></i>
             <span>Логистика и оплаты</span>
           </button>
-          <button type="button" data-tab="data" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+          <button type="button" data-tab="data" class="editor-only hidden nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
             <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
             <span>Импорт / Экспорт</span>
           </button>
@@ -88,9 +88,12 @@
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
           <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
-          <button type="button" id="btnManualSave" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Сохранить все изменения в браузере"><i data-lucide="save" class="w-4 h-4"></i><span class="hidden lg:inline">Сохранить</span></button>
-          <button type="button" id="btnQuickExportJson" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать data.json со всеми правками"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden lg:inline">data.json</span></button>
-          <button type="button" id="btnQuickAddOrder" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+          <span id="roleStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
+          <button type="button" id="btnEditorLogin" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm"><span>Войти</span></button>
+          <button type="button" id="btnEditorLogout" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition">Выйти</button>
+          <button type="button" id="btnManualSave" class="editor-only hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Сохранить все изменения в браузере"><i data-lucide="save" class="w-4 h-4"></i><span class="hidden lg:inline">Сохранить</span></button>
+          <button type="button" id="btnQuickExportJson" class="editor-only hidden bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать data.json со всеми правками"><i data-lucide="download" class="w-4 h-4"></i><span class="hidden lg:inline">data.json</span></button>
+          <button type="button" id="btnQuickAddOrder" class="editor-only hidden bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Новый заказ</span>
             <span class="sm:hidden">Заказ</span>
@@ -119,7 +122,7 @@
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>Логистика и оплаты</span>
         </button>
-        <button type="button" data-tab="data" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+        <button type="button" data-tab="data" class="editor-only hidden nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
           <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
           <span>Импорт / Экспорт</span>
         </button>
@@ -252,7 +255,7 @@
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
               <span>Скачать Excel</span>
             </button>
-            <button type="button" id="btnAddContractFromTab" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+            <button type="button" id="btnAddContractFromTab" class="editor-only hidden bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Добавить контракт</span>
             </button>
@@ -316,11 +319,11 @@
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
               <span>Скачать Excel</span>
             </button>
-            <button type="button" id="btnBulkAddVins" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+            <button type="button" id="btnBulkAddVins" class="editor-only hidden bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
               <i data-lucide="list-plus" class="w-4 h-4"></i>
               <span>Массово добавить VIN</span>
             </button>
-            <button type="button" id="btnAddSingleVin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+            <button type="button" id="btnAddSingleVin" class="editor-only hidden bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Добавить авто</span>
             </button>
@@ -504,7 +507,7 @@
           <span>Удалить контракт</span>
         </button>
         <div class="flex items-center gap-2">
-          <button type="button" id="btnDetailEdit" class="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5">
+          <button type="button" id="btnDetailEdit" class="editor-only hidden px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
             <span>Редактировать</span>
           </button>
@@ -715,6 +718,33 @@
   </div>
 
   <!-- Toast Notification -->
+  <!-- MODAL: EDITOR LOGIN -->
+  <div id="modalEditorLogin" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Вход для редактора</h3>
+          <p class="text-xs text-slate-500">Доступно для Behzod, Mardon и Botir</p>
+        </div>
+        <button type="button" data-close-modal="modalEditorLogin" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+      </div>
+      <form id="editorLoginForm" class="space-y-3">
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold text-slate-700 mb-1">Логин (Имя)</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Behzod / Mardon / Botir" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-slate-700 mb-1">Пароль</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Введите пароль" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div id="editorLoginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modalEditorLogin" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Отмена</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Войти</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 transition-all">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toastText">Готово</span>
@@ -725,6 +755,106 @@
       'use strict';
 
       const STORAGE_KEY = 'auto_orders_portal_v18_l8_40';
+      const EDITORS_CONFIG = [{"username": "behzod", "displayName": "Behzod", "hash": "b854d216dc71e414c2cd9da9bead0d3b00d30e3161e86b3ebedc4b3f8af2a862"}, {"username": "mardon", "displayName": "Mardon", "hash": "77f33cb3e69fcae2880e62588ea996ed1a89c06c1a9b6c70c0fdcf261df10f60"}, {"username": "botir", "displayName": "Botir", "hash": "301790d31381dbc648a366c75189ae602614ca938e8736135250850a74d10914"}];
+      const EDITOR_SESSION_KEY = 'auto_orders_editor_session_v1';
+      let currentEditor = null;
+
+      function isEditor() {
+        return Boolean(currentEditor && currentEditor.username);
+      }
+
+      async function sha256Hex(str) {
+        if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+          try {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          } catch (e) {}
+        }
+        // Pure-JS fallback for non-HTTPS contexts
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        let result = '';
+        const words = [];
+        const asciiBitLength = str.length * 8;
+        let hash = sha256Hex.h = sha256Hex.h || [];
+        let k = sha256Hex.k = sha256Hex.k || [];
+        let primeCounter = k.length;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        str += '\x80';
+        while (str.length % 64 - 56) str += '\x00';
+        for (let i = 0; i < str.length; i++) {
+          const j = str.charCodeAt(i);
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = ((asciiBitLength / maxWord) | 0);
+        words[words.length] = (asciiBitLength);
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? 0 : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      function loadEditorSession() {
+        try {
+          const raw = localStorage.getItem(EDITOR_SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.username && EDITORS_CONFIG.some(function (e) { return e.username === parsed.username; })) {
+              currentEditor = parsed;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function applyRolePermissions() {
+        const editor = isEditor();
+        document.querySelectorAll('.editor-only').forEach(function (el) {
+          el.classList.toggle('hidden', !editor);
+        });
+        const badge = document.getElementById('roleStatusBadge');
+        const loginBtn = document.getElementById('btnEditorLogin');
+        const logoutBtn = document.getElementById('btnEditorLogout');
+        if (badge) {
+          if (editor) {
+            badge.textContent = 'Редактор: ' + currentEditor.displayName;
+            badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          } else {
+            badge.textContent = 'Только просмотр';
+            badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+          }
+        }
+        if (loginBtn) loginBtn.classList.toggle('hidden', editor);
+        if (logoutBtn) logoutBtn.classList.toggle('hidden', !editor);
+        if (!editor && state.activeTab === 'data') {
+          switchTab('overview');
+        }
+      }
+
 
       // Grounded initial data from user's Google Drive spreadsheets (Buyurtmalar, ЛОГИСТИКА 2026, Новая таблица)
       const INITIAL_CONTRACTS = [{"id": "c-jslq-20261027-1", "contractNo": "JSLQ-20261027-1", "brand": "Dongfeng", "model": "Aeolus L7 EV (DFM6473M5FBBEV, 135 кВт, 61.83 кВт·ч, 530 км CLTC)", "totalQty": 20, "arrivedQty": 16, "logisticsCompany": "Khorgos Car Elephant", "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF", "status": "Частично прибыло", "colors": "Чёрно-белый (黑/白) — 20 ед.", "notes": "Продавец: FUCHEN INTERNATIONAL DEVELOPMENT LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 27.10.2026 | Сумма: $258 000 ($12 900/ед., FOB Хоргос)\nАдрес разгрузки: Uzbekistan, Syrdarya region, Syrdarya district, Elobod mfy, Birodarlik street, house №74\nТаможенный пост: 24009 \"Gulistan\" TIF | ГТД: 941920260000105447 от 21.11.2026"}, {"id": "c-xghrxs-2026-701", "contractNo": "XGHRXS-2026-701", "brand": "Changan Nevo", "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)", "totalQty": 14, "arrivedQty": 5, "logisticsCompany": "Khorgos Honger", "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF", "status": "Частично прибыло", "colors": "Белый (White / 白) — 14 ед.", "notes": "Продавец: HONG KONG HRLDA TRADING LIMITED (Гонконг) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $208 600 ($14 900/ед., EXW Хоргос)\nАдрес разгрузки: AUTOCENTER LLC, Tashkent ring road, Bunyodobod MFY, 54D | Пост: Sergeli TIF\nОстаток по контракту: 4 ед. (ожидают отгрузки и VIN-лист)."}, {"id": "c-hkcar260929-2", "contractNo": "HKCAR260929-2", "brand": "Dongfeng", "model": "Aeolus L7 EV 530 (DFM6473M5FBBEV, 135 кВт, 530 км)", "totalQty": 50, "arrivedQty": 50, "logisticsCompany": "Khorgos Honger", "eta": "Инвойсы 20.10.2026 (Хоргос) → 27 авто ТКАД 54D / 23 авто Сырдарья", "status": "Прибыло", "colors": "Чёрный (黑) — 20 ед., Чёрно-белый (黑/白) — 30 ед.", "notes": "Продавец: CHINA AUTOMOTIVE ROVER CO., LIMITED (Гонконг) | Отправитель: Xinjiang Dongqi Trading Co., Ltd.\nДата контракта: 29.09.2026 | Сумма: $645 000 ($12 900/ед., FCA Хоргос)\nРаспределение по складам: 27 ед. (26230A–C) → ТКАД 54D (Ташкент) | 23 ед. (26230D–F) → Гулистан (Сырдарья)"}, {"id": "c-hh-20260820-2", "contractNo": "HH-20260820-2", "brand": "Dongfeng eπ", "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)", "totalQty": 100, "arrivedQty": 79, "logisticsCompany": "Khorgos Honger", "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D", "status": "Частично прибыло", "colors": "Белый (晨曦白) / Чёрный салон — 41 ед.; Чёрный (夜影黑) / Чёрный салон — 33 ед.; Белый (晨曦白) / Коричневый салон — 14 ед.; Чёрный (夜影黑) / Коричневый салон — 12 ед.", "notes": "Продавец: NINGBO HENG HAN IMPORT AND EXPORT CO., LTD. (Китай/Гонконг) | Покупатель: ООО «AUTOCENTER»\nДата контракта: 20.08.2026 | Сумма: $2 238 000 (100 ед. × $22 300 = $2 230 000 по 15 инвойсам, FOB Хоргос)\nСклад выгрузки: ТКАД 54D, Ташкент (Sergeli TIF)\nПримечание по 2F (吉ARF981): в CMR KBB250353 указаны 5 других VIN (LDP45B96...), а в инвойсе HH-20260820-2F — 4 VIN (LDP45G96...); в базу внесены 4 VIN из инвойса."}, {"id": "c-df26pv-193uz018-l8", "contractNo": "DF26PV-193UZ018 (L8)", "brand": "Dongfeng", "model": "Aeolus L8 112plus Top (2025, PHEV)", "totalQty": 40, "arrivedQty": 0, "logisticsCompany": "Khorgos Honger", "eta": "7 автовозов (отгр. 07.12.2026, Хоргос) → план 20 Ташкент / 20 Сырдарья", "status": "В пути", "colors": "Серый / Белый салон — 29 ед., Серебристый / Оранжевый салон — 11 ед.", "notes": "Продавец: Xinjiang Dongqi Trading Co., Ltd. | Покупатель: AUTOCENTER LLC\nКонтракт №DF26PV-193UZ018 от 21/25.04.2026 (общий: 120 авто на $1 924 000 — 60 Paladin 4WD, 20 Z9 4WD, 40 L8)\nТекущая отгрузка (Item 4): 40 ед. Dongfeng L8 112plus Top × $14 500 = $580 000 (FCA/FOB Хоргос)\nПлан выгрузки: предварительно 20 авто Ташкент (ТКАД 54D) + 20 авто Сырдарья (в CMR указан ТКАД 54D)"}, {"id": "c-yj-20261019-10", "contractNo": "YJ-20261019-10", "brand": "Dongfeng", "model": "Fengxing T5 (Forthing T5)", "totalQty": 60, "arrivedQty": 0, "logisticsCompany": "Khorgos Honger", "eta": "10 автовозов (30.11–07.12.2026, Хоргос) → ТКАД 54D", "status": "В пути", "colors": "Белый — 30, Зелёный — 15, Серый — 10 (по 55 серт.; 5 ед. уточняются)", "notes": "Продавец: Ningbo Yijin Import and Export Trade Co., Ltd (Китай) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $762 000 ($12 700/ед., FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nОтгружено по 10 инвойсам (A–K): 32 ед. ($406 400) | В базе: 60 из 60 VIN (сертификаты: 55 ед.)"}, {"id": "c-ykjsq-26101701", "contractNo": "YKJSQ-26101701", "brand": "Hongqi", "model": "E-QM5 500KM", "totalQty": 40, "arrivedQty": 40, "logisticsCompany": "Khorgos Honger", "eta": "5 автовозов (отгр. 18.11.2026, Хоргос) → ТКАД 54D", "status": "Прибыло", "colors": "Чёрный (黑色/Black) — 40 ед.", "notes": "Продавец: Yingkou Jinshiqi Automobile Rental Co., Ltd | Покупатель: AUTOCENTER LLC\nДата контракта: 17.10.2026 | Сумма: $472 000 ($11 800/ед., FCA/FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nПеревозчик по CMR: 霍尔果斯市凯博国际货运代理有限公司 (5 автовозов по 8 ед., $94 400 каждый)"}, {"id": "c-25-lt-uz01-lm", "contractNo": "25/LT-UZ01-LM", "brand": "Joylong", "model": "HKL6540A (A5, 2TZH 2.438L, бензин, 19 мест)", "totalQty": 50, "arrivedQty": 10, "logisticsCompany": "Chongqing Kude", "eta": "10 ед. прибыли (Ташкент, 15.12.2026); 20 ед. на Nur Zholy; 20 ед. в пути (Chongqing Kude)", "status": "Частично прибыло", "colors": "Белый (White / 白色漆), серый салон — 50 ед.", "notes": "Продавец: JIANGSU JOYLONG AUTOMOBILE CO., LTD. (Китай) | Покупатель: LLC «LUXE MOTORS» (в PI 1–15: LLC «AUTOCENTER»)\nДата контракта: 01.04.2025 | Сумма: $755 500 (50 ед. × $15 110, EXW Янчжоу / FOB Хоргос по PI)\nЛогистика: Chongqing Kude | Адрес доставки: Ташкент, Сергелийский р-н, ТКАД 54 (Sergeli TIF)\nВ базе: 50 из 50 VIN и 50 из 50 номеров двигателей (30 по 合格证 + 20 по списку)."}, {"id": "c-bqgj-3690-26033", "contractNo": "BQGJ.3690.26033", "brand": "BAIC", "model": "BJ40e (17) · BJ60e Flagship (35) · Titan700 Glory (5) · Titan700 Flagship (3)", "totalQty": 60, "arrivedQty": 12, "logisticsCompany": "Chongqing Kude", "eta": "12 ед. прибыли (13.11 и 23.11.2026); 35 ед. с VIN в пути/ожидают отгрузки; 13 ед. ожидают VIN", "status": "Частично прибыло", "colors": "По базе (47 VIN): Чёрный (极夜黑) — 29, Белый (雪域白) — 15, Серый (未来灰) — 3", "notes": "Продавец: BAIC International Development Co., Ltd. (Пекин) | Покупатель: Autocenter LLC (Ташкент, Сергелийский р-н, ул. Бунёдобод, ТКАД 54D)\nУсловия: EXW Beijing, China | Сумма: $1 917 450 (60 ед.): BJ40e (BJ2030V411 MSHEV) × 17 ($25 100 = $426 700), BJ60e Flagship (BJ2030V601 MSHEV) × 35 ($34 430 = $1 205 050), Titan700 1.5T Glory (BJ2030V603 MSHEV) × 5 ($32 000 = $160 000), Titan700 1.5T Flagship (BJ2030V602 MSHEV) × 3 ($41 900 = $125 700).\nВ базе: 47 из 60 VIN и № двигателей (30 по списку BJ60e/BJ60 + 17 по списку BJ40e)."}];
@@ -832,6 +962,7 @@
       }
 
       function saveState(fromServer) {
+        if (!fromServer && !isEditor()) return;
         try {
           const ts = nowStamp();
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1175,7 +1306,8 @@
         }
         emptyEl.classList.add('hidden');
 
-        const inpCls = 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition';
+        const inpCls = isEditor() ? 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition' : 'w-full px-1.5 py-0.5 bg-transparent border border-transparent rounded outline-none cursor-default';
+        const cRo = isEditor() ? '' : ' readonly';
 
         tbody.innerHTML = filtered.map(function (c) {
           const total = Number(c.totalQty) || 0;
@@ -1187,18 +1319,18 @@
           return (
             '<tr class="hover:bg-slate-50/80 transition">' +
               '<td class="py-2.5 px-3 align-top min-w-[155px]">' +
-                '<input type="text" data-c-field="contractNo" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.contractNo) + '" class="font-mono-code font-bold text-slate-900 text-xs ' + inpCls + '" />' +
-                '<input type="text" data-c-field="brand" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.brand) + '" class="text-xs text-slate-500 mt-0.5 ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="contractNo" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.contractNo) + '" class="font-mono-code font-bold text-slate-900 text-xs ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="brand" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.brand) + '" class="text-xs text-slate-500 mt-0.5 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2.5 px-3 align-top min-w-[200px] max-w-xs">' +
-                '<input type="text" data-c-field="model" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.model) + '" class="text-slate-800 font-medium text-xs ' + inpCls + '" />' +
-                '<input type="text" data-c-field="colors" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.colors || '') + '" placeholder="Цвета" class="text-[11px] text-slate-500 mt-0.5 ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="model" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.model) + '" class="text-slate-800 font-medium text-xs ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="colors" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.colors || '') + '" placeholder="Цвета" class="text-[11px] text-slate-500 mt-0.5 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2.5 px-3 align-top whitespace-nowrap">' +
                 '<div class="flex items-center gap-1 text-xs font-semibold text-slate-800">' +
-                  '<input type="number" min="0" data-c-field="arrivedQty" data-c-id="' + escapeHtml(c.id) + '" value="' + arrived + '" class="w-12 px-1 py-0.5 text-center font-bold text-emerald-700 bg-emerald-50/60 border border-emerald-200 rounded outline-none" />' +
+                  '<input type="number" min="0"' + cRo + ' data-c-field="arrivedQty" data-c-id="' + escapeHtml(c.id) + '" value="' + arrived + '" class="w-12 px-1 py-0.5 text-center font-bold text-emerald-700 bg-emerald-50/60 border border-emerald-200 rounded outline-none" />' +
                   '<span class="text-slate-400">/</span>' +
-                  '<input type="number" min="0" data-c-field="totalQty" data-c-id="' + escapeHtml(c.id) + '" value="' + total + '" class="w-12 px-1 py-0.5 text-center font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded outline-none" />' +
+                  '<input type="number" min="0"' + cRo + ' data-c-field="totalQty" data-c-id="' + escapeHtml(c.id) + '" value="' + total + '" class="w-12 px-1 py-0.5 text-center font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded outline-none" />' +
                   '<span class="text-[11px] text-slate-400 ml-1" data-c-rem="' + escapeHtml(c.id) + '">(ост. ' + rem + ')</span>' +
                 '</div>' +
                 '<div class="w-28 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">' +
@@ -1206,13 +1338,13 @@
                 '</div>' +
               '</td>' +
               '<td class="py-2.5 px-3 align-top min-w-[140px]">' +
-                '<input type="text" data-c-field="logisticsCompany" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.logisticsCompany || '') + '" placeholder="Логист" class="text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="logisticsCompany" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.logisticsCompany || '') + '" placeholder="Логист" class="text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2.5 px-3 align-top min-w-[180px]">' +
-                '<input type="text" data-c-field="eta" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.eta || '') + '" placeholder="Маршрут / ETA" class="text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="text"' + cRo + ' data-c-field="eta" data-c-id="' + escapeHtml(c.id) + '" value="' + escapeHtml(c.eta || '') + '" placeholder="Маршрут / ETA" class="text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2.5 px-3 align-top whitespace-nowrap">' +
-                '<select data-c-field="status" data-c-id="' + escapeHtml(c.id) + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + badgeClass + '">' +
+                '<select' + (isEditor() ? '' : ' disabled') + ' data-c-field="status" data-c-id="' + escapeHtml(c.id) + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + badgeClass + '">' +
                   '<option value="В пути"' + (c.status === 'В пути' ? ' selected' : '') + '>В пути</option>' +
                   '<option value="Частично прибыло"' + (c.status === 'Частично прибыло' ? ' selected' : '') + '>Частично прибыло</option>' +
                   '<option value="Прибыло"' + (c.status === 'Прибыло' ? ' selected' : '') + '>Прибыло</option>' +
@@ -1221,7 +1353,7 @@
               '</td>' +
               '<td class="py-2.5 px-3 align-top text-right whitespace-nowrap">' +
                 '<button type="button" data-open-contract="' + escapeHtml(c.id) + '" title="Подробности" class="px-2 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50 rounded">Карточка</button>' +
-                '<button type="button" data-delete-contract="' + escapeHtml(c.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
+                '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-delete-contract="' + escapeHtml(c.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
               '</td>' +
             '</tr>'
           );
@@ -1342,7 +1474,9 @@
         }
         emptyEl.classList.add('hidden');
 
-        const inpCls = 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition';
+        const inpCls = isEditor() ? 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition' : 'w-full px-1.5 py-0.5 bg-transparent border border-transparent rounded outline-none cursor-default';
+        const vRo = isEditor() ? '' : ' readonly';
+        const vDis = isEditor() ? '' : ' disabled';
 
         tbody.innerHTML = filtered.map(function (v) {
           const info = getVinLocationInfo(v);
@@ -1350,37 +1484,37 @@
           return (
             '<tr class="hover:bg-slate-50/80 transition">' +
               '<td class="py-2 px-3 align-top">' +
-                '<input type="checkbox" data-vin-chk="' + escapeHtml(v.id) + '"' + checked + ' class="w-4 h-4 rounded border-slate-300 cursor-pointer mt-1" />' +
+                '<input type="checkbox" style="' + (isEditor() ? '' : 'display:none') + '" data-vin-chk="' + escapeHtml(v.id) + '"' + checked + ' class="w-4 h-4 rounded border-slate-300 cursor-pointer mt-1" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[140px]">' +
-                '<input type="text" data-v-field="contractNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.contractNo || '') + '" class="font-mono-code font-bold text-xs text-slate-900 ' + inpCls + '" />' +
-                '<input type="text" data-v-field="invoice" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.invoice || '') + '" placeholder="Инвойс" class="text-[11px] text-slate-500 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="contractNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.contractNo || '') + '" class="font-mono-code font-bold text-xs text-slate-900 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="invoice" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.invoice || '') + '" placeholder="Инвойс" class="text-[11px] text-slate-500 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[140px]">' +
-                '<input type="text" data-v-field="model" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.model || '') + '" class="text-xs font-medium text-slate-800 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="model" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.model || '') + '" class="text-xs font-medium text-slate-800 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[165px]">' +
-                '<input type="text" data-v-field="vin" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.vin || '') + '" class="font-mono-code text-xs font-semibold text-slate-900 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="vin" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.vin || '') + '" class="font-mono-code text-xs font-semibold text-slate-900 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[170px]">' +
-                '<select data-v-loc="' + escapeHtml(v.id) + '" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border outline-none cursor-pointer ' + info.badgeClass + '">' +
+                '<select' + vDis + ' data-v-loc="' + escapeHtml(v.id) + '" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border outline-none cursor-pointer ' + info.badgeClass + '">' +
                   '<option value="Ташкент"' + (info.label === 'Ташкент' ? ' selected' : '') + '>Ташкент (Прибыло)</option>' +
                   '<option value="Сырдарья"' + (info.label === 'Сырдарья' ? ' selected' : '') + '>Сырдарья (Прибыло)</option>' +
                   '<option value="В пути"' + (info.label === 'В пути' ? ' selected' : '') + '>В пути</option>' +
                 '</select>' +
-                '<input type="text" data-v-field="date" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.date || '') + '" placeholder="Дата / статус" class="text-[11px] text-slate-600 mt-1 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="date" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.date || '') + '" placeholder="Дата / статус" class="text-[11px] text-slate-600 mt-1 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[145px]">' +
-                '<input type="text" data-v-field="engineNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.engineNo || '') + '" placeholder="№ двигателя" class="font-mono-code text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="engineNo" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.engineNo || '') + '" placeholder="№ двигателя" class="font-mono-code text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[115px]">' +
-                '<input type="text" data-v-field="color" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.color || '') + '" placeholder="Цвет" class="text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="color" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.color || '') + '" placeholder="Цвет" class="text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top min-w-[155px]">' +
-                '<input type="text" data-v-field="cmr" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.cmr || '') + '" placeholder="Автовоз / CMR" class="text-xs text-slate-700 ' + inpCls + '" />' +
+                '<input type="text" ' + vRo + ' data-v-field="cmr" data-v-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(v.cmr || '') + '" placeholder="Автовоз / CMR" class="text-xs text-slate-700 ' + inpCls + '" />' +
               '</td>' +
               '<td class="py-2 px-2 align-top text-right whitespace-nowrap">' +
-                '<button type="button" data-delete-vin="' + escapeHtml(v.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
+                '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-delete-vin="' + escapeHtml(v.id) + '" title="Удалить" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 rounded">×</button>' +
               '</td>' +
             '</tr>'
           );
@@ -2325,10 +2459,10 @@
             (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') +
             '">' + escapeHtml(p.label) + '</button>';
         }).join('') +
-        '<div class="inline-flex items-center gap-1 ml-1">' +
+        (isEditor() ? '<div class="inline-flex items-center gap-1 ml-1">' +
           '<input type="text" id="newLogisticsCompName" placeholder="Новая компания..." class="w-36 px-2.5 py-1 rounded-lg text-xs border border-slate-300 bg-white outline-none focus:border-slate-500" />' +
           '<button type="button" id="btnAddLogisticsCompany" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">+ Компания</button>' +
-        '</div>';
+        '</div>' : '');
 
         pillsEl.querySelectorAll('[data-log-company]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -2369,35 +2503,35 @@
             return '<tr class="border-t border-slate-100 hover:bg-slate-50/70">' +
               '<td class="px-2.5 py-2 text-xs text-slate-400">' + (idx + 1) + '</td>' +
               '<td class="px-2.5 py-2">' +
-                '<input type="text" data-lp-field="invoice" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.invoice || '') + '" placeholder="Инвойс / акт" class="w-full min-w-[130px] px-2 py-1 text-xs font-mono text-slate-700 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+                '<input type="text" data-lp-field="invoice"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.invoice || '') + '" placeholder="Инвойс / акт" class="w-full min-w-[130px] px-2 py-1 text-xs font-mono text-slate-700 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2.5 py-2">' +
-                '<input type="text" data-lp-field="model" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.model || '') + '" placeholder="Модель" class="w-full min-w-[120px] px-2 py-1 text-sm font-medium text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+                '<input type="text" data-lp-field="model"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.model || '') + '" placeholder="Модель" class="w-full min-w-[120px] px-2 py-1 text-sm font-medium text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2 py-2 text-right">' +
-                '<input type="number" step="1" data-lp-field="qty" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.qty || 0) + '" class="w-16 px-1.5 py-1 text-xs font-semibold text-slate-700 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+                '<input type="number" step="1" data-lp-field="qty"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.qty || 0) + '" class="w-16 px-1.5 py-1 text-xs font-semibold text-slate-700 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2 py-2 text-right">' +
-                '<input type="number" step="any" data-lp-field="tariff" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.tariff || 0) + '" class="w-20 px-1.5 py-1 text-xs text-slate-600 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+                '<input type="number" step="any" data-lp-field="tariff"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + Number(it.tariff || 0) + '" class="w-20 px-1.5 py-1 text-xs text-slate-600 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2.5 py-2 text-right">' +
-                '<input type="number" step="any" data-lp-field="agreedAmount" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.agreed + '" class="w-24 px-2 py-1 text-sm font-semibold text-slate-900 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
+                '<input type="number" step="any" data-lp-field="agreedAmount"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.agreed + '" class="w-24 px-2 py-1 text-sm font-semibold text-slate-900 text-right bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2.5 py-2 text-right">' +
-                '<input type="number" step="any" data-lp-field="defectAmount" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.defect + '" class="w-24 px-2 py-1 text-sm font-semibold text-amber-700 text-right bg-amber-50/50 border border-transparent hover:border-amber-200 focus:border-amber-400 focus:bg-white rounded outline-none" />' +
+                '<input type="number" step="any" data-lp-field="defectAmount"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + im.defect + '" class="w-24 px-2 py-1 text-sm font-semibold text-amber-700 text-right bg-amber-50/50 border border-transparent hover:border-amber-200 focus:border-amber-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
               '<td class="px-2.5 py-2 text-right whitespace-nowrap">' +
                 '<span data-lp-row-final="' + compIdx + '-' + idx + '" class="text-sm font-bold text-blue-900">' + formatUsd(im.finalAmt) + '</span>' +
               '</td>' +
               '<td class="px-2.5 py-2 text-right whitespace-nowrap">' +
-                '<select data-lp-field="paid" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + selectCls + '">' +
+                '<select' + (isEditor() ? '' : ' disabled') + ' data-lp-field="paid" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + selectCls + '">' +
                   '<option value="Оплачено"' + (it.paid === 'Оплачено' ? ' selected' : '') + '>Оплачено</option>' +
                   '<option value="Не оплачено"' + (it.paid === 'Не оплачено' ? ' selected' : '') + '>Не оплачено</option>' +
                   '<option value="Не подтверждено"' + (it.paid === 'Не подтверждено' ? ' selected' : '') + '>Не подтверждено</option>' +
                 '</select>' +
               '</td>' +
               '<td class="px-2 py-2 text-center">' +
-                '<button type="button" data-lp-del="1" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" title="Удалить строку" class="text-slate-300 hover:text-rose-600 px-1.5 py-0.5 text-sm font-bold transition">×</button>' +
+                '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-lp-del="1" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" title="Удалить строку" class="text-slate-300 hover:text-rose-600 px-1.5 py-0.5 text-sm font-bold transition">×</button>' +
               '</td>' +
             '</tr>';
           }).join('') : '<tr><td colspan="10" class="px-4 py-5 text-center text-sm text-slate-400">Пока нет актов — нажмите «+ Добавить акт», чтобы внести расчёт</td></tr>';
@@ -2406,10 +2540,10 @@
             '<div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
               '<div class="flex items-center gap-2.5 flex-wrap">' +
                 '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(comp.company) + '</h3>' +
-                '<input type="text" data-lp-comp-field="contractNo" data-comp-idx="' + compIdx + '" value="' + escapeHtml(comp.contractNo || '') + '" placeholder="№ договора" class="w-36 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-mono outline-none focus:border-slate-400" />' +
+                '<input type="text" data-lp-comp-field="contractNo"' + (isEditor() ? '' : ' readonly') + ' data-comp-idx="' + compIdx + '" value="' + escapeHtml(comp.contractNo || '') + '" placeholder="№ договора" class="w-36 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-mono outline-none focus:border-slate-400" />' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-2 text-xs">' +
-                '<button type="button" data-lp-add="' + compIdx + '" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">+ Добавить акт</button>' +
+                '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-lp-add="' + compIdx + '" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">+ Добавить акт</button>' +
               '</div>' +
             '</div>' +
 
@@ -2540,6 +2674,7 @@
         updateLogisticsSummaries();
       }
       function renderAll() {
+        applyRolePermissions();
         populateFilterDropdowns();
         renderKPIs();
         renderOverviewCards();
@@ -2581,7 +2716,8 @@
             }
           } catch (e) {}
           if (hasEdits) {
-            loadState();
+            loadEditorSession();
+      loadState();
             renderAll();
             showToast('Обновлено: ваши сохранённые правки сохранены!');
           } else {
@@ -2603,6 +2739,52 @@
           selectedVinIds.clear();
           renderVinsTable();
         });
+        const loginBtn = document.getElementById('btnEditorLogin');
+        if (loginBtn) {
+          loginBtn.addEventListener('click', function () {
+            document.getElementById('editorLoginError').classList.add('hidden');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            openModal('modalEditorLogin');
+            setTimeout(function () { document.getElementById('loginUsername').focus(); }, 50);
+          });
+        }
+        const logoutBtn = document.getElementById('btnEditorLogout');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', function () {
+            currentEditor = null;
+            try { localStorage.removeItem(EDITOR_SESSION_KEY); } catch (e) {}
+            selectedVinIds.clear();
+            renderAll();
+            showToast('Вы вышли в режим «Только просмотр»');
+          });
+        }
+        const loginForm = document.getElementById('editorLoginForm');
+        if (loginForm) {
+          loginForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const uname = (document.getElementById('loginUsername').value || '').trim().toLowerCase();
+            const pwd = (document.getElementById('loginPassword').value || '').trim();
+            const errEl = document.getElementById('editorLoginError');
+            const matched = EDITORS_CONFIG.find(function (ed) { return ed.username === uname; });
+            if (!matched) {
+              errEl.textContent = 'Неверный логин. Доступно: Behzod, Mardon, Botir';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            const h = await sha256Hex(pwd);
+            if (h !== matched.hash) {
+              errEl.textContent = 'Неверный пароль';
+              errEl.classList.remove('hidden');
+              return;
+            }
+            currentEditor = { username: matched.username, displayName: matched.displayName, loginAt: nowStamp() };
+            try { localStorage.setItem(EDITOR_SESSION_KEY, JSON.stringify(currentEditor)); } catch (ex) {}
+            closeModal('modalEditorLogin');
+            renderAll();
+            showToast('Добро пожаловать, ' + matched.displayName + '! Режим редактирования включён.');
+          });
+        }
         document.getElementById('btnManualSave').addEventListener('click', function () {
           saveState(false);
           showToast('Все изменения сохранены в браузере!');
