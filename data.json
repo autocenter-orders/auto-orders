@@ -1,5 +1,5 @@
 {
-  "updatedAt": "15.12.2026 09:20",
+  "updatedAt": "15.12.2026 10:22",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -7,7 +7,7 @@
       "brand": "Dongfeng",
       "model": "Aeolus L7 EV (DFM6473M5FBBEV, 135 кВт, 61.83 кВт·ч, 530 км CLTC)",
       "totalQty": 20,
-      "arrivedQty": 12,
+      "arrivedQty": 16,
       "logisticsCompany": "Khorgos Car Elephant",
       "eta": "Отгрузка 21.11.2026 (Дулата) → пост 24009 «Гулистан» TIF",
       "status": "Частично прибыло",
@@ -243,8 +243,8 @@
       "engineNo": "DEV222T904539770017",
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
-      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "15.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -257,8 +257,8 @@
       "engineNo": "DEV222T905567770017",
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
-      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "15.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -285,8 +285,8 @@
       "engineNo": "DEV222T900029770017",
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
-      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "15.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -299,8 +299,8 @@
       "engineNo": "DEV222T904566770017",
       "color": "Чёрно-белый (黑/白)",
       "cmr": "新F79141 / CMR 573097",
-      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
-      "date": "21.11.2026 (В пути)",
+      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
+      "date": "15.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
