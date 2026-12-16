@@ -250,7 +250,7 @@
             <span>KD · Отдел запчастей (SKD/CKD)</span>
           </button>
         </div>
-        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400">
+        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1615">
           <span>Отдел КД: контракты, спецификации, контейнеры и логистика</span>
         </div>
       </div>
@@ -745,11 +745,11 @@
             <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
               <tr>
                 <th class="px-4 py-3 font-semibold w-12">№</th>
-                <th class="px-4 py-3 font-semibold">Номер контракта</th>
-                <th class="px-4 py-3 font-semibold">Спецификация</th>
-                <th class="px-4 py-3 font-semibold">Контейнер / Автовоз</th>
-                <th class="px-4 py-3 font-semibold">Логистическая компания</th>
-                <th class="px-4 py-3 font-semibold">Статус</th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Номер контракта</span><button type="button" data-xl-scope="kdOrders" data-xl-col="contract" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Спецификация</span><button type="button" data-xl-scope="kdOrders" data-xl-col="spec" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Контейнер / Автовоз</span><button type="button" data-xl-scope="kdOrders" data-xl-col="transport" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Логистика</span><button type="button" data-xl-scope="kdOrders" data-xl-col="logistics" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Статус</span><button type="button" data-xl-scope="kdOrders" data-xl-col="status" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
                 <th class="px-4 py-3 font-semibold text-right w-28">Действия</th>
               </tr>
             </thead>
@@ -786,13 +786,13 @@
             <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
               <tr>
                 <th class="px-4 py-3 font-semibold w-12">№</th>
-                <th class="px-4 py-3 font-semibold">Логистическая компания</th>
-                <th class="px-4 py-3 font-semibold">Контракт / Контейнер</th>
-                <th class="px-4 py-3 font-semibold text-right">К оплате</th>
-                <th class="px-4 py-3 font-semibold text-right">Оплачено</th>
-                <th class="px-4 py-3 font-semibold text-right">Остаток</th>
-                <th class="px-4 py-3 font-semibold">Статус</th>
-                <th class="px-4 py-3 font-semibold">Дата / Комментарий</th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Логистическая компания</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="company" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Контракт / Контейнер</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="contract" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold text-right"><div class="flex items-center justify-end gap-1.5"><span>К оплате</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="total" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold text-right"><div class="flex items-center justify-end gap-1.5"><span>Оплачено</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="paid" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold text-right"><div class="flex items-center justify-end gap-1.5"><span>Остаток</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="balance" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Статус</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="status" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
+                <th class="px-4 py-3 font-semibold"><div class="flex items-center gap-1.5"><span>Дата / Комментарий</span><button type="button" data-xl-scope="kdLogistics" data-xl-col="date" class="xl-filter-btn" title="Фильтр и сортировка"><span class="xl-arrow">▼</span></button></div></th>
                 <th class="px-4 py-3 font-semibold text-right w-28">Действия</th>
               </tr>
             </thead>
@@ -819,15 +819,19 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1">Спецификация *</label>
           <textarea id="kdOrdSpec" rows="2" required placeholder="Модель / комплектация / объём SKD или CKD..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none"></textarea>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Номер контейнера (если есть)</label>
-            <input type="text" id="kdOrdContainer" placeholder="Например: MSCU1234567" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Контейнер / Автовоз (если есть)</label>
+            <input type="text" id="kdOrdContainer" placeholder="Например: 2 автовоза или MSCU1234567" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Логистическая компания *</label>
-            <input type="text" id="kdOrdLogistics" required placeholder="Название перевозчика" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Кол-во автовозов / ед.</label>
+            <input type="number" min="0" step="1" id="kdOrdTrucks" placeholder="0" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Логистическая компания *</label>
+          <input type="text" id="kdOrdLogistics" required placeholder="Название перевозчика" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-indigo-500 outline-none" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -2156,7 +2160,9 @@
         overview: { filters: {}, sort: null },
         contracts: { filters: {}, sort: null },
         vins: { filters: {}, sort: null },
-        logistics: { filters: {}, sort: null }
+        logistics: { filters: {}, sort: null },
+        kdOrders: { filters: {}, sort: null },
+        kdLogistics: { filters: {}, sort: null }
       };
       let activeXlPopover = null; // { scope, col }
 
@@ -2193,6 +2199,22 @@
           defect: { label: 'Дефекты (− $)', numeric: true },
           final: { label: 'Окончательная ($)', numeric: true },
           paid: { label: 'Статус оплаты', numeric: false }
+        },
+        kdOrders: {
+          contract: { label: 'КД: Номер контракта', numeric: false },
+          spec: { label: 'КД: Спецификация', numeric: false },
+          transport: { label: 'КД: Контейнер / Автовоз', numeric: false },
+          logistics: { label: 'КД: Логистика', numeric: false },
+          status: { label: 'КД: Статус', numeric: false }
+        },
+        kdLogistics: {
+          company: { label: 'КД: Логистическая компания', numeric: false },
+          contract: { label: 'КД: Контракт / Контейнер', numeric: false },
+          total: { label: 'КД: К оплате', numeric: true },
+          paid: { label: 'КД: Оплачено', numeric: true },
+          balance: { label: 'КД: Остаток', numeric: true },
+          status: { label: 'КД: Статус оплаты', numeric: false },
+          date: { label: 'КД: Дата / Комментарий', numeric: false }
         }
       };
 
@@ -2243,6 +2265,28 @@
         return '';
       }
 
+      function getKdOrderColVal(o, col) {
+        if (col === 'contract') return xlNormVal(o.contractNo);
+        if (col === 'spec') return xlNormVal(o.specification);
+        if (col === 'transport') return xlNormVal(o.containerNo);
+        if (col === 'logistics') return xlNormVal(o.logisticsCompany);
+        if (col === 'status') return xlNormVal(o.status);
+        return '';
+      }
+
+      function getKdLogisticsColVal(p, col) {
+        const tot = Number(p.totalAmount || 0);
+        const paid = Number(p.paidAmount || 0);
+        if (col === 'company') return xlNormVal(p.company);
+        if (col === 'contract') return xlNormVal(p.contractNo);
+        if (col === 'total') return String(tot);
+        if (col === 'paid') return String(paid);
+        if (col === 'balance') return String(Math.max(0, tot - paid));
+        if (col === 'status') return xlNormVal(p.status);
+        if (col === 'date') return xlNormVal([p.paymentDate, p.comment].filter(Boolean).join(' · '));
+        return '';
+      }
+
       function getScopeAllRows(scope) {
         if (scope === 'overview' || scope === 'contracts') return state.contracts || [];
         if (scope === 'vins') return state.vins || [];
@@ -2254,10 +2298,14 @@
           });
           return all;
         }
+        if (scope === 'kdOrders') return (typeof kdState !== 'undefined' && Array.isArray(kdState.orders)) ? kdState.orders : [];
+        if (scope === 'kdLogistics') return (typeof kdState !== 'undefined' && Array.isArray(kdState.logisticsPayments)) ? kdState.logisticsPayments : [];
         return [];
       }
 
       function getScopeGetter(scope) {
+        if (scope === 'kdOrders') return getKdOrderColVal;
+        if (scope === 'kdLogistics') return getKdLogisticsColVal;
         if (scope === 'overview') return getOverviewColVal;
         if (scope === 'contracts') return getContractColVal;
         if (scope === 'vins') return getVinColVal;
@@ -2453,6 +2501,8 @@
           renderVinsTable();
         } else if (scope === 'logistics') {
           renderLogisticsPayments();
+        } else if (scope === 'kdOrders' || scope === 'kdLogistics') {
+          if (typeof renderKdAll === 'function') renderKdAll();
         }
         updateExcelFilterButtonsUI();
       }
@@ -2930,6 +2980,13 @@
             if (!v) return;
             const choice = sel.value;
             const today = new Date().toLocaleDateString('ru-RU');
+            const isVinArrived = function (item) {
+              const d = String(item.date || '');
+              const w = String(item.warehouse || '');
+              if (d === 'В пути' || w.indexOf('В пути') !== -1 || w.indexOf('Хоргос') !== -1) return false;
+              return d.indexOf('Прибыл') !== -1 || w.indexOf('Ташкент, ТКАД') !== -1 || w.indexOf('Сырдарья, Elobod') !== -1 || w.indexOf('Прибыл') !== -1 || w.indexOf('склад') !== -1;
+            };
+            const wasArr = isVinArrived(v);
             if (choice === 'Ташкент') {
               v.warehouse = 'Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)';
               v.date = today + ' (Прибыло)';
@@ -2937,11 +2994,23 @@
               v.warehouse = 'Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)';
               v.date = today + ' (Прибыло)';
             } else {
+              v.warehouse = 'В пути (Хоргос → Ташкент)';
               v.date = 'В пути';
+            }
+            const nowArr = isVinArrived(v);
+            if (wasArr !== nowArr) {
+              const c = state.contracts.find(function (x) { return x.contractNo === v.contractNo; });
+              if (c) {
+                const curArr = Number(c.arrivedQty) || 0;
+                const tot = Number(c.totalQty) || 9999;
+                c.arrivedQty = Math.max(0, Math.min(tot, curArr + (nowArr ? 1 : -1)));
+              }
             }
             saveState();
             renderVinsTable();
+            renderContractsTable();
             renderKPIs();
+            if (state.activeTab === 'overview') renderCharts();
           });
         });
 
@@ -4544,13 +4613,16 @@
       // ==========================================
       const KD_STORAGE_KEY = 'autocenter_kd_portal_v1';
       const KD_WORKSPACE_KEY = 'autocenter_active_workspace_v1';
-      const KD_BASELINE_VERSION = '20261216-1540';
+      const KD_BASELINE_VERSION = '20261216-1615';
       const INITIAL_KD_ORDERS = [{"id":"kd-ord-shineray-2608005","contractNo":"KDSP2608005","specification":"Shineray — рама шасси (Parts for chassis frame), 120 компл. (42 810 дет., 32 места, 27 446.15 кг, 158.766 м³), инвойс KDSP2608005-A на ¥437,280","containerNo":"2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)"},{"id":"kd-ord-kama-2026-086","contractNo":"KMGJ2026-086","specification":"KAMA Cargo Truck — рамы W21CNG (120 компл.) + W23SCNG (40 компл.) + обтекатели Fairing (80 компл.), 32 550 кг, 100 м³, инвойс ¥406,042","containerNo":"2 автовоза","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)"}];
       const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01"},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01"}];
 
       function reconcileKdBaseline(target) {
         if (!target) return false;
-        if (target.kdBaselineVersion === KD_BASELINE_VERSION) return false;
+        const needsTrucksFix = Array.isArray(target.orders) && target.orders.some(function (o) {
+          return (o.id === 'kd-ord-shineray-2608005' || o.id === 'kd-ord-kama-2026-086') && !o.trucksCount;
+        });
+        if (target.kdBaselineVersion === KD_BASELINE_VERSION && !needsTrucksFix) return false;
         let changed = false;
         if (!Array.isArray(target.orders)) target.orders = [];
         if (!Array.isArray(target.logisticsPayments)) target.logisticsPayments = [];
@@ -4791,12 +4863,20 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат</span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v16:15</span></span>';
         }
 
         // KPIs
-        const activeOrders = orders.filter(function (o) { return o.status !== 'Завершён'; }).length;
-        const withContainers = orders.reduce(function (sum, o) { if (Number(o.trucksCount) > 0) return sum + Number(o.trucksCount); return sum + (o.containerNo && String(o.containerNo).trim() !== '' ? 1 : 0); }, 0);
+        const isKdArrived = function (st) { return st === 'Прибыл на склад' || st === 'Завершён'; };
+        const arrivedOrders = orders.filter(function (o) { return isKdArrived(o.status); }).length;
+        const transitOrders = orders.length - arrivedOrders;
+        const getTrucks = function (o) {
+          if (Number(o.trucksCount) > 0) return Number(o.trucksCount);
+          return (o.containerNo && String(o.containerNo).trim() !== '') ? 1 : 0;
+        };
+        const withContainers = orders.reduce(function (sum, o) { return sum + getTrucks(o); }, 0);
+        const arrivedTrucks = orders.reduce(function (sum, o) { return sum + (isKdArrived(o.status) ? getTrucks(o) : 0); }, 0);
+        const transitTrucks = withContainers - arrivedTrucks;
         const carriers = Array.from(new Set(
           orders.map(function (o) { return (o.logisticsCompany || '').trim(); })
             .concat(pays.map(function (p) { return (p.company || '').trim(); }))
@@ -4824,8 +4904,10 @@
         const elPayBal = document.getElementById('kdKpiPayBalance');
         const elPaySub = document.getElementById('kdKpiPaySub');
         if (elTot) elTot.textContent = String(orders.length);
-        if (elSub) elSub.textContent = 'Активных заказов: ' + activeOrders;
+        if (elSub) elSub.textContent = 'В пути/работе: ' + transitOrders + ' · На складе: ' + arrivedOrders;
         if (elCont) elCont.textContent = String(withContainers);
+        const elContSub = document.getElementById('kdKpiContainersSub');
+        if (elContSub) elContSub.textContent = 'В пути: ' + transitTrucks + ' · На складе: ' + arrivedTrucks;
         if (elCar) elCar.textContent = String(carriers.length);
         if (elPayBal) elPayBal.textContent = kdFmtMoney(usdBal, primaryCur);
         if (elPaySub) elPaySub.textContent = 'Начислено: ' + kdFmtMoney(usdTotal, primaryCur) + ' · Оплачено: ' + kdFmtMoney(usdPaid, primaryCur);
@@ -4889,19 +4971,29 @@
           return true;
         });
 
+        const xlOrders = typeof applyExcelFilterAndSort === 'function'
+          ? applyExcelFilterAndSort(filteredOrders, 'kdOrders', getKdOrderColVal)
+          : filteredOrders;
         const ordBody = document.getElementById('kdOrdersTableBody');
         if (ordBody) {
-          if (filteredOrders.length === 0) {
+          if (xlOrders.length === 0) {
             ordBody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-sm text-slate-400">Нет заказов КД по выбранным фильтрам.</td></tr>';
           } else {
-            ordBody.innerHTML = filteredOrders.map(function (o, idx) {
+            const kdStatuses = ['В производстве', 'В пути', 'На таможне', 'Прибыл на склад', 'Завершён'];
+            ordBody.innerHTML = xlOrders.map(function (o, idx) {
+              const stOpts = kdStatuses.map(function (st) {
+                return '<option value="' + st + '"' + (o.status === st ? ' selected' : '') + '>' + st + '</option>';
+              }).join('');
+              const stCls = (o.status === 'Прибыл на склад' || o.status === 'Завершён')
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : (o.status === 'В пути' ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200');
               return '<tr class="hover:bg-slate-50">' +
                 '<td class="px-4 py-3 text-slate-400 text-xs">' + (idx + 1) + '</td>' +
                 '<td class="px-4 py-3 font-semibold text-slate-900">' + escapeHtml(o.contractNo) + '</td>' +
                 '<td class="px-4 py-3 text-slate-700"><div>' + escapeHtml(o.specification) + '</div>' + (o.notes ? '<div class="text-xs text-slate-400 mt-0.5">' + escapeHtml(o.notes) + '</div>' : '') + '</td>' +
                 '<td class="px-4 py-3 font-mono text-xs text-slate-700">' + (o.containerNo ? escapeHtml(o.containerNo) : '<span class="text-slate-400">Без контейнера</span>') + '</td>' +
                 '<td class="px-4 py-3 text-slate-700 font-medium">' + escapeHtml(o.logisticsCompany) + '</td>' +
-                '<td class="px-4 py-3">' + kdStatusBadge(o.status) + '</td>' +
+                '<td class="px-4 py-3"><select data-kd-inline-status="' + escapeHtml(o.id) + '" class="text-xs font-semibold px-2 py-1 rounded-lg border outline-none cursor-pointer ' + stCls + '">' + stOpts + '</select></td>' +
                 '<td class="px-4 py-3 text-right whitespace-nowrap">' +
                   '<button type="button" data-kd-edit-order="' + escapeHtml(o.id) + '" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold mr-2">Изм.</button>' +
                   '<button type="button" data-kd-del-order="' + escapeHtml(o.id) + '" class="text-rose-600 hover:text-rose-800 text-xs font-semibold">Удалить</button>' +
@@ -4949,12 +5041,15 @@
           if (pSt && p.status !== pSt) return false;
           return true;
         });
+        const xlPays = typeof applyExcelFilterAndSort === 'function'
+          ? applyExcelFilterAndSort(filteredPays, 'kdLogistics', getKdLogisticsColVal)
+          : filteredPays;
         const payBody = document.getElementById('kdPaymentsTableBody');
         if (payBody) {
-          if (filteredPays.length === 0) {
+          if (xlPays.length === 0) {
             payBody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-sm text-slate-400">Нет записей об оплате логистики КД.</td></tr>';
           } else {
-            payBody.innerHTML = filteredPays.map(function (p, idx) {
+            payBody.innerHTML = xlPays.map(function (p, idx) {
               const cur = p.currency || 'USD';
               const tot = Number(p.totalAmount || 0);
               const paid = Number(p.paidAmount || 0);
@@ -4976,6 +5071,7 @@
             }).join('');
           }
         }
+        if (typeof updateExcelFilterButtonsUI === 'function') updateExcelFilterButtonsUI();
       }
 
       function openKdOrderModal(editId) {
@@ -4989,6 +5085,8 @@
           document.getElementById('kdOrdContract').value = item.contractNo || '';
           document.getElementById('kdOrdSpec').value = item.specification || '';
           document.getElementById('kdOrdContainer').value = item.containerNo || '';
+          const trEl = document.getElementById('kdOrdTrucks');
+          if (trEl) trEl.value = item.trucksCount || 0;
           document.getElementById('kdOrdLogistics').value = item.logisticsCompany || '';
           document.getElementById('kdOrdStatus').value = item.status || 'В производстве';
           document.getElementById('kdOrdNotes').value = item.notes || '';
@@ -5067,11 +5165,13 @@
         document.getElementById('formKdOrder')?.addEventListener('submit', function (e) {
           e.preventDefault();
           const editId = document.getElementById('kdOrderEditId').value;
+          const trVal = Number(document.getElementById('kdOrdTrucks')?.value || 0);
           const rec = {
             id: editId || ('kd-ord-' + Date.now()),
             contractNo: document.getElementById('kdOrdContract').value.trim(),
             specification: document.getElementById('kdOrdSpec').value.trim(),
             containerNo: document.getElementById('kdOrdContainer').value.trim(),
+            trucksCount: trVal > 0 ? trVal : 0,
             logisticsCompany: document.getElementById('kdOrdLogistics').value.trim(),
             status: document.getElementById('kdOrdStatus').value,
             notes: document.getElementById('kdOrdNotes').value.trim()
@@ -5128,22 +5228,38 @@
         document.getElementById('kdPayFilterCarrier')?.addEventListener('change', renderKdAll);
         document.getElementById('kdPayFilterStatus')?.addEventListener('change', renderKdAll);
 
+        document.getElementById('kdOrdersTableBody')?.addEventListener('change', function (e) {
+          const sel = e.target.closest('[data-kd-inline-status]');
+          if (!sel) return;
+          const oid = sel.getAttribute('data-kd-inline-status');
+          const ord = kdState.orders.find(function (o) { return o.id === oid; });
+          if (!ord) return;
+          ord.status = sel.value;
+          saveKdState(false);
+          pushKdToCloudNow();
+          renderKdAll();
+          showToast('Статус КД обновлён: ' + sel.value);
+        });
+
         document.getElementById('kdOrdersTableBody')?.addEventListener('click', function (e) {
-          const editId = e.target.getAttribute('data-kd-edit-order');
-          if (editId) { openKdOrderModal(editId); return; }
-          const delId = e.target.getAttribute('data-kd-del-order');
+          const editBtn = e.target.closest('[data-kd-edit-order]');
+          if (editBtn) { openKdOrderModal(editBtn.getAttribute('data-kd-edit-order')); return; }
+          const delBtn = e.target.closest('[data-kd-del-order]');
+          const delId = delBtn ? delBtn.getAttribute('data-kd-del-order') : '';
           if (delId && confirm('Удалить этот заказ КД?')) {
             kdState.orders = kdState.orders.filter(function (o) { return o.id !== delId; });
             saveKdState(false);
+            pushKdToCloudNow();
             renderKdAll();
             showToast('Заказ КД удалён');
           }
         });
 
         document.getElementById('kdPaymentsTableBody')?.addEventListener('click', function (e) {
-          const editId = e.target.getAttribute('data-kd-edit-pay');
-          if (editId) { openKdPaymentModal(editId); return; }
-          const delId = e.target.getAttribute('data-kd-del-pay');
+          const editBtn = e.target.closest('[data-kd-edit-pay]');
+          if (editBtn) { openKdPaymentModal(editBtn.getAttribute('data-kd-edit-pay')); return; }
+          const delBtn = e.target.closest('[data-kd-del-pay]');
+          const delId = delBtn ? delBtn.getAttribute('data-kd-del-pay') : '';
           if (delId && confirm('Удалить эту запись об оплате?')) {
             kdState.logisticsPayments = kdState.logisticsPayments.filter(function (p) { return p.id !== delId; });
             saveKdState(false);
