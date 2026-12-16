@@ -177,6 +177,7 @@
         <!-- Right Quick Action + Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
+          <button type="button" id="btnHeaderCloudSync" class="editor-only hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Принудительно синхронизировать с облаком (Firebase)"><span id="headerCloudDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="hidden sm:inline" id="headerCloudLabel">Облако</span></button>
           <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
           <span id="roleStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
           <button type="button" id="btnEditorLogin" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm"><span>Войти</span></button>
@@ -1231,7 +1232,20 @@
         return lastResp;
       }
 
+      
+      function updateHeaderCloudBadge(text, isError) {
+        const dot = document.getElementById('headerCloudDot');
+        const lbl = document.getElementById('headerCloudLabel');
+        if (dot) {
+          dot.className = 'w-2 h-2 rounded-full ' + (isError ? 'bg-rose-500' : 'bg-emerald-400');
+        }
+        if (lbl && text) {
+          lbl.textContent = text;
+        }
+      }
+
       function updateCloudStatusUI(customText, isError) {
+        updateHeaderCloudBadge(isError ? 'Ошибка облака' : (customText ? 'Синхр.' : 'Облако'), isError);
         const pill = document.getElementById('cloudSyncStatusPill');
         const inp = document.getElementById('cloudFirebaseUrlInput');
         const baseUrl = getCloudBaseUrl();
@@ -5012,6 +5026,18 @@
       }
 
       function bindKdEvents() {
+        document.getElementById('btnHeaderCloudSync')?.addEventListener('click', async function () {
+          showToast('Синхронизация с облаком...');
+          const ok1 = await pushToCloudNow();
+          const ok2 = await pushKdToCloudNow();
+          if (ok1 || ok2) {
+            updateHeaderCloudBadge('Синхр. ' + nowStamp().slice(11, 16), false);
+            showToast('Данные отправлены в облако (видны руководству)');
+          } else {
+            updateHeaderCloudBadge('Ошибка облака', true);
+            showToast('Не удалось подключиться к Firebase (проверь интернет или правила БД)');
+          }
+        });
         document.getElementById('btnWsCbu')?.addEventListener('click', function () { switchWorkspace('cbu'); });
         document.getElementById('btnWsKd')?.addEventListener('click', function () { switchWorkspace('kd'); });
 
