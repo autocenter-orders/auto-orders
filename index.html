@@ -52,6 +52,44 @@
       -moz-appearance: textfield;
       appearance: textfield;
     }
+  
+    /* Excel-style AutoFilter Popover & Header Buttons */
+    .xl-th-wrap { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+    .xl-th-wrap.justify-end { width: 100%; justify-content: flex-end; }
+    .xl-th-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 5px;
+      border: 1px solid transparent; background: transparent;
+      color: #94a3b8; font-size: 10px; line-height: 1; cursor: pointer;
+      transition: all 0.15s ease; flex-shrink: 0;
+    }
+    .xl-th-btn:hover { background: #e2e8f0; color: #334155; }
+    .xl-th-btn.xl-active {
+      background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; font-weight: 700;
+    }
+    .xl-ov-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .xl-ov-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .xl-ov-btn.xl-active { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+    #excelFilterPopover {
+      position: fixed; z-index: 9999; width: 288px; max-width: calc(100vw - 24px);
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+      font-family: inherit; color: #0f172a;
+    }
+    #excelFilterPopover.hidden { display: none; }
+    .xl-sort-btn {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      color: #334155; text-align: left; transition: background 0.12s ease;
+    }
+    .xl-sort-btn:hover { background: #f1f5f9; }
+    .xl-sort-btn.xl-sort-active { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -196,6 +234,18 @@
           <span>Скачать отчёт Excel (.xlsx)</span>
         </button>
       </div>
+      <!-- Excel-style Overview Filter Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Фильтр:</span>
+          <button type="button" data-xl-scope="overview" data-xl-col="brand" class="xl-ov-btn"><span>Бренд</span><span class="xl-ov-arrow text-[10px] text-slate-400">▼</span></button>
+          <button type="button" data-xl-scope="overview" data-xl-col="logistics" class="xl-ov-btn"><span>Логистика</span><span class="xl-ov-arrow text-[10px] text-slate-400">▼</span></button>
+          <button type="button" data-xl-scope="overview" data-xl-col="status" class="xl-ov-btn"><span>Статус</span><span class="xl-ov-arrow text-[10px] text-slate-400">▼</span></button>
+          <button type="button" id="btnResetOverviewFilters" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">Сбросить всё</button>
+        </div>
+        <div id="overviewFilterCounter" class="text-xs text-slate-500 font-medium"></div>
+      </div>
+
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
@@ -330,12 +380,12 @@
           <table class="w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-4">Контракт / Бренд</th>
-                <th class="py-3 px-4">Модели и версии</th>
-                <th class="py-3 px-4">Кол-во (Приб. / Ост.)</th>
-                <th class="py-3 px-4">Логистическая компания</th>
-                <th class="py-3 px-4">Примерная доставка (ETA)</th>
-                <th class="py-3 px-4">Статус</th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Контракт / Бренд</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="contract" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Модели и версии</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="models" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Кол-во (Приб. / Ост.)</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="qty" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Логистическая компания</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="logistics" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Примерная доставка (ETA)</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="eta" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Статус</span><button type="button" class="xl-th-btn" data-xl-scope="contracts" data-xl-col="status" title="Фильтр и сортировка">▼</button></span></th>
                 <th class="py-3 px-4 text-right">Действия</th>
               </tr>
             </thead>
@@ -420,13 +470,13 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-3 w-8"><input type="checkbox" id="vinSelectAll" class="w-4 h-4 rounded border-slate-300 cursor-pointer" /></th>
-                <th class="py-3 px-4">Контракт / Инвойс</th>
-                <th class="py-3 px-4">Модель</th>
-                <th class="py-3 px-4">VIN-номер</th>
-                <th class="py-3 px-4">Положение / Дата</th>
-                <th class="py-3 px-4">Номер двигателя</th>
-                <th class="py-3 px-4">Цвет</th>
-                <th class="py-3 px-4">Автовоз / СМР</th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Контракт / Инвойс</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="contract" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Модель</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="model" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>VIN-номер</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="vin" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Положение / Дата</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="location" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Номер двигателя</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="engine" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Цвет</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="color" title="Фильтр и сортировка">▼</button></span></th>
+                <th class="py-3 px-4"><span class="xl-th-wrap"><span>Автовоз / СМР</span><button type="button" class="xl-th-btn" data-xl-scope="vins" data-xl-col="carrier" title="Фильтр и сортировка">▼</button></span></th>
                 
                 <th class="py-3 px-4 text-right">Удалить</th>
               </tr>
@@ -1459,16 +1509,350 @@
         }
       }
 
+      
+      // ==========================================
+      // EXCEL-STYLE COLUMN FILTERS & SORTING
+      // ==========================================
+      const excelFilterState = {
+        overview: { filters: {}, sort: null },
+        contracts: { filters: {}, sort: null },
+        vins: { filters: {}, sort: null },
+        logistics: { filters: {}, sort: null }
+      };
+      let activeXlPopover = null; // { scope, col }
+
+      const XL_COL_META = {
+        overview: {
+          brand: { label: 'Обзор: Бренд', numeric: false },
+          logistics: { label: 'Обзор: Логистика', numeric: false },
+          status: { label: 'Обзор: Статус', numeric: false }
+        },
+        contracts: {
+          contract: { label: 'Контракт / Бренд', numeric: false },
+          models: { label: 'Модели и версии', numeric: false },
+          qty: { label: 'Кол-во (Всего)', numeric: true },
+          logistics: { label: 'Логистическая компания', numeric: false },
+          eta: { label: 'Примерная доставка (ETA)', numeric: false },
+          status: { label: 'Статус', numeric: false }
+        },
+        vins: {
+          contract: { label: 'Контракт / Инвойс', numeric: false },
+          model: { label: 'Модель', numeric: false },
+          vin: { label: 'VIN-номер', numeric: false },
+          location: { label: 'Положение / Дата', numeric: false },
+          engine: { label: 'Номер двигателя', numeric: false },
+          color: { label: 'Цвет', numeric: false },
+          carrier: { label: 'Автовоз / СМР', numeric: false }
+        },
+        logistics: {
+          recipient: { label: 'Получатель', numeric: false },
+          invoice: { label: 'Инвойс / Акт', numeric: false },
+          model: { label: 'Модель', numeric: false },
+          qty: { label: 'Кол-во', numeric: true },
+          tariff: { label: 'Тариф ($)', numeric: true },
+          agreed: { label: 'Договорённая ($)', numeric: true },
+          defect: { label: 'Дефекты (− $)', numeric: true },
+          final: { label: 'Окончательная ($)', numeric: true },
+          paid: { label: 'Статус оплаты', numeric: false }
+        }
+      };
+
+      function xlNormVal(val) {
+        const s = (val === null || val === undefined) ? '' : String(val).trim();
+        return s === '' ? '(Пусто)' : s;
+      }
+
+      function getOverviewColVal(c, col) {
+        if (col === 'brand') return xlNormVal(c.brand);
+        if (col === 'logistics') return xlNormVal(c.logisticsCompany || 'Уточняется');
+        if (col === 'status') return xlNormVal(c.status);
+        return '';
+      }
+
+      function getContractColVal(c, col) {
+        if (col === 'contract') return xlNormVal(c.contractNo);
+        if (col === 'models') return xlNormVal(c.model);
+        if (col === 'qty') return String(Number(c.totalQty) || 0);
+        if (col === 'logistics') return xlNormVal(c.logisticsCompany || 'Уточняется');
+        if (col === 'eta') return xlNormVal(c.eta);
+        if (col === 'status') return xlNormVal(c.status);
+        return '';
+      }
+
+      function getVinColVal(v, col) {
+        if (col === 'contract') return xlNormVal(v.contractNo);
+        if (col === 'model') return xlNormVal(v.model);
+        if (col === 'vin') return xlNormVal(v.vin);
+        if (col === 'location') return xlNormVal(typeof getVinLocationInfo === 'function' ? getVinLocationInfo(v).label : v.location);
+        if (col === 'engine') return xlNormVal(v.engineNo);
+        if (col === 'color') return xlNormVal(v.color);
+        if (col === 'carrier') return xlNormVal(v.cmr || v.warehouse);
+        return '';
+      }
+
+      function getLogisticsColVal(it, col) {
+        const im = typeof getLpItemMetrics === 'function' ? getLpItemMetrics(it) : { agreed: 0, defect: 0, finalPayable: 0 };
+        if (col === 'recipient') return xlNormVal(it.recipient || 'Autocenter LLC');
+        if (col === 'invoice') return xlNormVal(it.invoice);
+        if (col === 'model') return xlNormVal(it.model);
+        if (col === 'qty') return String(Number(it.qty) || 0);
+        if (col === 'tariff') return String(Number(it.tariff) || 0);
+        if (col === 'agreed') return String(Math.round(im.agreed || 0));
+        if (col === 'defect') return String(Math.round(im.defect || 0));
+        if (col === 'final') return String(Math.round(im.finalPayable || 0));
+        if (col === 'paid') return xlNormVal(it.paid || 'Не оплачено');
+        return '';
+      }
+
+      function getScopeAllRows(scope) {
+        if (scope === 'overview' || scope === 'contracts') return state.contracts || [];
+        if (scope === 'vins') return state.vins || [];
+        if (scope === 'logistics') {
+          const all = [];
+          (state.logisticsPayments || []).forEach(function (comp) {
+            if (typeof selectedLogisticsCompany !== 'undefined' && selectedLogisticsCompany !== 'ALL' && comp.company !== selectedLogisticsCompany) return;
+            (comp.items || []).forEach(function (it) { all.push(it); });
+          });
+          return all;
+        }
+        return [];
+      }
+
+      function getScopeGetter(scope) {
+        if (scope === 'overview') return getOverviewColVal;
+        if (scope === 'contracts') return getContractColVal;
+        if (scope === 'vins') return getVinColVal;
+        return getLogisticsColVal;
+      }
+
+      function applyExcelFilterAndSort(rows, scope, getter) {
+        const st = excelFilterState[scope];
+        if (!st) return rows;
+        const filterCols = Object.keys(st.filters || {});
+        let out = rows.filter(function (row) {
+          for (let i = 0; i < filterCols.length; i++) {
+            const c = filterCols[i];
+            const allowedSet = st.filters[c];
+            if (allowedSet && !allowedSet.has(getter(row, c))) return false;
+          }
+          return true;
+        });
+        if (st.sort && st.sort.col) {
+          const sCol = st.sort.col;
+          const dir = st.sort.dir === 'desc' ? -1 : 1;
+          const isNum = !!(XL_COL_META[scope] && XL_COL_META[scope][sCol] && XL_COL_META[scope][sCol].numeric);
+          out = out.slice().sort(function (a, b) {
+            const va = getter(a, sCol);
+            const vb = getter(b, sCol);
+            if (isNum) {
+              const na = parseFloat(va) || 0;
+              const nb = parseFloat(vb) || 0;
+              return (na - nb) * dir;
+            }
+            return va.localeCompare(vb, 'ru', { numeric: true, sensitivity: 'base' }) * dir;
+          });
+        }
+        return out;
+      }
+
+      function getFilteredOverviewContracts() {
+        return applyExcelFilterAndSort(state.contracts || [], 'overview', getOverviewColVal);
+      }
+
+      function updateExcelFilterButtonsUI() {
+        document.querySelectorAll('[data-xl-scope][data-xl-col]').forEach(function (btn) {
+          const scope = btn.getAttribute('data-xl-scope');
+          const col = btn.getAttribute('data-xl-col');
+          const st = excelFilterState[scope];
+          if (!st) return;
+          const hasFilter = !!(st.filters && st.filters[col]);
+          const hasSort = !!(st.sort && st.sort.col === col);
+          btn.classList.toggle('xl-active', hasFilter || hasSort);
+          const arrowEl = btn.classList.contains('xl-ov-btn') ? btn.querySelector('.xl-ov-arrow') : btn;
+          if (arrowEl) {
+            if (hasSort && hasFilter) arrowEl.textContent = (st.sort.dir === 'asc' ? '↑' : '↓') + '▼';
+            else if (hasSort) arrowEl.textContent = st.sort.dir === 'asc' ? '↑' : '↓';
+            else arrowEl.textContent = '▼';
+          }
+        });
+        const ovSt = excelFilterState.overview;
+        const ovActive = Object.keys(ovSt.filters || {}).length > 0 || !!ovSt.sort;
+        const resetOvBtn = document.getElementById('btnResetOverviewFilters');
+        if (resetOvBtn) resetOvBtn.classList.toggle('hidden', !ovActive);
+        const ovCounter = document.getElementById('overviewFilterCounter');
+        if (ovCounter) {
+          const total = (state.contracts || []).length;
+          const shown = getFilteredOverviewContracts().length;
+          ovCounter.textContent = ovActive ? ('Показано: ' + shown + ' из ' + total + ' контрактов') : ('Всего контрактов: ' + total);
+        }
+      }
+
+      function closeExcelPopover() {
+        const pop = document.getElementById('excelFilterPopover');
+        if (pop) pop.classList.add('hidden');
+        activeXlPopover = null;
+      }
+
+      function openExcelPopover(btnEl, scope, col) {
+        const pop = document.getElementById('excelFilterPopover');
+        if (!pop) return;
+        if (activeXlPopover && activeXlPopover.scope === scope && activeXlPopover.col === col && !pop.classList.contains('hidden')) {
+          closeExcelPopover();
+          return;
+        }
+        activeXlPopover = { scope: scope, col: col };
+        const meta = (XL_COL_META[scope] && XL_COL_META[scope][col]) || { label: col, numeric: false };
+        document.getElementById('xlPopTitle').textContent = meta.label;
+
+        const st = excelFilterState[scope];
+        const sortAscBtn = document.getElementById('xlSortAsc');
+        const sortDescBtn = document.getElementById('xlSortDesc');
+        sortAscBtn.classList.toggle('xl-sort-active', !!(st.sort && st.sort.col === col && st.sort.dir === 'asc'));
+        sortDescBtn.classList.toggle('xl-sort-active', !!(st.sort && st.sort.col === col && st.sort.dir === 'desc'));
+
+        const rows = getScopeAllRows(scope);
+        const getter = getScopeGetter(scope);
+        const counts = {};
+        rows.forEach(function (r) {
+          const v = getter(r, col);
+          counts[v] = (counts[v] || 0) + 1;
+        });
+        const uniqueVals = Object.keys(counts).sort(function (a, b) {
+          if (meta.numeric) return (parseFloat(a) || 0) - (parseFloat(b) || 0);
+          return a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
+        });
+
+        const existingSet = st.filters[col] || null;
+        const valuesEl = document.getElementById('xlPopValues');
+        const searchEl = document.getElementById('xlPopSearch');
+        const selectAllEl = document.getElementById('xlPopSelectAll');
+        searchEl.value = '';
+
+        function renderCheckList(q) {
+          const ql = (q || '').trim().toLowerCase();
+          const vis = uniqueVals.filter(function (v) { return !ql || v.toLowerCase().indexOf(ql) !== -1; });
+          if (vis.length === 0) {
+            valuesEl.innerHTML = '<div class="text-slate-400 py-2 text-center">Ничего не найдено</div>';
+            selectAllEl.checked = false;
+            return;
+          }
+          valuesEl.innerHTML = vis.map(function (v) {
+            const checked = !existingSet || existingSet.has(v);
+            return '<label class="flex items-center justify-between gap-2 px-1.5 py-1 rounded hover:bg-slate-50 cursor-pointer select-none">' +
+              '<span class="flex items-center gap-2 min-w-0">' +
+                '<input type="checkbox" class="xl-val-cb w-3.5 h-3.5 rounded border-slate-300 text-blue-600 cursor-pointer flex-shrink-0" value="' + escapeHtml(v) + '"' + (checked ? ' checked' : '') + ' />' +
+                '<span class="truncate text-slate-700">' + escapeHtml(v) + '</span>' +
+              '</span>' +
+              '<span class="text-[11px] text-slate-400 flex-shrink-0">' + counts[v] + '</span>' +
+            '</label>';
+          }).join('');
+          const allChecked = Array.from(valuesEl.querySelectorAll('.xl-val-cb')).every(function (cb) { return cb.checked; });
+          selectAllEl.checked = allChecked;
+        }
+
+        renderCheckList('');
+        searchEl.oninput = function () { renderCheckList(searchEl.value); };
+        selectAllEl.onchange = function () {
+          valuesEl.querySelectorAll('.xl-val-cb').forEach(function (cb) { cb.checked = selectAllEl.checked; });
+        };
+        valuesEl.onchange = function () {
+          const cbs = Array.from(valuesEl.querySelectorAll('.xl-val-cb'));
+          selectAllEl.checked = cbs.length > 0 && cbs.every(function (cb) { return cb.checked; });
+        };
+
+        sortAscBtn.onclick = function () {
+          st.sort = { col: col, dir: 'asc' };
+          triggerScopeRender(scope);
+          closeExcelPopover();
+        };
+        sortDescBtn.onclick = function () {
+          st.sort = { col: col, dir: 'desc' };
+          triggerScopeRender(scope);
+          closeExcelPopover();
+        };
+        document.getElementById('xlPopClear').onclick = function () {
+          delete st.filters[col];
+          if (st.sort && st.sort.col === col) st.sort = null;
+          triggerScopeRender(scope);
+          closeExcelPopover();
+        };
+        document.getElementById('xlPopCancel').onclick = closeExcelPopover;
+        document.getElementById('xlPopClose').onclick = closeExcelPopover;
+        document.getElementById('xlPopApply').onclick = function () {
+          const checkedVals = new Set();
+          const q = searchEl.value.trim().toLowerCase();
+          valuesEl.querySelectorAll('.xl-val-cb').forEach(function (cb) {
+            if (cb.checked) checkedVals.add(cb.value);
+          });
+          if (!q && checkedVals.size === uniqueVals.length) {
+            delete st.filters[col];
+          } else {
+            st.filters[col] = checkedVals;
+          }
+          triggerScopeRender(scope);
+          closeExcelPopover();
+        };
+
+        pop.classList.remove('hidden');
+        const rect = btnEl.getBoundingClientRect();
+        const popW = 288;
+        const left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left));
+        const top = Math.min(window.innerHeight - 380, rect.bottom + 6);
+        pop.style.left = left + 'px';
+        pop.style.top = Math.max(12, top) + 'px';
+        setTimeout(function () { searchEl.focus(); }, 20);
+      }
+
+      function triggerScopeRender(scope) {
+        if (scope === 'overview') {
+          renderKPIs();
+          renderCharts();
+          renderOverviewCards();
+        } else if (scope === 'contracts') {
+          renderContractsTable();
+        } else if (scope === 'vins') {
+          renderVinsTable();
+        } else if (scope === 'logistics') {
+          renderLogisticsPayments();
+        }
+        updateExcelFilterButtonsUI();
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-xl-scope][data-xl-col]');
+        if (btn) {
+          e.stopPropagation();
+          openExcelPopover(btn, btn.getAttribute('data-xl-scope'), btn.getAttribute('data-xl-col'));
+          return;
+        }
+        const pop = document.getElementById('excelFilterPopover');
+        if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target)) {
+          closeExcelPopover();
+        }
+      });
+
+      const resetOvBtnEl = document.getElementById('btnResetOverviewFilters');
+      if (resetOvBtnEl) {
+        resetOvBtnEl.addEventListener('click', function () {
+          excelFilterState.overview.filters = {};
+          excelFilterState.overview.sort = null;
+          triggerScopeRender('overview');
+        });
+      }
+
       function renderKPIs() {
-        const totalContracts = state.contracts.length;
-        const totalCars = state.contracts.reduce(function (acc, c) { return acc + (Number(c.totalQty) || 0); }, 0);
-        const arrivedCars = state.contracts.reduce(function (acc, c) { return acc + (Number(c.arrivedQty) || 0); }, 0);
+        const ovContracts = getFilteredOverviewContracts();
+        const totalContracts = ovContracts.length;
+        const totalCars = ovContracts.reduce(function (acc, c) { return acc + (Number(c.totalQty) || 0); }, 0);
+        const arrivedCars = ovContracts.reduce(function (acc, c) { return acc + (Number(c.arrivedQty) || 0); }, 0);
         const remainingCars = Math.max(0, totalCars - arrivedCars);
         const pct = totalCars > 0 ? Math.round((arrivedCars / totalCars) * 100) : 0;
 
         document.getElementById('kpiContracts').textContent = totalContracts;
         document.getElementById('kpiTotalCars').textContent = totalCars.toLocaleString('ru-RU');
-        document.getElementById('kpiVinsCount').textContent = 'В базе VIN: ' + state.vins.length + ' ед.';
+        const ovContractNos = new Set(ovContracts.map(function (c) { return c.contractNo; }));
+        const ovVinCount = (state.vins || []).filter(function (v) { return ovContractNos.has(v.contractNo); }).length;
+        document.getElementById('kpiVinsCount').textContent = 'В базе VIN: ' + ovVinCount + ' ед.';
         document.getElementById('kpiArrived').textContent = arrivedCars.toLocaleString('ru-RU');
         document.getElementById('kpiArrivedPct').textContent = pct + '% от общего объёма';
         document.getElementById('kpiRemaining').textContent = remainingCars.toLocaleString('ru-RU');
@@ -1478,7 +1862,8 @@
         if (typeof Chart === 'undefined') return;
         const barEmpty = document.getElementById('barChartEmpty');
         const doughEmpty = document.getElementById('doughChartEmpty');
-        if (state.contracts.length === 0) {
+        const ovContracts = getFilteredOverviewContracts();
+        if (ovContracts.length === 0) {
           if (barChartInstance) { barChartInstance.destroy(); barChartInstance = null; }
           if (doughnutChartInstance) { doughnutChartInstance.destroy(); doughnutChartInstance = null; }
           if (barEmpty) barEmpty.classList.remove('hidden');
@@ -1496,9 +1881,9 @@
             barChartInstance.destroy();
             barChartInstance = null;
           }
-          const labels = state.contracts.map(function (c) { return c.contractNo; });
-          const arrivedData = state.contracts.map(function (c) { return Number(c.arrivedQty) || 0; });
-          const remData = state.contracts.map(function (c) {
+          const labels = ovContracts.map(function (c) { return c.contractNo; });
+          const arrivedData = ovContracts.map(function (c) { return Number(c.arrivedQty) || 0; });
+          const remData = ovContracts.map(function (c) {
             return Math.max(0, (Number(c.totalQty) || 0) - (Number(c.arrivedQty) || 0));
           });
 
@@ -1543,7 +1928,7 @@
             doughnutChartInstance = null;
           }
           const byLogistics = {};
-          state.contracts.forEach(function (c) {
+          ovContracts.forEach(function (c) {
             const key = c.logisticsCompany || 'Уточняется';
             byLogistics[key] = (byLogistics[key] || 0) + (Number(c.totalQty) || 0);
           });
@@ -1577,13 +1962,14 @@
       function renderOverviewCards() {
         const grid = document.getElementById('overviewContractsGrid');
         if (!grid) return;
+        const ovContracts = getFilteredOverviewContracts();
 
-        if (state.contracts.length === 0) {
-          grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500 text-sm">Контрактов пока нет. Нажми «Новый заказ» или отправь данные в чат.</div>';
+        if (ovContracts.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500 text-sm">Контрактов по выбранным фильтрам нет.</div>';
           return;
         }
 
-        grid.innerHTML = state.contracts.map(function (c) {
+        grid.innerHTML = ovContracts.map(function (c) {
           const total = Number(c.totalQty) || 0;
           const arrived = Number(c.arrivedQty) || 0;
           const rem = Math.max(0, total - arrived);
@@ -1641,7 +2027,8 @@
           return true;
         });
 
-        if (filtered.length === 0) {
+        const finalFiltered = applyExcelFilterAndSort(filtered, 'contracts', getContractColVal);
+        if (finalFiltered.length === 0) {
           tbody.innerHTML = '';
           emptyEl.classList.remove('hidden');
           return;
@@ -1651,7 +2038,7 @@
         const inpCls = isEditor() ? 'w-full px-1.5 py-0.5 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none transition' : 'w-full px-1.5 py-0.5 bg-transparent border border-transparent rounded outline-none cursor-default';
         const cRo = isEditor() ? '' : ' readonly';
 
-        tbody.innerHTML = filtered.map(function (c) {
+        tbody.innerHTML = finalFiltered.map(function (c) {
           const total = Number(c.totalQty) || 0;
           const arrived = Number(c.arrivedQty) || 0;
           const rem = Math.max(0, total - arrived);
@@ -1796,9 +2183,10 @@
           return true;
         });
 
-        const tashCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'Ташкент'; }).length;
-        const syrCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'Сырдарья'; }).length;
-        const transitCnt = filtered.filter(function (v) { return getVinLocationInfo(v).label === 'В пути'; }).length;
+        const xlVins = applyExcelFilterAndSort(filtered, 'vins', getVinColVal);
+        const tashCnt = xlVins.filter(function (v) { return getVinLocationInfo(v).label === 'Ташкент'; }).length;
+        const syrCnt = xlVins.filter(function (v) { return getVinLocationInfo(v).label === 'Сырдарья'; }).length;
+        const transitCnt = xlVins.filter(function (v) { return getVinLocationInfo(v).label === 'В пути'; }).length;
         const locSumEl = document.getElementById('vinLocationSummary');
         if (locSumEl) {
           locSumEl.innerHTML =
@@ -1806,9 +2194,9 @@
             '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Сырдарья: ' + syrCnt + '</span>' +
             '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">В пути: ' + transitCnt + '</span>';
         }
-        if (counter) counter.textContent = 'Показано: ' + filtered.length + ' из ' + state.vins.length;
+        if (counter) counter.textContent = 'Показано: ' + xlVins.length + ' из ' + state.vins.length;
 
-        if (filtered.length === 0) {
+        if (xlVins.length === 0) {
           tbody.innerHTML = '';
           emptyEl.classList.remove('hidden');
           updateVinBulkBar();
@@ -1820,7 +2208,7 @@
         const vRo = isEditor() ? '' : ' readonly';
         const vDis = isEditor() ? '' : ' disabled';
 
-        tbody.innerHTML = filtered.map(function (v) {
+        tbody.innerHTML = xlVins.map(function (v) {
           const info = getVinLocationInfo(v);
           const checked = selectedVinIds.has(v.id) ? ' checked' : '';
           return (
@@ -1873,12 +2261,12 @@
 
         const selectAllEl = document.getElementById('vinSelectAll');
         if (selectAllEl) {
-          selectAllEl.checked = filtered.length > 0 && filtered.every(function (v) { return selectedVinIds.has(v.id); });
+          selectAllEl.checked = xlVins.length > 0 && filtered.every(function (v) { return selectedVinIds.has(v.id); });
           selectAllEl.onchange = function () {
             if (selectAllEl.checked) {
-              filtered.forEach(function (v) { selectedVinIds.add(v.id); });
+              xlVins.forEach(function (v) { selectedVinIds.add(v.id); });
             } else {
-              filtered.forEach(function (v) { selectedVinIds.delete(v.id); });
+              xlVins.forEach(function (v) { selectedVinIds.delete(v.id); });
             }
             renderVinsTable();
           };
@@ -2833,17 +3221,18 @@
         containerEl.innerHTML = visible.map(function (comp) {
           const compIdx = companies.indexOf(comp);
           if (!Array.isArray(comp.items)) comp.items = [];
-          const items = comp.items;
+          const items = applyExcelFilterAndSort(comp.items, 'logistics', getLogisticsColVal);
           const m = getCompanyLogisticsMetrics(comp);
 
-          const rowsHtml = items.length ? items.map(function (it, idx) {
+          const rowsHtml = items.length ? items.map(function (it, dispIdx) {
+            const idx = comp.items.indexOf(it);
             const im = getLpItemMetrics(it);
             let selectCls = 'bg-rose-50 text-rose-700 border-rose-200';
             if (it.paid === 'Оплачено') selectCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
             else if (it.paid === 'Не подтверждено') selectCls = 'bg-amber-50 text-amber-700 border-amber-200';
 
             return '<tr class="border-t border-slate-100 hover:bg-slate-50/70">' +
-              '<td class="px-2.5 py-2 text-xs text-slate-400">' + (idx + 1) + '</td>' +
+              '<td class="px-2.5 py-2 text-xs text-slate-400">' + (dispIdx + 1) + '</td>' +
               '<td class="px-2.5 py-2">' +
                 '<input type="text" list="recipientSuggestions"' + (isEditor() ? '' : ' readonly') + ' data-lp-field="recipient" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.recipient || 'Autocenter LLC') + '" placeholder="Получатель" class="w-full min-w-[140px] px-2 py-1 text-xs font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:border-slate-400 focus:bg-white rounded outline-none" />' +
               '</td>' +
@@ -2920,15 +3309,15 @@
                 '<thead>' +
                   '<tr class="bg-slate-50/50 text-[11px] uppercase tracking-wider text-slate-500">' +
                     '<th class="px-2.5 py-2.5 w-8">№</th>' +
-                    '<th class="px-2.5 py-2.5">Получатель</th>' +
-                    '<th class="px-2.5 py-2.5">Инвойс / Акт</th>' +
-                    '<th class="px-2.5 py-2.5">Модель</th>' +
-                    '<th class="px-2 py-2.5 text-right">Кол-во</th>' +
-                    '<th class="px-2 py-2.5 text-right">Тариф ($)</th>' +
-                    '<th class="px-2.5 py-2.5 text-right">Договорённая ($)</th>' +
-                    '<th class="px-2.5 py-2.5 text-right text-amber-800">Дефекты (− $)</th>' +
-                    '<th class="px-2.5 py-2.5 text-right text-blue-900">Окончательная ($)</th>' +
-                    '<th class="px-2.5 py-2.5 text-right">Статус оплаты</th>' +
+                    '<th class="px-2.5 py-2.5"><span class="xl-th-wrap"><span>Получатель</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="recipient" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5"><span class="xl-th-wrap"><span>Инвойс / Акт</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="invoice" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5"><span class="xl-th-wrap"><span>Модель</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="model" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2 py-2.5 text-right"><span class="xl-th-wrap justify-end"><span>Кол-во</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="qty" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2 py-2.5 text-right"><span class="xl-th-wrap justify-end"><span>Тариф ($)</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="tariff" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5 text-right"><span class="xl-th-wrap justify-end"><span>Договорённая ($)</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="agreed" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5 text-right text-amber-800"><span class="xl-th-wrap justify-end"><span>Дефекты (− $)</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="defect" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5 text-right text-blue-900"><span class="xl-th-wrap justify-end"><span>Окончательная ($)</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="final" title="Фильтр и сортировка">▼</button></span></th>' +
+                    '<th class="px-2.5 py-2.5 text-right"><span class="xl-th-wrap justify-end"><span>Статус оплаты</span><button type="button" class="xl-th-btn" data-xl-scope="logistics" data-xl-col="paid" title="Фильтр и сортировка">▼</button></span></th>' +
                     '<th class="px-2 py-2.5 w-8"></th>' +
                   '</tr>' +
                 '</thead>' +
@@ -3032,6 +3421,7 @@
         if (state.activeTab === 'overview') {
           renderCharts();
         }
+        if (typeof updateExcelFilterButtonsUI === 'function') updateExcelFilterButtonsUI();
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
@@ -3518,5 +3908,33 @@
       }
     })();
   </script>
+
+  <!-- Excel-Style AutoFilter Popover -->
+  <div id="excelFilterPopover" class="hidden" role="dialog" aria-label="Фильтр столбца">
+    <div class="flex items-center justify-between px-3 py-2.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
+      <div class="text-xs font-bold text-slate-800 truncate pr-2" id="xlPopTitle">Фильтр</div>
+      <button type="button" id="xlPopClose" class="w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-sm leading-none">&times;</button>
+    </div>
+    <div class="p-2 border-b border-slate-100 space-y-1">
+      <button type="button" id="xlSortAsc" class="xl-sort-btn"><span>↑</span><span>Сортировка А → Я / Мин</span></button>
+      <button type="button" id="xlSortDesc" class="xl-sort-btn"><span>↓</span><span>Сортировка Я → А / Макс</span></button>
+    </div>
+    <div class="p-2.5 space-y-2">
+      <input type="text" id="xlPopSearch" placeholder="Поиск по значениям..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+      <label class="flex items-center gap-2 px-1 py-1 text-xs font-semibold text-slate-700 cursor-pointer select-none border-b border-slate-100 pb-1.5">
+        <input type="checkbox" id="xlPopSelectAll" class="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 cursor-pointer" />
+        <span>(Выделить всё)</span>
+      </label>
+      <div id="xlPopValues" class="max-h-52 overflow-y-auto space-y-0.5 pr-1 text-xs"></div>
+    </div>
+    <div class="flex items-center justify-between gap-2 px-3 py-2.5 border-t border-slate-200 bg-slate-50 rounded-b-xl">
+      <button type="button" id="xlPopClear" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">Сбросить</button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="xlPopCancel" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">Отмена</button>
+        <button type="button" id="xlPopApply" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">ОК</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
