@@ -250,7 +250,7 @@
             <span>KD · Отдел запчастей (SKD/CKD)</span>
           </button>
         </div>
-        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1730">
+        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1740">
           <span>Отдел КД: контракты, спецификации, контейнеры и логистика</span>
         </div>
       </div>
@@ -1293,7 +1293,10 @@
           updatedBy: editorName,
           contracts: state.contracts,
           vins: state.vins,
-          logisticsPayments: state.logisticsPayments
+          logisticsPayments: state.logisticsPayments,
+          kdBaselineVersion: (typeof kdState !== 'undefined' && kdState.kdBaselineVersion) ? kdState.kdBaselineVersion : (typeof KD_BASELINE_VERSION !== 'undefined' ? KD_BASELINE_VERSION : ''),
+          kdOrders: (typeof kdState !== 'undefined' && Array.isArray(kdState.orders)) ? kdState.orders : [],
+          kdLogisticsPayments: (typeof kdState !== 'undefined' && Array.isArray(kdState.logisticsPayments)) ? kdState.logisticsPayments : []
         };
         try {
           const resp = await fetchWithCloudFallback('/portal_state.json', {
@@ -1354,12 +1357,31 @@
                   ? data.logisticsPayments
                   : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
                 state.baselineVersion = data.baselineVersion || '';
-                const wasUpgraded = (!state.baselineVersion || state.baselineVersion < BASELINE_VERSION);
+                let wasUpgraded = (!state.baselineVersion || state.baselineVersion < BASELINE_VERSION);
                 reconcileBaselineWithState(state);
+                if (typeof kdState !== 'undefined') {
+                  if (Array.isArray(data.kdOrders) || Array.isArray(data.kdLogisticsPayments)) {
+                    kdState.orders = Array.isArray(data.kdOrders) ? data.kdOrders : [];
+                    kdState.logisticsPayments = Array.isArray(data.kdLogisticsPayments) ? data.kdLogisticsPayments : [];
+                    kdState.kdBaselineVersion = data.kdBaselineVersion || '';
+                    if (!kdState.kdBaselineVersion || kdState.kdBaselineVersion < KD_BASELINE_VERSION) {
+                      wasUpgraded = true;
+                    }
+                    reconcileKdBaseline(kdState);
+                    saveKdState(true);
+                  } else {
+                    reconcileKdBaseline(kdState);
+                    saveKdState(true);
+                    wasUpgraded = true;
+                  }
+                }
                 lastCloudVersion = incomingVersion || Date.now();
                 saveState(true);
                 resetHistoryBaseline();
                 renderAll();
+                if (typeof activeWorkspace !== 'undefined' && activeWorkspace === 'kd' && typeof renderKdAll === 'function') {
+                  renderKdAll();
+                }
                 if (wasUpgraded) {
                   pushToCloudNow();
                   showToast('Новые данные портала объединены с вашими правками');
@@ -4630,7 +4652,7 @@
       // ==========================================
       const KD_STORAGE_KEY = 'autocenter_kd_portal_v1';
       const KD_WORKSPACE_KEY = 'autocenter_active_workspace_v1';
-      const KD_BASELINE_VERSION = '20261216-1730';
+      const KD_BASELINE_VERSION = '20261216-1740';
       const INITIAL_KD_ORDERS = [{"id":"kd-ord-shineray-2608005","contractNo":"KDSP2608005","specification":"Shineray — рама шасси (Parts for chassis frame), 120 компл. (42 810 дет., 32 места, 27 446.15 кг, 158.766 м³), инвойс KDSP2608005-A на ¥437,280","containerNo":"2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"},{"id":"kd-ord-kama-2026-086","contractNo":"KMGJ2026-086","specification":"KAMA Cargo Truck — рамы W21CNG (120 компл.) + W23SCNG (40 компл.) + обтекатели Fairing (80 компл.), 32 550 кг, 100 м³, инвойс ¥406,042","containerNo":"2 автовоза","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"}];
       const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC"},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC"}];
 
@@ -4789,66 +4811,11 @@
       }
 
       async function pushKdToCloudNow() {
-        const baseUrl = getCloudBaseUrl();
-        if (!baseUrl || !isEditor() || typeof fetch !== 'function') return false;
-        const version = Date.now();
-        const ts = nowStamp();
-        const editorName = (currentEditor && currentEditor.displayName) ? currentEditor.displayName : 'Редактор';
-        const payload = {
-          version: version,
-          kdBaselineVersion: kdState.kdBaselineVersion || KD_BASELINE_VERSION,
-          updatedAt: ts,
-          updatedBy: editorName,
-          orders: kdState.orders,
-          logisticsPayments: kdState.logisticsPayments
-        };
-        try {
-          const resp = await fetchWithCloudFallback('/kd_state.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'NET'));
-          lastKdCloudVersion = version;
-          updateHeaderCloudBadge('Синхр. ' + ts.slice(11, 16), false);
-          return true;
-        } catch (e) {
-          updateHeaderCloudBadge('Ошибка облака', true);
-          return false;
-        }
+        return await pushToCloudNow();
       }
 
       async function pullKdFromCloud(showNotification) {
-        const baseUrl = getCloudBaseUrl();
-        if (!baseUrl || !isEditor() || typeof fetch !== 'function') return false;
-        try {
-          const resp = await fetchWithCloudFallback('/kd_state.json?t=' + Date.now(), { cache: 'no-store' });
-          if (!resp || !resp.ok) return false;
-          const data = await resp.json();
-          if (!data) {
-            if (kdState.orders.length > 0 || kdState.logisticsPayments.length > 0) {
-              await pushKdToCloudNow();
-            }
-            return true;
-          }
-          const incomingVersion = Number(data.version || 0);
-          if (!lastKdCloudVersion || incomingVersion > lastKdCloudVersion || showNotification) {
-            if (incomingVersion !== lastKdCloudVersion || showNotification) {
-              kdState.orders = Array.isArray(data.orders) ? data.orders : [];
-              kdState.logisticsPayments = Array.isArray(data.logisticsPayments) ? data.logisticsPayments : [];
-              kdState.kdBaselineVersion = data.kdBaselineVersion || '';
-              const kdUpgraded = (!kdState.kdBaselineVersion || kdState.kdBaselineVersion < KD_BASELINE_VERSION);
-              reconcileKdBaseline(kdState);
-              lastKdCloudVersion = incomingVersion || Date.now();
-              saveKdState(true);
-              if (kdUpgraded) pushKdToCloudNow();
-              if (activeWorkspace === 'kd') renderKdAll();
-            }
-          }
-          return true;
-        } catch (e) {
-          return false;
-        }
+        return await pullFromCloud(showNotification);
       }
 
       function kdFmtMoney(val, cur) {
@@ -4882,7 +4849,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v17:30</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v17:40</span></span>';
         }
 
         // KPIs
@@ -5083,7 +5050,11 @@
                 '<td class="px-4 py-3 text-right font-semibold text-slate-800">' + kdFmtMoney(tot, cur) + '</td>' +
                 '<td class="px-4 py-3 text-right font-semibold text-emerald-600">' + kdFmtMoney(paid, cur) + '</td>' +
                 '<td class="px-4 py-3 text-right font-semibold text-rose-600">' + kdFmtMoney(bal, cur) + '</td>' +
-                '<td class="px-4 py-3">' + kdStatusBadge(p.status) + '</td>' +
+                '<td class="px-4 py-3"><select data-kd-inline-pay-status="' + escapeHtml(p.id) + '" class="text-xs font-semibold px-2 py-1 rounded-lg border outline-none cursor-pointer ' + (p.status === 'Оплачено' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : (p.status === 'Частично' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-rose-50 text-rose-800 border-rose-200')) + '">' +
+                  ['Не оплачено', 'Частично', 'Оплачено'].map(function (st) {
+                    return '<option value="' + st + '"' + (p.status === st ? ' selected' : '') + '>' + st + '</option>';
+                  }).join('') +
+                '</select></td>' +
                 '<td class="px-4 py-3 text-xs text-slate-600">' + escapeHtml([p.paymentDate, p.comment].filter(Boolean).join(' · ') || '—') + '</td>' +
                 '<td class="px-4 py-3 text-right whitespace-nowrap">' +
                   '<button type="button" data-kd-edit-pay="' + escapeHtml(p.id) + '" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold mr-2">Изм.</button>' +
@@ -5293,6 +5264,24 @@
             renderKdAll();
             showToast('Заказ КД удалён');
           }
+        });
+
+        document.getElementById('kdPaymentsTableBody')?.addEventListener('change', function (e) {
+          const sel = e.target.closest('[data-kd-inline-pay-status]');
+          if (!sel) return;
+          const pid = sel.getAttribute('data-kd-inline-pay-status');
+          const pay = kdState.logisticsPayments.find(function (p) { return p.id === pid; });
+          if (!pay) return;
+          pay.status = sel.value;
+          if (sel.value === 'Оплачено' && Number(pay.paidAmount || 0) === 0) {
+            pay.paidAmount = Number(pay.totalAmount || 0);
+          } else if (sel.value === 'Не оплачено') {
+            pay.paidAmount = 0;
+          }
+          saveKdState(false);
+          pushKdToCloudNow();
+          renderKdAll();
+          showToast('Статус оплаты КД обновлён: ' + sel.value);
         });
 
         document.getElementById('kdPaymentsTableBody')?.addEventListener('click', function (e) {
