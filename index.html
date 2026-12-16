@@ -465,6 +465,28 @@
     </section>
 
     <section id="view-data" class="view-section hidden space-y-6">
+      <!-- Cloud Sync Card -->
+      <div class="bg-white rounded-xl border border-indigo-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Облачная синхронизация (Firebase)</h2>
+              <p class="text-xs text-slate-500">Общая база для Behzod, Mardon и Botir — правки видны всем за пару секунд</p>
+            </div>
+          </div>
+          <span id="cloudSyncStatusPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 self-start sm:self-auto">Не подключено</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="cloudFirebaseUrlInput" placeholder="https://ваш-проект-default-rtdb.firebasedatabase.app" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button type="button" id="btnConnectCloud" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-lg transition shrink-0">Подключить</button>
+          <button type="button" id="btnDisconnectCloud" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg transition shrink-0">Отключить</button>
+        </div>
+        <p class="text-[11px] text-slate-500">Чтобы облако работало у всех автоматически без ввода ссылки на каждом устройстве, пришлите этот URL в чат — я вошью его прямо в код портала.</p>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Export Card -->
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
@@ -799,6 +821,178 @@
       'use strict';
 
       const STORAGE_KEY = 'auto_orders_portal_v18_l8_40';
+      const CLOUD_SYNC_CONFIG = {
+        firebaseUrl: 'https://autocenter-orders-d8d3d-default-rtdb.firebaseio.com',
+        fallbackUrls: [
+          'https://autocenter-orders-d8d3d-default-rtdb.europe-west1.firebasedatabase.app',
+          'https://autocenter-orders-d8d3d-default-rtdb.asia-southeast1.firebasedatabase.app'
+        ]
+      };
+      const CLOUD_URL_STORAGE_KEY = 'auto_orders_firebase_url_v1';
+      let resolvedCloudUrl = '';
+      let cloudSyncTimer = null;
+      let cloudPollTimer = null;
+      let lastCloudVersion = 0;
+
+      function getCloudBaseUrl() {
+        if (resolvedCloudUrl) return resolvedCloudUrl;
+        let custom = '';
+        try { custom = (localStorage.getItem(CLOUD_URL_STORAGE_KEY) || '').trim(); } catch (e) {}
+        if (custom) return custom.replace(/\/+$/, '');
+        let url = (CLOUD_SYNC_CONFIG && CLOUD_SYNC_CONFIG.firebaseUrl) ? String(CLOUD_SYNC_CONFIG.firebaseUrl).trim() : '';
+        return url.replace(/\/+$/, '');
+      }
+
+      async function fetchWithCloudFallback(pathSuffix, opts) {
+        const primary = getCloudBaseUrl();
+        const candidates = [primary].concat(
+          (CLOUD_SYNC_CONFIG && Array.isArray(CLOUD_SYNC_CONFIG.fallbackUrls) ? CLOUD_SYNC_CONFIG.fallbackUrls : [])
+            .filter(function (u) { return u && u !== primary; })
+        );
+        let lastResp = null;
+        for (let i = 0; i < candidates.length; i++) {
+          const base = candidates[i].replace(/\/+$/, '');
+          try {
+            const resp = await fetch(base + pathSuffix, opts);
+            if (resp.ok) {
+              resolvedCloudUrl = base;
+              return resp;
+            }
+            lastResp = resp;
+            if (resp.status !== 404) return resp;
+          } catch (e) {
+            if (i === candidates.length - 1) throw e;
+          }
+        }
+        return lastResp;
+      }
+
+      function updateCloudStatusUI(customText, isError) {
+        const pill = document.getElementById('cloudSyncStatusPill');
+        const inp = document.getElementById('cloudFirebaseUrlInput');
+        const baseUrl = getCloudBaseUrl();
+        if (inp && !inp.value && baseUrl) inp.value = baseUrl;
+        if (!pill) return;
+        if (!baseUrl) {
+          pill.textContent = 'Не подключено';
+          pill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 self-start sm:self-auto';
+        } else if (isError) {
+          pill.textContent = customText || 'Ошибка облака';
+          pill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 self-start sm:self-auto';
+        } else {
+          pill.textContent = customText || 'Подключено';
+          pill.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 self-start sm:self-auto';
+        }
+      }
+
+      async function pushToCloudNow() {
+        const baseUrl = getCloudBaseUrl();
+        if (!baseUrl || !isEditor() || typeof fetch !== 'function') return false;
+        const version = Date.now();
+        const ts = nowStamp();
+        const editorName = (currentEditor && currentEditor.displayName) ? currentEditor.displayName : 'Редактор';
+        const payload = {
+          version: version,
+          updatedAt: ts,
+          updatedBy: editorName,
+          contracts: state.contracts,
+          vins: state.vins,
+          logisticsPayments: state.logisticsPayments
+        };
+        try {
+          const resp = await fetchWithCloudFallback('/portal_state.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          lastCloudVersion = version;
+          const badge = document.getElementById('lastUpdatedBadge');
+          if (badge) badge.textContent = '☁️ Облако (' + editorName + '): ' + ts;
+          updateCloudStatusUI('Синхронизировано: ' + ts, false);
+          return true;
+        } catch (err) {
+          updateCloudStatusUI('Ошибка записи в облако', true);
+          return false;
+        }
+      }
+
+      function scheduleCloudPush(immediate) {
+        if (!getCloudBaseUrl() || !isEditor()) return;
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        if (immediate) {
+          cloudSyncTimer = null;
+          pushToCloudNow();
+        } else {
+          cloudSyncTimer = setTimeout(function () {
+            cloudSyncTimer = null;
+            pushToCloudNow();
+          }, 600);
+        }
+      }
+
+      async function pullFromCloud(showNotification) {
+        const baseUrl = getCloudBaseUrl();
+        if (!baseUrl || !isEditor() || typeof fetch !== 'function') return false;
+        try {
+          const resp = await fetchWithCloudFallback('/portal_state.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (!data) {
+            // Empty cloud DB: initialize it with current local state
+            await pushToCloudNow();
+            if (showNotification) showToast('Облако инициализировано текущими данными');
+            return true;
+          }
+          if (Array.isArray(data.contracts) && Array.isArray(data.vins)) {
+            const incomingVersion = Number(data.version || 0);
+            if (!lastCloudVersion || incomingVersion > lastCloudVersion || showNotification) {
+              if (incomingVersion !== lastCloudVersion || showNotification) {
+                state.contracts = data.contracts;
+                state.vins = data.vins;
+                state.logisticsPayments = Array.isArray(data.logisticsPayments)
+                  ? data.logisticsPayments
+                  : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
+                lastCloudVersion = incomingVersion || Date.now();
+                saveState(true);
+                resetHistoryBaseline();
+                renderAll();
+              }
+            }
+            const who = data.updatedBy ? (' (' + data.updatedBy + ')') : '';
+            const ts = data.updatedAt || nowStamp();
+            const badge = document.getElementById('lastUpdatedBadge');
+            if (badge) badge.textContent = '☁️ Облако' + who + ': ' + ts;
+            updateCloudStatusUI('Синхронизировано: ' + ts, false);
+            if (showNotification) showToast('Загружены свежие данные из облака');
+            return true;
+          }
+          return false;
+        } catch (err) {
+          updateCloudStatusUI('Ошибка чтения из облака', true);
+          if (showNotification) showToast('Не удалось подключиться к облаку');
+          return false;
+        }
+      }
+
+      function startCloudPolling() {
+        stopCloudPolling();
+        if (!getCloudBaseUrl() || !isEditor()) return;
+        cloudPollTimer = setInterval(function () {
+          if (!isEditor() || !getCloudBaseUrl()) return;
+          const active = document.activeElement;
+          if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) return;
+          pullFromCloud(false);
+        }, 8000);
+      }
+
+      function stopCloudPolling() {
+        if (cloudPollTimer) {
+          clearInterval(cloudPollTimer);
+          cloudPollTimer = null;
+        }
+      }
+
       const EDITORS_CONFIG = [{"username": "behzod", "displayName": "Behzod", "hash": "b854d216dc71e414c2cd9da9bead0d3b00d30e3161e86b3ebedc4b3f8af2a862"}, {"username": "mardon", "displayName": "Mardon", "hash": "77f33cb3e69fcae2880e62588ea996ed1a89c06c1a9b6c70c0fdcf261df10f60"}, {"username": "botir", "displayName": "Botir", "hash": "301790d31381dbc648a366c75189ae602614ca938e8736135250850a74d10914"}];
       const EDITOR_SESSION_KEY = 'auto_orders_editor_session_v1';
       let currentEditor = null;
@@ -1082,6 +1276,11 @@
           state.logisticsPayments = base.logisticsPayments;
         }
         resetHistoryBaseline();
+        updateCloudStatusUI();
+        if (getCloudBaseUrl() && isEditor()) {
+          startCloudPolling();
+          return pullFromCloud(false);
+        }
         if (!hasLocalEdits && typeof fetchRemoteData === 'function') {
           return fetchRemoteData(false);
         }
@@ -1111,6 +1310,9 @@
           }
         } catch (e) {
           // Ignore storage quota / sandbox restrictions
+        }
+        if (!fromServer) {
+          scheduleCloudPush(false);
         }
       }
 
@@ -2854,9 +3056,11 @@
               hasEdits = Boolean(parsed && parsed.userEdited);
             }
           } catch (e) {}
-          if (hasEdits) {
+          if (getCloudBaseUrl()) {
+            pullFromCloud(true);
+          } else if (hasEdits) {
             loadEditorSession();
-      loadState();
+            loadState();
             renderAll();
             showToast('Обновлено: ваши сохранённые правки сохранены!');
           } else {
@@ -2934,6 +3138,7 @@
             currentEditor = null;
             try { localStorage.removeItem(EDITOR_SESSION_KEY); } catch (e) {}
             selectedVinIds.clear();
+            stopCloudPolling();
             undoStack.length = 0;
             redoStack.length = 0;
             applyRolePermissions();
@@ -3259,6 +3464,32 @@
         });
         document.getElementById('btnImportJsonMerge').addEventListener('click', function () { handleJsonImport(false); });
         document.getElementById('btnImportJsonReplace').addEventListener('click', function () { handleJsonImport(true); });
+        const btnConnectCloud = document.getElementById('btnConnectCloud');
+        if (btnConnectCloud) {
+          btnConnectCloud.addEventListener('click', async function () {
+            const urlInp = document.getElementById('cloudFirebaseUrlInput');
+            const val = (urlInp && urlInp.value ? urlInp.value : '').trim().replace(/\/+$/, '');
+            if (!val || !val.startsWith('https://')) {
+              showToast('Укажите корректную https:// ссылку Firebase');
+              return;
+            }
+            try { localStorage.setItem(CLOUD_URL_STORAGE_KEY, val); } catch (e) {}
+            updateCloudStatusUI('Подключение...', false);
+            await pullFromCloud(true);
+            startCloudPolling();
+          });
+        }
+        const btnDisconnectCloud = document.getElementById('btnDisconnectCloud');
+        if (btnDisconnectCloud) {
+          btnDisconnectCloud.addEventListener('click', function () {
+            stopCloudPolling();
+            try { localStorage.removeItem(CLOUD_URL_STORAGE_KEY); } catch (e) {}
+            const urlInp = document.getElementById('cloudFirebaseUrlInput');
+            if (urlInp) urlInp.value = '';
+            updateCloudStatusUI();
+            showToast('Облачная синхронизация отключена');
+          });
+        }
       }
 
       // Initialize
