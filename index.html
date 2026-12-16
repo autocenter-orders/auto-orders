@@ -90,6 +90,26 @@
     .xl-sort-btn:hover { background: #f1f5f9; }
     .xl-sort-btn.xl-sort-active { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
 
+    @keyframes angryShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-10deg) scale(1.08); }
+      30% { transform: rotate(10deg) scale(1.1); }
+      45% { transform: rotate(-8deg) scale(1.08); }
+      60% { transform: rotate(8deg) scale(1.06); }
+      75% { transform: rotate(-4deg) scale(1.03); }
+    }
+    @keyframes urgentPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
+    .angry-sticker {
+      display: inline-block;
+      animation: angryShake 1.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .urgent-pulse-glow {
+      animation: urgentPulseGlow 1.6s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -251,12 +271,26 @@
             <span>KD · Отдел запчастей (SKD/CKD)</span>
           </button>
         </div>
-        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1925">
+        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1935">
           <span>Отдел КД: контракты, спецификации, контейнеры и логистика</span>
         </div>
       </div>
     </div>
   </header>
+  <!-- URGENT PAYMENT TOP BAR -->
+  <div id="urgentPaymentTopBar" class="hidden bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 text-white border-b border-rose-800 shadow-lg">
+    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="angry-sticker text-2xl leading-none select-none">😡</div>
+        <div class="text-xs sm:text-sm font-bold leading-snug">
+          <span id="urgentTopBarText">СРОЧНО! Приближается или просрочен срок оплаты логистам (30 дней)!</span>
+        </div>
+      </div>
+      <button type="button" id="btnUrgentTopBarOpen" class="urgent-pulse-glow bg-white text-rose-700 hover:bg-rose-50 font-extrabold text-xs px-3.5 py-1.5 rounded-lg shadow transition shrink-0 self-start sm:self-auto">
+        Открыть счета →
+      </button>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main id="mainCbu" class="flex-1 max-w-full w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -1200,6 +1234,44 @@
     <span id="toastText">Готово</span>
   </div>
 
+  <!-- MODAL: PAYMENT DEADLINE ALERTS (30 DAYS / 7-DAY WARNING) -->
+  <div id="modalPaymentAlerts" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border-2 border-rose-500 max-w-3xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-gradient-to-r from-rose-900 via-red-900 to-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="angry-sticker shrink-0" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="34" r="26" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+              <circle cx="21" cy="38" r="4" fill="#FCA5A5" opacity="0.65"/>
+              <circle cx="43" cy="38" r="4" fill="#FCA5A5" opacity="0.65"/>
+              <path d="M16 22 L28 28" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48 22 L36 28" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="23" cy="31" r="3.2" fill="#1E293B"/>
+              <circle cx="41" cy="31" r="3.2" fill="#1E293B"/>
+              <path d="M21 47 Q32 39 43 47" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M12 14 Q8 8 15 6" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+              <path d="M52 14 Q56 8 49 6" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Напоминание по оплате логистики (30 дней)</h3>
+            <p class="text-xs text-slate-300">Счета с остатком ≤ 7 дней до срока или уже просроченные</p>
+          </div>
+        </div>
+        <button type="button" id="btnClosePaymentAlertsModal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="paymentAlertsModalBody" class="p-6 overflow-y-auto space-y-3"></div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnEnableBrowserPush" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
+          🔔 Включить push-уведомления браузера
+        </button>
+        <button type="button" id="btnDismissPaymentAlerts" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1808,7 +1880,7 @@
         }
       }
 
-      const BASELINE_VERSION = '20261216-1925';
+      const BASELINE_VERSION = '20261216-1935';
       const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
       const PREV_BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_prev_baseline_snap_v1';
 
@@ -4842,10 +4914,25 @@
           if (alerts.length > 0) {
             const hasOverdue = alerts.some(function (a) { return a.level === 'overdue'; });
             badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold ' + (hasOverdue ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950');
-            btn.classList.add('border-amber-400/60');
+            btn.classList.add('border-rose-400', 'urgent-pulse-glow');
           } else {
             badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
-            btn.classList.remove('border-amber-400/60');
+            btn.classList.remove('border-rose-400', 'urgent-pulse-glow');
+          }
+        }
+        const topBar = document.getElementById('urgentPaymentTopBar');
+        const topText = document.getElementById('urgentTopBarText');
+        if (topBar) {
+          if (alerts.length > 0) {
+            topBar.classList.remove('hidden');
+            if (topText) {
+              const overCount = alerts.filter(function (a) { return a.level === 'overdue'; }).length;
+              topText.textContent = overCount > 0
+                ? ('ВНИМАНИЕ! Просрочено счетов: ' + overCount + ' · Всего срочных к оплате (≤ 7 дн.): ' + alerts.length)
+                : ('ВНИМАНИЕ! Скоро срок оплаты логистам (≤ 7 дн.): ' + alerts.length + ' счетов');
+            }
+          } else {
+            topBar.classList.add('hidden');
           }
         }
         if (autoPopup && alerts.length > 0 && !paymentAlertsShownThisSession) {
@@ -4860,7 +4947,7 @@
       // ==========================================
       const KD_STORAGE_KEY = 'autocenter_kd_portal_v1';
       const KD_WORKSPACE_KEY = 'autocenter_active_workspace_v1';
-      const KD_BASELINE_VERSION = '20261216-1925';
+      const KD_BASELINE_VERSION = '20261216-1935';
       const INITIAL_KD_ORDERS = [{"id":"kd-ord-shineray-2608005","contractNo":"KDSP2608005","specification":"Shineray — рама шасси (Parts for chassis frame), 120 компл. (42 810 дет., 32 места, 27 446.15 кг, 158.766 м³), инвойс KDSP2608005-A на ¥437,280","containerNo":"2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"},{"id":"kd-ord-kama-2026-086","contractNo":"KMGJ2026-086","specification":"KAMA Cargo Truck — рамы W21CNG (120 компл.) + W23SCNG (40 компл.) + обтекатели Fairing (80 компл.), 32 550 кг, 100 м³, инвойс ¥406,042","containerNo":"2 автовоза","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"}];
       const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC","actDate":"2026-12-16","paymentTermDays":30}];
 
@@ -5060,7 +5147,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v19:25</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v19:35</span></span>';
         }
 
         // KPIs
@@ -5375,19 +5462,36 @@
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
           });
         });
+        document.getElementById('btnUrgentTopBarOpen')?.addEventListener('click', function () {
+          openPaymentAlertsModal(collectPaymentAlerts());
+        });
         document.getElementById('btnEnableBrowserPush')?.addEventListener('click', function () {
           if (typeof Notification === 'undefined') {
-            showToast('Браузер не поддерживает системные push-уведомления');
+            showToast('Откройте сайт на GitHub (не в окне предпросмотра), чтобы включить системные push');
             return;
           }
-          Notification.requestPermission().then(function (perm) {
-            if (perm === 'granted') {
-              showToast('Push-уведомления включены!');
-              triggerBrowserPushIfAllowed(collectPaymentAlerts());
-            } else {
-              showToast('Разрешение на уведомления не выдано');
+          try {
+            const res = Notification.requestPermission(function (perm) {
+              if (perm === 'granted') {
+                showToast('Push-уведомления включены!');
+                triggerBrowserPushIfAllowed(collectPaymentAlerts());
+              } else {
+                showToast('Браузер заблокировал уведомления — разрешите их в настройках сайта');
+              }
+            });
+            if (res && typeof res.then === 'function') {
+              res.then(function (perm) {
+                if (perm === 'granted') {
+                  showToast('Push-уведомления включены!');
+                  triggerBrowserPushIfAllowed(collectPaymentAlerts());
+                }
+              }).catch(function () {
+                showToast('Push доступны только на основном сайте (github.io)');
+              });
             }
-          });
+          } catch (err) {
+            showToast('Push доступны только на основном сайте (github.io)');
+          }
         });
         document.getElementById('paymentAlertsModalBody')?.addEventListener('click', function (e) {
           const btn = e.target.closest('[data-alert-goto]');
@@ -5603,31 +5707,5 @@
     </div>
   </div>
 
-  <!-- MODAL: PAYMENT DEADLINE ALERTS (30 DAYS / 7-DAY WARNING) -->
-  <div id="modalPaymentAlerts" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
-            <i data-lucide="bell-ring" class="w-4 h-4"></i>
-          </span>
-          <div>
-            <h3 class="text-base font-bold">Напоминание по оплате логистики (30 дней)</h3>
-            <p class="text-xs text-slate-300">Счета с остатком ≤ 7 дней до срока или уже просроченные</p>
-          </div>
-        </div>
-        <button type="button" id="btnClosePaymentAlertsModal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <div id="paymentAlertsModalBody" class="p-6 overflow-y-auto space-y-3"></div>
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" id="btnEnableBrowserPush" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
-          🔔 Включить push-уведомления браузера
-        </button>
-        <button type="button" id="btnDismissPaymentAlerts" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
-          Понятно
-        </button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
