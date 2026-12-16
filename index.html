@@ -250,7 +250,7 @@
             <span>KD · Отдел запчастей (SKD/CKD)</span>
           </button>
         </div>
-        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1615">
+        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1625">
           <span>Отдел КД: контракты, спецификации, контейнеры и логистика</span>
         </div>
       </div>
@@ -1341,7 +1341,7 @@
                   ? data.logisticsPayments
                   : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
                 state.baselineVersion = data.baselineVersion || '';
-                const wasUpgraded = (state.baselineVersion !== BASELINE_VERSION);
+                const wasUpgraded = (!state.baselineVersion || state.baselineVersion < BASELINE_VERSION);
                 reconcileBaselineWithState(state);
                 lastCloudVersion = incomingVersion || Date.now();
                 saveState(true);
@@ -4613,7 +4613,7 @@
       // ==========================================
       const KD_STORAGE_KEY = 'autocenter_kd_portal_v1';
       const KD_WORKSPACE_KEY = 'autocenter_active_workspace_v1';
-      const KD_BASELINE_VERSION = '20261216-1615';
+      const KD_BASELINE_VERSION = '20261216-1625';
       const INITIAL_KD_ORDERS = [{"id":"kd-ord-shineray-2608005","contractNo":"KDSP2608005","specification":"Shineray — рама шасси (Parts for chassis frame), 120 компл. (42 810 дет., 32 места, 27 446.15 кг, 158.766 м³), инвойс KDSP2608005-A на ¥437,280","containerNo":"2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)"},{"id":"kd-ord-kama-2026-086","contractNo":"KMGJ2026-086","specification":"KAMA Cargo Truck — рамы W21CNG (120 компл.) + W23SCNG (40 компл.) + обтекатели Fairing (80 компл.), 32 550 кг, 100 м³, инвойс ¥406,042","containerNo":"2 автовоза","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)"}];
       const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01"},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01"}];
 
@@ -4622,7 +4622,7 @@
         const needsTrucksFix = Array.isArray(target.orders) && target.orders.some(function (o) {
           return (o.id === 'kd-ord-shineray-2608005' || o.id === 'kd-ord-kama-2026-086') && !o.trucksCount;
         });
-        if (target.kdBaselineVersion === KD_BASELINE_VERSION && !needsTrucksFix) return false;
+        if (target.kdBaselineVersion && target.kdBaselineVersion >= KD_BASELINE_VERSION && !needsTrucksFix) return false;
         let changed = false;
         if (!Array.isArray(target.orders)) target.orders = [];
         if (!Array.isArray(target.logisticsPayments)) target.logisticsPayments = [];
@@ -4793,8 +4793,10 @@
           });
           if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'NET'));
           lastKdCloudVersion = version;
+          updateHeaderCloudBadge('Синхр. ' + ts.slice(11, 16), false);
           return true;
         } catch (e) {
+          updateHeaderCloudBadge('Ошибка облака', true);
           return false;
         }
       }
@@ -4818,7 +4820,7 @@
               kdState.orders = Array.isArray(data.orders) ? data.orders : [];
               kdState.logisticsPayments = Array.isArray(data.logisticsPayments) ? data.logisticsPayments : [];
               kdState.kdBaselineVersion = data.kdBaselineVersion || '';
-              const kdUpgraded = (kdState.kdBaselineVersion !== KD_BASELINE_VERSION);
+              const kdUpgraded = (!kdState.kdBaselineVersion || kdState.kdBaselineVersion < KD_BASELINE_VERSION);
               reconcileKdBaseline(kdState);
               lastKdCloudVersion = incomingVersion || Date.now();
               saveKdState(true);
@@ -4863,7 +4865,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v16:15</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v16:25</span></span>';
         }
 
         // KPIs
@@ -5183,6 +5185,7 @@
             kdState.orders.unshift(rec);
           }
           saveKdState(false);
+          pushKdToCloudNow();
           renderKdAll();
           const m = document.getElementById('modalKdOrder');
           m.classList.add('hidden'); m.classList.remove('flex');
@@ -5216,6 +5219,7 @@
             kdState.logisticsPayments.unshift(rec);
           }
           saveKdState(false);
+          pushKdToCloudNow();
           renderKdAll();
           const m = document.getElementById('modalKdPayment');
           m.classList.add('hidden'); m.classList.remove('flex');
