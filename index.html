@@ -943,6 +943,7 @@
         const editorName = (currentEditor && currentEditor.displayName) ? currentEditor.displayName : 'Редактор';
         const payload = {
           version: version,
+          baselineVersion: state.baselineVersion || BASELINE_VERSION,
           updatedAt: ts,
           updatedBy: editorName,
           contracts: state.contracts,
@@ -1007,10 +1008,17 @@
                 state.logisticsPayments = Array.isArray(data.logisticsPayments)
                   ? data.logisticsPayments
                   : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
+                state.baselineVersion = data.baselineVersion || '';
+                const wasUpgraded = (state.baselineVersion !== BASELINE_VERSION);
+                reconcileBaselineWithState(state);
                 lastCloudVersion = incomingVersion || Date.now();
                 saveState(true);
                 resetHistoryBaseline();
                 renderAll();
+                if (wasUpgraded) {
+                  pushToCloudNow();
+                  showToast('Новые данные портала объединены с вашими правками');
+                }
               }
             }
             const who = data.updatedBy ? (' (' + data.updatedBy + ')') : '';
@@ -8835,6 +8843,137 @@
         }
       }
 
+      const BASELINE_VERSION = '20261216-1405';
+      const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
+
+      function saveBaselineSnapshot() {
+        try {
+          const snap = {
+            version: BASELINE_VERSION,
+            contracts: {},
+            vins: {}
+          };
+          (INITIAL_CONTRACTS || []).forEach(function (c) {
+            snap.contracts[c.contractNo || c.id] = c;
+          });
+          (INITIAL_VINS || []).forEach(function (v) {
+            if (v.vin) snap.vins[String(v.vin).trim().toUpperCase()] = v;
+          });
+          localStorage.setItem(BASELINE_SNAPSHOT_KEY, JSON.stringify(snap));
+        } catch (e) {}
+      }
+
+      function reconcileBaselineWithState(target) {
+        if (!target) return false;
+        if (target.baselineVersion === BASELINE_VERSION) {
+          saveBaselineSnapshot();
+          return false;
+        }
+        let prevSnap = null;
+        try {
+          const rawSnap = localStorage.getItem(BASELINE_SNAPSHOT_KEY);
+          if (rawSnap) prevSnap = JSON.parse(rawSnap);
+        } catch (e) {}
+
+        let changed = false;
+        if (!Array.isArray(target.contracts)) target.contracts = [];
+        if (!Array.isArray(target.vins)) target.vins = [];
+        if (!Array.isArray(target.logisticsPayments)) {
+          target.logisticsPayments = JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
+          changed = true;
+        }
+
+        // 1. Smart-merge Contracts
+        const cByKey = {};
+        target.contracts.forEach(function (c) {
+          cByKey[c.contractNo || c.id] = c;
+        });
+        const cFields = ['brand', 'model', 'totalQty', 'arrivedQty', 'logisticsCompany', 'eta', 'status', 'colors', 'notes'];
+        (INITIAL_CONTRACTS || []).forEach(function (baseC) {
+          const key = baseC.contractNo || baseC.id;
+          const cur = cByKey[key];
+          if (!cur) {
+            target.contracts.push(JSON.parse(JSON.stringify(baseC)));
+            changed = true;
+            return;
+          }
+          const prevC = prevSnap && prevSnap.contracts ? prevSnap.contracts[key] : null;
+          cFields.forEach(function (k) {
+            if (prevC) {
+              if (cur[k] === prevC[k] && baseC[k] !== prevC[k]) {
+                cur[k] = baseC[k];
+                changed = true;
+              }
+            } else {
+              if ((cur[k] === undefined || cur[k] === null || cur[k] === '') && baseC[k]) {
+                cur[k] = baseC[k];
+                changed = true;
+              } else if (k === 'logisticsCompany' && key === 'HH-20260921-6' && cur[k] === 'Khorgos Honger' && baseC[k] !== cur[k]) {
+                cur[k] = baseC[k];
+                changed = true;
+              }
+            }
+          });
+        });
+
+        // 2. Smart-merge VINs
+        const vByKey = {};
+        target.vins.forEach(function (v) {
+          if (v.vin) vByKey[String(v.vin).trim().toUpperCase()] = v;
+        });
+        const vFields = ['contractNo', 'invoice', 'model', 'engineNo', 'color', 'cmr', 'warehouse', 'date'];
+        (INITIAL_VINS || []).forEach(function (baseV) {
+          if (!baseV.vin) return;
+          const key = String(baseV.vin).trim().toUpperCase();
+          const cur = vByKey[key];
+          if (!cur) {
+            target.vins.push(JSON.parse(JSON.stringify(baseV)));
+            changed = true;
+            return;
+          }
+          const prevV = prevSnap && prevSnap.vins ? prevSnap.vins[key] : null;
+          vFields.forEach(function (k) {
+            if (prevV) {
+              if (cur[k] === prevV[k] && baseV[k] !== prevV[k]) {
+                cur[k] = baseV[k];
+                changed = true;
+              }
+            } else {
+              if ((cur[k] === undefined || cur[k] === null || cur[k] === '') && baseV[k]) {
+                cur[k] = baseV[k];
+                changed = true;
+              } else if (k === 'cmr' && (cur[k] === '' || cur[k] === 'Ожидает автовоз') && baseV[k] && baseV[k] !== 'Ожидает автовоз') {
+                cur[k] = baseV[k];
+                changed = true;
+              } else if (k === 'invoice' && (cur[k] === cur.contractNo || String(cur[k]).indexOf('Партия ') === 0) && baseV[k] && baseV[k] !== cur[k]) {
+                cur[k] = baseV[k];
+                changed = true;
+              } else if (k === 'warehouse' && String(cur[k]).indexOf('Хоргос (FOB)') !== -1 && baseV[k] && baseV[k] !== cur[k]) {
+                cur[k] = baseV[k];
+                changed = true;
+              } else if (k === 'date' && cur[k] === 'Отгружено (VIN получен)' && baseV[k] && baseV[k] !== cur[k]) {
+                cur[k] = baseV[k];
+                changed = true;
+              }
+            }
+          });
+        });
+
+        // 3. Smart-merge Logistics Companies (add missing companies only)
+        const existingCompNames = {};
+        target.logisticsPayments.forEach(function (lp) { existingCompNames[lp.company] = true; });
+        (INITIAL_LOGISTICS_PAYMENTS || []).forEach(function (baseLp) {
+          if (!existingCompNames[baseLp.company]) {
+            target.logisticsPayments.push(JSON.parse(JSON.stringify(baseLp)));
+            changed = true;
+          }
+        });
+
+        target.baselineVersion = BASELINE_VERSION;
+        saveBaselineSnapshot();
+        return changed || true;
+      }
+
       function loadState() {
         let hasLocalEdits = false;
         try {
@@ -8847,6 +8986,19 @@
               state.logisticsPayments = Array.isArray(parsed.logisticsPayments)
                 ? parsed.logisticsPayments
                 : JSON.parse(JSON.stringify(INITIAL_LOGISTICS_PAYMENTS));
+              state.baselineVersion = parsed.baselineVersion || '';
+              if (reconcileBaselineWithState(state)) {
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    updatedAt: parsed.updatedAt || nowStamp(),
+                    userEdited: !!parsed.userEdited,
+                    contracts: state.contracts,
+                    vins: state.vins,
+                    logisticsPayments: state.logisticsPayments,
+                    baselineVersion: state.baselineVersion
+                  }));
+                } catch (e) {}
+              }
               hasLocalEdits = Boolean(parsed.userEdited);
               const badge = document.getElementById('lastUpdatedBadge');
               if (badge && hasLocalEdits && parsed.updatedAt) {
@@ -8897,7 +9049,8 @@
             userEdited: fromServer ? false : true,
             contracts: state.contracts,
             vins: state.vins,
-            logisticsPayments: state.logisticsPayments
+            logisticsPayments: state.logisticsPayments,
+            baselineVersion: state.baselineVersion || BASELINE_VERSION
           }));
           const badge = document.getElementById('lastUpdatedBadge');
           if (badge && !fromServer) {
