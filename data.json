@@ -7613,7 +7613,9 @@
           "amount": 25910,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-5",
@@ -7627,7 +7629,9 @@
           "amount": 16200,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-6",
@@ -7641,7 +7645,9 @@
           "amount": 75870,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-7",
@@ -7655,7 +7661,9 @@
           "amount": 42970,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-8",
@@ -7669,7 +7677,9 @@
           "amount": 18600,
           "paymentDate": "",
           "paid": "Не подтверждено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-9",
@@ -7683,7 +7693,9 @@
           "amount": 21390,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         }
       ]
     },
@@ -7717,7 +7729,9 @@
           "amount": 54420,
           "paymentDate": "",
           "paid": "Не оплачено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         },
         {
           "id": "lp-12",
@@ -7731,7 +7745,9 @@
           "amount": 55510,
           "paymentDate": "",
           "paid": "Не подтверждено",
-          "recipient": "Autocenter LLC"
+          "recipient": "Autocenter LLC",
+          "actDate": "2026-12-16",
+          "paymentTermDays": 30
         }
       ]
     },
@@ -7746,8 +7762,8 @@
       "items": []
     }
   ],
-  "baselineVersion": "20261216-1440",
-  "kdBaselineVersion": "20261216-1730",
+  "baselineVersion": "20261216-1925",
+  "kdBaselineVersion": "20261216-1925",
   "kdOrders": [
     {
       "id": "kd-ord-shineray-2608005",
@@ -7783,7 +7799,9 @@
       "status": "Не оплачено",
       "paymentDate": "02.11.2026",
       "comment": "2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01",
-      "recipient": "BOPP FILMS INDUSTRY LLC"
+      "recipient": "BOPP FILMS INDUSTRY LLC",
+      "actDate": "2026-12-16",
+      "paymentTermDays": 30
     },
     {
       "id": "kd-pay-honger-akt2",
@@ -7795,7 +7813,9 @@
       "status": "Не оплачено",
       "paymentDate": "02.11.2026",
       "comment": "2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01",
-      "recipient": "BOPP FILMS INDUSTRY LLC"
+      "recipient": "BOPP FILMS INDUSTRY LLC",
+      "actDate": "2026-12-16",
+      "paymentTermDays": 30
     }
   ]
 }

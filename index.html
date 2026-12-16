@@ -177,6 +177,7 @@
         <!-- Right Quick Action + Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btnRefreshLive" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-slate-700" title="Загрузить свежие данные с сайта"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Обновить</span></button>
+          <button type="button" id="btnPaymentAlerts" class="editor-only hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Уведомления о сроках оплаты логистики (30 дн.)"><i data-lucide="bell" class="w-3.5 h-3.5 text-amber-300"></i><span id="paymentAlertCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300">0</span></button>
           <button type="button" id="btnHeaderCloudSync" class="editor-only hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Принудительно синхронизировать с облаком (Firebase)"><span id="headerCloudDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="hidden sm:inline" id="headerCloudLabel">Облако</span></button>
           <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
           <span id="roleStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
@@ -250,7 +251,7 @@
             <span>KD · Отдел запчастей (SKD/CKD)</span>
           </button>
         </div>
-        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1740">
+        <div id="wsSummaryBadge" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400" data-ver="20261216-1925">
           <span>Отдел КД: контракты, спецификации, контейнеры и логистика</span>
         </div>
       </div>
@@ -919,8 +920,9 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Дата / Срок</label>
-            <input type="text" id="kdPayDate" placeholder="Например: 16.12.2026" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-emerald-500 outline-none" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Дата акта (отсчёт 30 дн.)</label>
+            <input type="date" id="kdPayActDate" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:border-emerald-500 outline-none" />
+            <input type="hidden" id="kdPayDate" value="" />
           </div>
         </div>
         <div>
@@ -1772,7 +1774,7 @@
           .replace(/'/g, '&#39;');
       }
 
-            const INITIAL_LOGISTICS_PAYMENTS = [{"company": "Xinwoqi Zhejiang", "contractNo": "AC-KH1802-26", "items": [{"id": "lp-1", "invoice": "HH-20260625-CH-1,2,3,4,5,6", "actStatus": "Сдан", "model": "008 ULTRA", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 7020, "amount": 47980, "paymentDate": "13.10.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-2", "invoice": "HH-20260729-CH-1,2,3,4,5,6,7", "actStatus": "Сдан", "model": "008 MAX", "qty": 56, "tariff": 1100, "agreedAmount": 61600, "defectAmount": 5770, "amount": 55830, "paymentDate": "28.10.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-3", "invoice": "DF26PV-193UZ018-CH-1..8,14", "actStatus": "Сдан", "model": "Dongfeng Paladin", "qty": 60, "tariff": 1100, "agreedAmount": 66000, "defectAmount": 2740, "amount": 63260, "paymentDate": "24.11.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-4", "invoice": "HH-20260729-CH-8,9,10,11", "actStatus": "Не сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 490, "amount": 25910, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-5", "invoice": "HH-20260820-7-CH-1,2,3", "actStatus": "Не сдан", "model": "008 MAX EV", "qty": 15, "tariff": 1100, "agreedAmount": 16500, "defectAmount": 300, "amount": 16200, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-6", "invoice": "HH-20260729-CH-12..26", "actStatus": "Не сдан", "model": "008 ULTRA", "qty": 70, "tariff": 1100, "agreedAmount": 77000, "defectAmount": 1130, "amount": 75870, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-7", "invoice": "BAW202604184-CH-1..10", "actStatus": "Не сдан", "model": "212 Navigator", "qty": 40, "tariff": 1100, "agreedAmount": 44000, "defectAmount": 1030, "amount": 42970, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-8", "invoice": "DF26PV-193UZ018-CH-9..20", "actStatus": "Не сдан", "model": "Dongfeng Z9", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 3400, "amount": 18600, "paymentDate": "", "paid": "Не подтверждено", "recipient": "Autocenter LLC"}, {"id": "lp-9", "invoice": "YKJSQ-26080302-CH-1,2,3", "actStatus": "Не сдан", "model": "Hongqi E-QM5", "qty": 20, "tariff": 1100, "agreedAmount": 22000, "defectAmount": 610, "amount": 21390, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}]}, {"company": "Horgos Honger", "contractNo": "HH-20260820-2", "items": [{"id": "lp-10", "invoice": "HH-20260820-2A,2B,2C", "actStatus": "Сдан", "model": "008 MAX", "qty": 24, "tariff": 1100, "agreedAmount": 26400, "defectAmount": 504, "amount": 25896, "paymentDate": "17.11.2026", "paid": "Оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-11", "invoice": "—", "actStatus": "Не сдан", "model": "Aeolus L7", "qty": 50, "tariff": 1100, "agreedAmount": 55000, "defectAmount": 580, "amount": 54420, "paymentDate": "", "paid": "Не оплачено", "recipient": "Autocenter LLC"}, {"id": "lp-12", "invoice": "—", "actStatus": "Не сдан", "model": "008 MAX", "qty": 51, "tariff": 1100, "agreedAmount": 56100, "defectAmount": 590, "amount": 55510, "paymentDate": "", "paid": "Не подтверждено", "recipient": "Autocenter LLC"}]}, {"company": "Khorgos Car Elephant", "contractNo": "", "items": []}, {"company": "Chongqing Kude", "contractNo": "", "items": []}];
+            const INITIAL_LOGISTICS_PAYMENTS = [{"company":"Xinwoqi Zhejiang","contractNo":"AC-KH1802-26","items":[{"id":"lp-1","invoice":"HH-20260625-CH-1,2,3,4,5,6","actStatus":"Сдан","model":"008 ULTRA","qty":50,"tariff":1100,"agreedAmount":55000,"defectAmount":7020,"amount":47980,"paymentDate":"13.10.2026","paid":"Оплачено","recipient":"Autocenter LLC"},{"id":"lp-2","invoice":"HH-20260729-CH-1,2,3,4,5,6,7","actStatus":"Сдан","model":"008 MAX","qty":56,"tariff":1100,"agreedAmount":61600,"defectAmount":5770,"amount":55830,"paymentDate":"28.10.2026","paid":"Оплачено","recipient":"Autocenter LLC"},{"id":"lp-3","invoice":"DF26PV-193UZ018-CH-1..8,14","actStatus":"Сдан","model":"Dongfeng Paladin","qty":60,"tariff":1100,"agreedAmount":66000,"defectAmount":2740,"amount":63260,"paymentDate":"24.11.2026","paid":"Оплачено","recipient":"Autocenter LLC"},{"id":"lp-4","invoice":"HH-20260729-CH-8,9,10,11","actStatus":"Не сдан","model":"008 MAX","qty":24,"tariff":1100,"agreedAmount":26400,"defectAmount":490,"amount":25910,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-5","invoice":"HH-20260820-7-CH-1,2,3","actStatus":"Не сдан","model":"008 MAX EV","qty":15,"tariff":1100,"agreedAmount":16500,"defectAmount":300,"amount":16200,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-6","invoice":"HH-20260729-CH-12..26","actStatus":"Не сдан","model":"008 ULTRA","qty":70,"tariff":1100,"agreedAmount":77000,"defectAmount":1130,"amount":75870,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-7","invoice":"BAW202604184-CH-1..10","actStatus":"Не сдан","model":"212 Navigator","qty":40,"tariff":1100,"agreedAmount":44000,"defectAmount":1030,"amount":42970,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-8","invoice":"DF26PV-193UZ018-CH-9..20","actStatus":"Не сдан","model":"Dongfeng Z9","qty":20,"tariff":1100,"agreedAmount":22000,"defectAmount":3400,"amount":18600,"paymentDate":"","paid":"Не подтверждено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-9","invoice":"YKJSQ-26080302-CH-1,2,3","actStatus":"Не сдан","model":"Hongqi E-QM5","qty":20,"tariff":1100,"agreedAmount":22000,"defectAmount":610,"amount":21390,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30}]},{"company":"Horgos Honger","contractNo":"HH-20260820-2","items":[{"id":"lp-10","invoice":"HH-20260820-2A,2B,2C","actStatus":"Сдан","model":"008 MAX","qty":24,"tariff":1100,"agreedAmount":26400,"defectAmount":504,"amount":25896,"paymentDate":"17.11.2026","paid":"Оплачено","recipient":"Autocenter LLC"},{"id":"lp-11","invoice":"—","actStatus":"Не сдан","model":"Aeolus L7","qty":50,"tariff":1100,"agreedAmount":55000,"defectAmount":580,"amount":54420,"paymentDate":"","paid":"Не оплачено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"lp-12","invoice":"—","actStatus":"Не сдан","model":"008 MAX","qty":51,"tariff":1100,"agreedAmount":56100,"defectAmount":590,"amount":55510,"paymentDate":"","paid":"Не подтверждено","recipient":"Autocenter LLC","actDate":"2026-12-16","paymentTermDays":30}]},{"company":"Khorgos Car Elephant","contractNo":"","items":[]},{"company":"Chongqing Kude","contractNo":"","items":[]}];
 
       function cloneBaseline() {
         return {
@@ -1806,7 +1808,7 @@
         }
       }
 
-      const BASELINE_VERSION = '20261216-1440';
+      const BASELINE_VERSION = '20261216-1925';
       const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
       const PREV_BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_prev_baseline_snap_v1';
 
@@ -1956,6 +1958,15 @@
           }
         });
 
+        (target.logisticsPayments || []).forEach(function (comp) {
+          (comp.items || []).forEach(function (it) {
+            if (it.paid !== 'Оплачено' && !it.actDate) {
+              it.actDate = '2026-12-16';
+              it.paymentTermDays = it.paymentTermDays || 30;
+              changed = true;
+            }
+          });
+        });
         target.baselineVersion = BASELINE_VERSION;
         saveBaselineSnapshot();
         return changed || true;
@@ -4005,11 +4016,21 @@
                 '<span data-lp-row-final="' + compIdx + '-' + idx + '" class="text-sm font-bold text-blue-900">' + formatUsd(im.finalAmt) + '</span>' +
               '</td>' +
               '<td class="px-2.5 py-2 text-right whitespace-nowrap">' +
-                '<select' + (isEditor() ? '' : ' disabled') + ' data-lp-field="paid" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + selectCls + '">' +
-                  '<option value="Оплачено"' + (it.paid === 'Оплачено' ? ' selected' : '') + '>Оплачено</option>' +
-                  '<option value="Не оплачено"' + (it.paid === 'Не оплачено' ? ' selected' : '') + '>Не оплачено</option>' +
-                  '<option value="Не подтверждено"' + (it.paid === 'Не подтверждено' ? ' selected' : '') + '>Не подтверждено</option>' +
-                '</select>' +
+                '<div class="flex flex-col items-end gap-1">' +
+                  '<select' + (isEditor() ? '' : ' disabled') + ' data-lp-field="paid" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" class="px-2.5 py-1 rounded-full text-xs font-semibold border outline-none cursor-pointer ' + selectCls + '">' +
+                    '<option value="Оплачено"' + (it.paid === 'Оплачено' ? ' selected' : '') + '>Оплачено</option>' +
+                    '<option value="Не оплачено"' + (it.paid === 'Не оплачено' ? ' selected' : '') + '>Не оплачено</option>' +
+                    '<option value="Не подтверждено"' + (it.paid === 'Не подтверждено' ? ' selected' : '') + '>Не подтверждено</option>' +
+                  '</select>' +
+                  (function () {
+                    const dl = getPaymentDeadlineInfo(it.actDate, it.paymentTermDays || 30, it.paid === 'Оплачено');
+                    if (it.paid === 'Оплачено') return '';
+                    return '<div class="flex items-center gap-1">' +
+                      '<input type="date"' + (isEditor() ? '' : ' readonly') + ' data-lp-field="actDate" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" value="' + escapeHtml(it.actDate || '') + '" title="Дата акта (отсчёт 30 дней)" class="text-[10px] text-slate-500 border border-slate-200 rounded px-1 py-0.5 bg-white" />' +
+                      '<span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ' + dl.badgeCls + '" title="Срок до ' + escapeHtml(dl.dueText) + '">' + escapeHtml(dl.label) + '</span>' +
+                    '</div>';
+                  })() +
+                '</div>' +
               '</td>' +
               '<td class="px-2 py-2 text-center">' +
                 '<button type="button" style="' + (isEditor() ? '' : 'display:none') + '" data-lp-del="1" data-comp-idx="' + compIdx + '" data-row-idx="' + idx + '" title="Удалить строку" class="text-slate-300 hover:text-rose-600 px-1.5 py-0.5 text-sm font-bold transition">×</button>' +
@@ -4169,6 +4190,7 @@
           renderCharts();
         }
         if (typeof updateExcelFilterButtonsUI === 'function') updateExcelFilterButtonsUI();
+        if (typeof renderPaymentAlertsUI === 'function') renderPaymentAlertsUI(false);
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
@@ -4254,6 +4276,7 @@
             switchTab(state.activeTab || 'overview');
             renderAll();
             switchWorkspace(getSavedWorkspace());
+            renderPaymentAlertsUI(true);
             if (typeof requestAnimationFrame !== 'undefined') {
               requestAnimationFrame(function () {
                 if (state.activeTab === 'overview') renderCharts();
@@ -4647,20 +4670,208 @@
       }
 
 
+
+      // ==========================================
+      // 30-DAY LOGISTICS PAYMENT DEADLINE ALERTS
+      // ==========================================
+      let paymentAlertsShownThisSession = false;
+
+      function parseFlexibleDate(str) {
+        if (!str) return null;
+        const s = String(str).trim();
+        let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        return null;
+      }
+
+      function todayIsoDate() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function formatRuDate(d) {
+        if (!d) return '—';
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear();
+      }
+
+      function getPaymentDeadlineInfo(actDateStr, termDays, isPaid) {
+        if (isPaid) {
+          return { isPaid: true, level: 'paid', label: 'Оплачено', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200', daysLeft: 9999, dueText: '—' };
+        }
+        const actD = parseFlexibleDate(actDateStr);
+        if (!actD) {
+          return { isPaid: false, level: 'none', label: 'Дата не задана', badgeCls: 'bg-slate-100 text-slate-600 border-slate-200', daysLeft: 9999, dueText: '—' };
+        }
+        const days = Number(termDays) || 30;
+        const dueD = new Date(actD.getFullYear(), actD.getMonth(), actD.getDate() + days);
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const daysLeft = Math.round((dueD.getTime() - todayMid.getTime()) / 86400000);
+        const dueText = formatRuDate(dueD);
+        if (daysLeft < 0) {
+          return {
+            isPaid: false,
+            level: 'overdue',
+            daysLeft: daysLeft,
+            dueText: dueText,
+            label: 'Просрочено ' + Math.abs(daysLeft) + ' дн.',
+            badgeCls: 'bg-rose-100 text-rose-800 border-rose-300'
+          };
+        }
+        if (daysLeft <= 7) {
+          return {
+            isPaid: false,
+            level: 'soon',
+            daysLeft: daysLeft,
+            dueText: dueText,
+            label: daysLeft === 0 ? 'Срок сегодня!' : ('Осталось ' + daysLeft + ' дн.'),
+            badgeCls: 'bg-amber-100 text-amber-800 border-amber-300'
+          };
+        }
+        return {
+          isPaid: false,
+          level: 'ok',
+          daysLeft: daysLeft,
+          dueText: dueText,
+          label: 'Осталось ' + daysLeft + ' дн.',
+          badgeCls: 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+      }
+
+      function collectPaymentAlerts() {
+        const alerts = [];
+        (state.logisticsPayments || []).forEach(function (comp) {
+          (comp.items || []).forEach(function (it) {
+            if (it.paid === 'Оплачено') return;
+            const info = getPaymentDeadlineInfo(it.actDate, it.paymentTermDays || 30, false);
+            if (info.level === 'overdue' || info.level === 'soon') {
+              const im = typeof getLpItemMetrics === 'function' ? getLpItemMetrics(it) : { finalAmt: Number(it.amount || 0) };
+              alerts.push({
+                workspace: 'cbu',
+                company: comp.company,
+                ref: it.invoice || comp.contractNo || 'Без номера',
+                amountText: formatUsd(im.finalAmt),
+                actDate: it.actDate,
+                dueText: info.dueText,
+                daysLeft: info.daysLeft,
+                level: info.level,
+                label: info.label
+              });
+            }
+          });
+        });
+        (typeof kdState !== 'undefined' ? (kdState.logisticsPayments || []) : []).forEach(function (p) {
+          if (p.status === 'Оплачено') return;
+          const info = getPaymentDeadlineInfo(p.actDate || p.paymentDate, p.paymentTermDays || 30, false);
+          if (info.level === 'overdue' || info.level === 'soon') {
+            const bal = Math.max(0, Number(p.totalAmount || 0) - Number(p.paidAmount || 0));
+            alerts.push({
+              workspace: 'kd',
+              company: p.company,
+              ref: p.contractNo || 'КД акт',
+              amountText: kdFmtMoney(bal, p.currency || 'CNY'),
+              actDate: p.actDate || p.paymentDate,
+              dueText: info.dueText,
+              daysLeft: info.daysLeft,
+              level: info.level,
+              label: info.label
+            });
+          }
+        });
+        alerts.sort(function (a, b) { return a.daysLeft - b.daysLeft; });
+        return alerts;
+      }
+
+      function openPaymentAlertsModal(alerts) {
+        const modal = document.getElementById('modalPaymentAlerts');
+        const body = document.getElementById('paymentAlertsModalBody');
+        if (!modal || !body) return;
+        const list = alerts || collectPaymentAlerts();
+        if (list.length === 0) {
+          body.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">🎉 Просроченных счетов и оплат со сроком ≤ 7 дней сейчас нет. Все активные акты контролируются (срок 30 дней).</div>';
+        } else {
+          body.innerHTML = list.map(function (a) {
+            const isOver = a.level === 'overdue';
+            const cardCls = isOver ? 'border-rose-300 bg-rose-50/70' : 'border-amber-300 bg-amber-50/70';
+            const badgeCls = isOver ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white';
+            const wsTag = a.workspace === 'kd'
+              ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">KD</span>'
+              : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700">CBU</span>';
+            return '<div class="rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + cardCls + '">' +
+              '<div class="space-y-1">' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  wsTag +
+                  '<span class="font-bold text-slate-900 text-sm">' + escapeHtml(a.company) + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full text-xs font-bold ' + badgeCls + '">' + escapeHtml(a.label) + '</span>' +
+                '</div>' +
+                '<div class="text-xs text-slate-700">Инвойс / акт: <strong>' + escapeHtml(a.ref) + '</strong> · Сумма: <strong>' + escapeHtml(a.amountText) + '</strong></div>' +
+                '<div class="text-xs text-slate-500">Отсчёт: ' + escapeHtml(a.actDate || '—') + ' · Крайний срок (30 дн.): <strong>' + escapeHtml(a.dueText) + '</strong></div>' +
+              '</div>' +
+              '<button type="button" data-alert-goto="' + a.workspace + '" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0">Перейти к оплате →</button>' +
+            '</div>';
+          }).join('');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function triggerBrowserPushIfAllowed(alerts) {
+        if (!alerts || alerts.length === 0) return;
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try {
+            const top = alerts[0];
+            new Notification('AUTOCENTER: срок оплаты логистики (' + alerts.length + ')', {
+              body: top.company + ' — ' + top.ref + ' (' + top.label + ', ' + top.amountText + ')'
+            });
+          } catch (e) {}
+        }
+      }
+
+      function renderPaymentAlertsUI(autoPopup) {
+        if (!isEditor()) return;
+        const alerts = collectPaymentAlerts();
+        const badge = document.getElementById('paymentAlertCountBadge');
+        const btn = document.getElementById('btnPaymentAlerts');
+        if (badge && btn) {
+          badge.textContent = String(alerts.length);
+          if (alerts.length > 0) {
+            const hasOverdue = alerts.some(function (a) { return a.level === 'overdue'; });
+            badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold ' + (hasOverdue ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950');
+            btn.classList.add('border-amber-400/60');
+          } else {
+            badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300';
+            btn.classList.remove('border-amber-400/60');
+          }
+        }
+        if (autoPopup && alerts.length > 0 && !paymentAlertsShownThisSession) {
+          paymentAlertsShownThisSession = true;
+          openPaymentAlertsModal(alerts);
+          triggerBrowserPushIfAllowed(alerts);
+        }
+      }
+
       // ==========================================
       // KD WORKSPACE (SKD/CKD) MODULE
       // ==========================================
       const KD_STORAGE_KEY = 'autocenter_kd_portal_v1';
       const KD_WORKSPACE_KEY = 'autocenter_active_workspace_v1';
-      const KD_BASELINE_VERSION = '20261216-1740';
+      const KD_BASELINE_VERSION = '20261216-1925';
       const INITIAL_KD_ORDERS = [{"id":"kd-ord-shineray-2608005","contractNo":"KDSP2608005","specification":"Shineray — рама шасси (Parts for chassis frame), 120 компл. (42 810 дет., 32 места, 27 446.15 кг, 158.766 м³), инвойс KDSP2608005-A на ¥437,280","containerNo":"2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"},{"id":"kd-ord-kama-2026-086","contractNo":"KMGJ2026-086","specification":"KAMA Cargo Truck — рамы W21CNG (120 компл.) + W23SCNG (40 компл.) + обтекатели Fairing (80 компл.), 32 550 кг, 100 м³, инвойс ¥406,042","containerNo":"2 автовоза","trucksCount":2,"logisticsCompany":"Horgos Honger Supply Chain Management Co., Ltd","status":"В пути","notes":"Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)","recipient":"BOPP FILMS INDUSTRY LLC"}];
-      const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC"},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC"}];
+      const INITIAL_KD_PAYMENTS = [{"id":"kd-pay-honger-akt1","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KDSP2608005 (Шинерай) · Акт № HH-BOPP-2026/11-02-01-1","currency":"CNY","totalAmount":211050,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Chongqing–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC","actDate":"2026-12-16","paymentTermDays":30},{"id":"kd-pay-honger-akt2","company":"Horgos Honger Supply Chain Management Co., Ltd","contractNo":"KMGJ2026-086 (КАМА) · Акт № HH-BOPP-2026/11-02-01-2","currency":"CNY","totalAmount":140700,"paidAmount":0,"status":"Не оплачено","paymentDate":"02.11.2026","comment":"2 автовоза, Shandong–Tashkent by Road, договор № HH-BOPP-2026/11-02-01","recipient":"BOPP FILMS INDUSTRY LLC","actDate":"2026-12-16","paymentTermDays":30}];
 
       function reconcileKdBaseline(target) {
         if (!target) return false;
-        const needsTrucksFix = Array.isArray(target.orders) && target.orders.some(function (o) {
-          return (o.id === 'kd-ord-shineray-2608005' || o.id === 'kd-ord-kama-2026-086') && !o.trucksCount;
+        const needsActFix = Array.isArray(target.logisticsPayments) && target.logisticsPayments.some(function (p) {
+          return p.status !== 'Оплачено' && !p.actDate;
         });
+        const needsTrucksFix = needsActFix || (Array.isArray(target.orders) && target.orders.some(function (o) {
+          return (o.id === 'kd-ord-shineray-2608005' || o.id === 'kd-ord-kama-2026-086') && !o.trucksCount;
+        }));
         if (target.kdBaselineVersion && target.kdBaselineVersion >= KD_BASELINE_VERSION && !needsTrucksFix) return false;
         let changed = false;
         if (!Array.isArray(target.orders)) target.orders = [];
@@ -4688,7 +4899,7 @@
             target.logisticsPayments.push(JSON.parse(JSON.stringify(baseP)));
             changed = true;
           } else {
-            ['company', 'recipient', 'contractNo', 'currency', 'paymentDate', 'comment'].forEach(function (k) {
+            ['company', 'recipient', 'contractNo', 'currency', 'paymentDate', 'actDate', 'paymentTermDays', 'comment'].forEach(function (k) {
               if (!cur[k] && baseP[k]) { cur[k] = baseP[k]; changed = true; }
             });
           }
@@ -4849,7 +5060,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v17:40</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v19:25</span></span>';
         }
 
         // KPIs
@@ -5055,7 +5266,14 @@
                     return '<option value="' + st + '"' + (p.status === st ? ' selected' : '') + '>' + st + '</option>';
                   }).join('') +
                 '</select></td>' +
-                '<td class="px-4 py-3 text-xs text-slate-600">' + escapeHtml([p.paymentDate, p.comment].filter(Boolean).join(' · ') || '—') + '</td>' +
+                '<td class="px-4 py-3 text-xs text-slate-600">' +
+                  '<div>' + escapeHtml([p.paymentDate, p.comment].filter(Boolean).join(' · ') || '—') + '</div>' +
+                  (function () {
+                    const dl = getPaymentDeadlineInfo(p.actDate || p.paymentDate, p.paymentTermDays || 30, p.status === 'Оплачено');
+                    if (p.status === 'Оплачено') return '';
+                    return '<div class="mt-1"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-semibold ' + dl.badgeCls + '">Срок 30 дн. (до ' + escapeHtml(dl.dueText) + '): ' + escapeHtml(dl.label) + '</span></div>';
+                  })() +
+                '</td>' +
                 '<td class="px-4 py-3 text-right whitespace-nowrap">' +
                   '<button type="button" data-kd-edit-pay="' + escapeHtml(p.id) + '" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold mr-2">Изм.</button>' +
                   '<button type="button" data-kd-del-pay="' + escapeHtml(p.id) + '" class="text-rose-600 hover:text-rose-800 text-xs font-semibold">Удалить</button>' +
@@ -5065,6 +5283,7 @@
           }
         }
         if (typeof updateExcelFilterButtonsUI === 'function') updateExcelFilterButtonsUI();
+        if (typeof renderPaymentAlertsUI === 'function') renderPaymentAlertsUI(false);
       }
 
       function openKdOrderModal(editId) {
@@ -5108,11 +5327,15 @@
           document.getElementById('kdPayPaid').value = item.paidAmount || 0;
           document.getElementById('kdPayStatus').value = item.status || 'Не оплачено';
           document.getElementById('kdPayDate').value = item.paymentDate || '';
+          const actEl = document.getElementById('kdPayActDate');
+          if (actEl) actEl.value = item.actDate || todayIsoDate();
           document.getElementById('kdPayComment').value = item.comment || '';
         } else {
           title.textContent = 'Новая оплата логистики КД';
           document.getElementById('formKdPayment').reset();
           document.getElementById('kdPayPaid').value = '0';
+          const actEl = document.getElementById('kdPayActDate');
+          if (actEl) actEl.value = todayIsoDate();
         }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -5141,6 +5364,43 @@
           if (isEditor() && getCloudBaseUrl()) {
             pullFromCloud(false);
             pullKdFromCloud(false);
+          }
+        });
+        document.getElementById('btnPaymentAlerts')?.addEventListener('click', function () {
+          openPaymentAlertsModal(collectPaymentAlerts());
+        });
+        ['btnClosePaymentAlertsModal', 'btnDismissPaymentAlerts'].forEach(function (id) {
+          document.getElementById(id)?.addEventListener('click', function () {
+            const m = document.getElementById('modalPaymentAlerts');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+          });
+        });
+        document.getElementById('btnEnableBrowserPush')?.addEventListener('click', function () {
+          if (typeof Notification === 'undefined') {
+            showToast('Браузер не поддерживает системные push-уведомления');
+            return;
+          }
+          Notification.requestPermission().then(function (perm) {
+            if (perm === 'granted') {
+              showToast('Push-уведомления включены!');
+              triggerBrowserPushIfAllowed(collectPaymentAlerts());
+            } else {
+              showToast('Разрешение на уведомления не выдано');
+            }
+          });
+        });
+        document.getElementById('paymentAlertsModalBody')?.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-alert-goto]');
+          if (!btn) return;
+          const ws = btn.getAttribute('data-alert-goto');
+          const m = document.getElementById('modalPaymentAlerts');
+          if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+          if (ws === 'kd') {
+            switchWorkspace('kd');
+            switchKdTab('kd-logistics');
+          } else {
+            switchWorkspace('cbu');
+            switchTab('logistics');
           }
         });
         document.getElementById('btnWsCbu')?.addEventListener('click', function () { switchWorkspace('cbu'); });
@@ -5216,7 +5476,9 @@
             totalAmount: total,
             paidAmount: paid,
             status: status,
-            paymentDate: document.getElementById('kdPayDate').value.trim(),
+            actDate: (document.getElementById('kdPayActDate')?.value || todayIsoDate()),
+            paymentTermDays: 30,
+            paymentDate: document.getElementById('kdPayDate').value.trim() || formatRuDate(parseFlexibleDate(document.getElementById('kdPayActDate')?.value || todayIsoDate())),
             comment: document.getElementById('kdPayComment').value.trim()
           };
           if (editId) {
@@ -5307,6 +5569,7 @@
         loadKdState();
         renderAll();
         switchWorkspace(getSavedWorkspace());
+        renderPaymentAlertsUI(true);
       } else {
         applyRolePermissions();
       }
@@ -5340,5 +5603,31 @@
     </div>
   </div>
 
+  <!-- MODAL: PAYMENT DEADLINE ALERTS (30 DAYS / 7-DAY WARNING) -->
+  <div id="modalPaymentAlerts" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h3 class="text-base font-bold">Напоминание по оплате логистики (30 дней)</h3>
+            <p class="text-xs text-slate-300">Счета с остатком ≤ 7 дней до срока или уже просроченные</p>
+          </div>
+        </div>
+        <button type="button" id="btnClosePaymentAlertsModal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="paymentAlertsModalBody" class="p-6 overflow-y-auto space-y-3"></div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnEnableBrowserPush" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">
+          🔔 Включить push-уведомления браузера
+        </button>
+        <button type="button" id="btnDismissPaymentAlerts" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
