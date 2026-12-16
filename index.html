@@ -905,14 +905,18 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'NET'));
           lastCloudVersion = version;
           const badge = document.getElementById('lastUpdatedBadge');
           if (badge) badge.textContent = '☁️ Облако (' + editorName + '): ' + ts;
           updateCloudStatusUI('Синхронизировано: ' + ts, false);
           return true;
         } catch (err) {
-          updateCloudStatusUI('Ошибка записи в облако', true);
+          const msg = (err && err.message) ? err.message : 'Ошибка';
+          const hint = msg.includes('401') ? 'Нет доступа (Rules в Firebase)' : ('Ошибка облака: ' + msg);
+          const badge = document.getElementById('lastUpdatedBadge');
+          if (badge) badge.textContent = '⚠️ ' + hint;
+          updateCloudStatusUI(hint, true);
           return false;
         }
       }
@@ -936,7 +940,7 @@
         if (!baseUrl || !isEditor() || typeof fetch !== 'function') return false;
         try {
           const resp = await fetchWithCloudFallback('/portal_state.json?t=' + Date.now(), { cache: 'no-store' });
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'NET'));
           const data = await resp.json();
           if (!data) {
             // Empty cloud DB: initialize it with current local state
@@ -969,8 +973,12 @@
           }
           return false;
         } catch (err) {
-          updateCloudStatusUI('Ошибка чтения из облака', true);
-          if (showNotification) showToast('Не удалось подключиться к облаку');
+          const msg = (err && err.message) ? err.message : 'Ошибка';
+          const hint = msg.includes('401') ? 'Нет доступа (проверьте Rules в Firebase)' : ('Ошибка чтения: ' + msg);
+          const badge = document.getElementById('lastUpdatedBadge');
+          if (badge) badge.textContent = '⚠️ ' + hint;
+          updateCloudStatusUI(hint, true);
+          if (showNotification) showToast(hint);
           return false;
         }
       }
@@ -3205,7 +3213,13 @@
         }
         document.getElementById('btnManualSave').addEventListener('click', function () {
           saveState(false);
-          showToast('Все изменения сохранены в браузере!');
+          if (getCloudBaseUrl()) {
+            pushToCloudNow().then(function (ok) {
+              showToast(ok ? 'Сохранено и отправлено в облако!' : 'Локально сохранено, но ошибка облака (см. статус)');
+            });
+          } else {
+            showToast('Все изменения сохранены в браузере!');
+          }
         });
         document.getElementById('btnQuickExportJson').addEventListener('click', function () {
           saveState(false);
