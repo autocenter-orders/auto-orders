@@ -1,5 +1,5 @@
 {
-  "updatedAt": "16.12.2026 10:10",
+  "updatedAt": "17.12.2026 17:48",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -7763,7 +7763,7 @@
     }
   ],
   "baselineVersion": "20261216-1925",
-  "kdBaselineVersion": "20261216-1925",
+  "kdBaselineVersion": "20261217-1748",
   "kdOrders": [
     {
       "id": "kd-ord-shineray-2608005",
@@ -7772,7 +7772,7 @@
       "containerNo": "2 автовоза (007DVT05-55AEF02 / 302BTX05-71AMK05 · CMR ZB26021)",
       "trucksCount": 2,
       "logisticsCompany": "Horgos Honger Supply Chain Management Co., Ltd",
-      "status": "В пути",
+      "status": "Прибыло",
       "notes": "Chongqing → Tashkent, инвойс 12.10.2026, CMR 21.10.2026, Акт 1 (2 автовоза)",
       "recipient": "BOPP FILMS INDUSTRY LLC"
     },
@@ -7783,7 +7783,7 @@
       "containerNo": "2 автовоза",
       "trucksCount": 2,
       "logisticsCompany": "Horgos Honger Supply Chain Management Co., Ltd",
-      "status": "В пути",
+      "status": "Прибыло",
       "notes": "Shandong → Khorgos → Tashkent, инвойс 17.10.2026, Акт 2 (2 автовоза)",
       "recipient": "BOPP FILMS INDUSTRY LLC"
     }
