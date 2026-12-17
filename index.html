@@ -587,6 +587,154 @@
     /* Mode: DESKTOP */
     body.ac-mode-desktop #appBottomNav { display: none !important; }
 
+  
+    /* === MOBILE OVERFLOW & CLEAN APP HEADER FIX === */
+    html, body {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      -webkit-text-size-adjust: 100%;
+    }
+    header, #urgentPaymentTopBar, main, #kdWorkspace {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .ac-hide-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .ac-hide-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* Force crisp single-screen width & horizontal-scroll action bar on mobile/app mode */
+    body.ac-mode-mobile header .flex.items-center.justify-between.gap-3 {
+      flex-wrap: wrap !important;
+      height: auto !important;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+      gap: 6px !important;
+    }
+    body.ac-mode-mobile header .flex.items-center.gap-3.min-w-0 {
+      flex: 1 1 100% !important;
+      max-width: 100% !important;
+    }
+    body.ac-mode-mobile header .flex.items-center.gap-2.shrink-0 {
+      flex: 1 1 100% !important;
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      padding-bottom: 2px !important;
+      flex-shrink: 1 !important;
+      gap: 6px !important;
+    }
+    body.ac-mode-mobile header .flex.items-center.gap-2.shrink-0::-webkit-scrollbar {
+      display: none;
+    }
+    body.ac-mode-mobile header .flex.items-center.gap-2.shrink-0 > * {
+      flex-shrink: 0 !important;
+    }
+    body.ac-mode-mobile header #btnMobileMenu {
+      display: none !important;
+    }
+    body.ac-mode-mobile header #mobileNav,
+    body.ac-mode-mobile header #mobileNavKd {
+      display: none !important;
+    }
+    /* Make Workspace Strip fit 100% with zero overflow */
+    body.ac-mode-mobile header .h-10 {
+      height: auto !important;
+      padding: 6px 10px !important;
+      gap: 6px !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+    body.ac-mode-mobile header .h-10::-webkit-scrollbar { display: none; }
+    body.ac-mode-mobile header .h-10 > div { flex-shrink: 0 !important; }
+    body.ac-mode-mobile .ws-btn {
+      padding: 5px 8px !important;
+      font-size: 11px !important;
+      min-height: 32px !important;
+    }
+    body.ac-mode-mobile .ws-btn span {
+      max-width: 96px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    body.ac-mode-mobile header #btnModeMobile,
+    body.ac-mode-mobile header #btnModeDesktop {
+      min-height: 30px !important;
+      padding: 4px 8px !important;
+    }
+    body.ac-mode-mobile header button,
+    body.ac-mode-mobile #urgentPaymentTopBar button {
+      min-height: 34px !important;
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
+    }
+    body.ac-mode-mobile #urgentPaymentTopBar {
+      overflow-x: hidden !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    body.ac-mode-mobile #urgentPaymentTopBar > div {
+      max-width: 100% !important;
+      flex-wrap: wrap !important;
+    }
+    /* Prevent tables & cards from widening the page */
+    body.ac-mode-mobile main,
+    body.ac-mode-mobile #kdWorkspace {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    body.ac-mode-mobile .overflow-x-auto {
+      max-width: 100% !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    body.ac-mode-mobile .view-section > div,
+    body.ac-mode-mobile .kd-view-section > div {
+      max-width: 100% !important;
+    }
+    /* Fix container width on small phones (do not apply desktop phone-frame border below 900px) */
+    @media (max-width: 899px) {
+      body.ac-mode-mobile > header,
+      body.ac-mode-mobile > #urgentPaymentTopBar,
+      body.ac-mode-mobile > main,
+      body.ac-mode-mobile > #kdWorkspace,
+      body.ac-mode-mobile > #appBottomNav {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      header .flex.items-center.justify-between.gap-3 {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      header .flex.items-center.gap-2.shrink-0 {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        flex-shrink: 1;
+      }
+      header .flex.items-center.gap-2.shrink-0::-webkit-scrollbar { display: none; }
+      header .h-10 {
+        height: auto;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      header .h-10::-webkit-scrollbar { display: none; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -772,7 +920,7 @@
           <button type="button" id="btnPaymentAlerts" class="editor-only hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Уведомления о сроках оплаты логистики (30 дн.)"><i data-lucide="bell" class="w-3.5 h-3.5 text-amber-300"></i><span id="paymentAlertCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-300">0</span></button>
           <button type="button" id="btnHeaderCloudSync" class="editor-only hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Принудительно синхронизировать с облаком (Firebase)"><span id="headerCloudDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="hidden sm:inline" id="headerCloudLabel">Облако</span></button>
           <button type="button" id="btnHeaderExportExcel" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Скачать всю базу одним Excel-файлом (.xlsx)"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span class="hidden lg:inline">Скачать Excel</span><span class="lg:hidden">Excel</span></button>
-          <span id="roleStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
+          <span id="roleStatusBadge" class="whitespace-nowrap inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Только просмотр</span>
           <button type="button" id="btnEditorLogin" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm"><span>Войти</span></button>
           <button type="button" id="btnEditorLogout" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition">Выйти</button>
                     <div class="editor-only hidden inline-flex items-center rounded-lg border border-slate-700 bg-slate-800/80 overflow-hidden" title="Отменить / Вернуть изменение">
@@ -5882,7 +6030,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v11:25</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v11:32</span></span>';
         }
 
         // KPIs
