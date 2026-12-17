@@ -735,6 +735,24 @@
       header .h-10::-webkit-scrollbar { display: none; }
     }
 
+  
+    /* === LIVE ROUTE TRACKING VIEW === */
+    .ac-trk-pin { cursor: pointer; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ac-trk-pulse { animation: acTrkPulse 1.8s ease-out infinite; }
+    @keyframes acTrkPulse {
+      0% { opacity: 0.75; r: 12; }
+      100% { opacity: 0; r: 26; }
+    }
+    .ac-trk-stbtn {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 9px;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .ac-trk-stbtn:hover { border-color: #3b82f6; color: #1d4ed8; }
+    .ac-trk-stbtn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; box-shadow: 0 4px 12px rgba(37,99,235,0.28); }
+    .ac-trk-stbtn.dest-t.active { background: #059669; border-color: #059669; }
+    .ac-trk-stbtn.dest-s.active { background: #d97706; border-color: #d97706; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -893,6 +911,10 @@
             <i data-lucide="wallet" class="w-4 h-4"></i>
             <span>Логистика и оплаты</span>
           </button>
+          <button type="button" data-tab="tracking" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>Трекинг</span>
+          </button>
           <button type="button" data-tab="data" class="editor-only hidden nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
             <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
             <span>Импорт / Экспорт</span>
@@ -958,6 +980,10 @@
         <button type="button" data-tab="logistics" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>Логистика и оплаты</span>
+        </button>
+        <button type="button" data-tab="tracking" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Трекинг</span>
         </button>
         <button type="button" data-tab="data" class="editor-only hidden nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
           <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
@@ -1490,6 +1516,137 @@
         </div>
       </div>
     </section>
+
+    <!-- VIEW: LIVE ROUTE TRACKING -->
+    <section id="view-tracking" class="view-section hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Трекинг автовозов</h2>
+          <p class="text-xs text-slate-500">Китай → Хоргос → Нуржоли → Транзит KZ → Яллама → Ташкент / Сырдарья</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex bg-white border border-slate-200 rounded-lg p-0.5 gap-0.5 shadow-sm">
+            <button type="button" class="ac-trk-filter px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white" data-tf="all">Все</button>
+            <button type="button" class="ac-trk-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100" data-tf="KD">KD</button>
+            <button type="button" class="ac-trk-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100" data-tf="CBU">CBU</button>
+          </div>
+          <button type="button" id="btnTrkAddToggle" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm">+ Автовоз</button>
+          <button type="button" id="btnTrkSync" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm">↻ Облако</button>
+        </div>
+      </div>
+
+      <!-- Add truck collapsible form -->
+      <div id="trkAddFormWrap" class="hidden bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="text" id="trkNewPlate" placeholder="Госномер / Название" class="px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="trkNewWs" class="px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="KD">KD (SKD/CKD)</option>
+            <option value="CBU">CBU (Готовые авто)</option>
+          </select>
+          <input type="text" id="trkNewDesc" placeholder="Груз / контракт / модель" class="px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="url" id="trkNewGps" placeholder="Ссылка GPS (необязательно)" class="px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button type="button" id="btnTrkAddSave" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">Добавить</button>
+        </div>
+      </div>
+
+      <!-- Tracking KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Китай / Хоргос</div>
+          <div id="trkKpiCn" class="text-2xl font-extrabold text-blue-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Нуржоли / Транзит KZ</div>
+          <div id="trkKpiKz" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Яллама (ждёт указ.)</div>
+          <div id="trkKpiYal" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ташкент / Сырдарья</div>
+          <div id="trkKpiUz" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Map + Stage Switcher -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold tracking-wide">Коридор доставки (CN → KZ → UZ)</span>
+            <span id="trkCloudStatus" class="text-[11px] text-emerald-300 font-semibold">● Облако готово</span>
+          </div>
+          <div class="bg-slate-950 p-2 sm:p-3">
+            <svg id="trkRouteSvg" viewBox="0 0 760 300" class="w-full h-auto block rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="acTrkBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b1325"/>
+                  <stop offset="100%" stop-color="#070c18"/>
+                </linearGradient>
+                <linearGradient id="acTrkLine" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="50%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#34d399"/>
+                </linearGradient>
+              </defs>
+              <rect width="760" height="300" rx="12" fill="url(#acTrkBg)"/>
+              <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+                <line x1="0" y1="75" x2="760" y2="75"/><line x1="0" y1="150" x2="760" y2="150"/><line x1="0" y1="225" x2="760" y2="225"/>
+                <line x1="190" y1="0" x2="190" y2="300"/><line x1="380" y1="0" x2="380" y2="300"/><line x1="570" y1="0" x2="570" y2="300"/>
+              </g>
+              <text x="645" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">КИТАЙ</text>
+              <text x="395" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">КАЗАХСТАН</text>
+              <text x="115" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">УЗБЕКИСТАН</text>
+              <line x1="540" y1="18" x2="540" y2="282" stroke="#475569" stroke-dasharray="5 5" stroke-width="1.2"/>
+              <line x1="230" y1="18" x2="230" y2="282" stroke="#475569" stroke-dasharray="5 5" stroke-width="1.2"/>
+              <path d="M 695 152 L 580 138 L 495 138 L 365 174 L 230 154 L 122 104" fill="none" stroke="url(#acTrkLine)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 230 154 L 122 218" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <circle cx="695" cy="152" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+              <text x="695" y="182" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Китай</text>
+              <circle cx="580" cy="138" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+              <text x="580" y="114" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">Хоргос</text>
+              <circle cx="495" cy="138" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+              <text x="495" y="114" fill="#fef08a" font-size="11.5" font-weight="800" text-anchor="middle">Нуржоли</text>
+              <circle cx="365" cy="174" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+              <text x="365" y="204" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Транзит KZ</text>
+              <circle cx="230" cy="154" r="10" fill="#0f172a" stroke="#fb7185" stroke-width="3.2"/>
+              <text x="230" y="129" fill="#fda4af" font-size="12" font-weight="800" text-anchor="middle">Яллама</text>
+              <circle cx="122" cy="104" r="10" fill="#0f172a" stroke="#34d399" stroke-width="3.2"/>
+              <text x="104" y="108" fill="#6ee7b7" font-size="11.5" font-weight="800" text-anchor="end">Ташкент</text>
+              <circle cx="122" cy="218" r="10" fill="#0f172a" stroke="#f59e0b" stroke-width="3.2"/>
+              <text x="104" y="222" fill="#fcd34d" font-size="11.5" font-weight="800" text-anchor="end">Сырдарья</text>
+              <g id="trkPinsLayer"></g>
+            </svg>
+          </div>
+          <div class="p-4 border-t border-slate-200 space-y-2.5 bg-slate-50/70">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="trkSelTitle" class="text-sm font-extrabold text-slate-900 truncate">—</div>
+                <div id="trkSelSub" class="text-xs text-slate-500 truncate">Выберите автовоз из списка</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a id="trkGpsOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">📍 Живой GPS ↗</a>
+                <button type="button" id="btnTrkDelete" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Удалить</button>
+              </div>
+            </div>
+            <div id="trkStageButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Truck List -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-900">Автовозы и партии</span>
+            <span id="trkListCount" class="text-xs text-slate-500 font-semibold">0</span>
+          </div>
+          <div id="trkListBody" class="p-2.5 space-y-2 max-h-[420px] overflow-y-auto flex-1"></div>
+          <div id="trkHistoryBox" class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-600">
+            Нажми на любой автовоз и переключи этап — статус обновится у всех в облаке.
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <!-- KD WORKSPACE MAIN -->
   <main id="mainKd" class="hidden flex-1 max-w-full w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -6030,7 +6187,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v11:32</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v16:09</span></span>';
         }
 
         // KPIs
@@ -6678,9 +6835,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
       <span>Логистика</span>
     </button>
-    <button type="button" class="app-bnav-btn" data-app-go="toggle-ws">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-      <span id="appBnavWsLabel">КД</span>
+    <button type="button" class="app-bnav-btn" data-app-go="tracking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Трекинг</span>
     </button>
   </nav>
 
@@ -6748,9 +6905,13 @@
         btn.addEventListener('click', () => {
           const go = btn.dataset.appGo;
           const kd = isKdActive();
-          if (go === 'toggle-ws') {
-            const target = document.getElementById(kd ? 'btnWsCbu' : 'btnWsKd');
-            if (target) target.click();
+          if (go === 'tracking') {
+            if (kd) {
+              const bCbu = document.getElementById('btnWsCbu');
+              if (bCbu) bCbu.click();
+            }
+            const tab = document.querySelector('.nav-tab[data-tab="tracking"]');
+            if (tab) tab.click();
           } else if (kd) {
             const map = { overview: 'kd-overview', contracts: 'kd-orders', vins: 'kd-orders', logistics: 'kd-logistics' };
             const tab = document.querySelector('.kd-nav-tab[data-kd-tab="' + (map[go] || 'kd-overview') + '"]');
@@ -6778,6 +6939,267 @@
         applyMode(window.innerWidth <= 820 ? 'mobile' : 'desktop', false);
       }
       syncBottomNav();
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const FB_TRK_URL = 'https://autocenter-orders-d8d3d-default-rtdb.firebaseio.com/portal_state/trackingTrucks.json';
+      const LS_TRK_KEY = 'ac_tracking_trucks_v1';
+
+      const STAGES = [
+        { id: 'china',    label: 'Китай',        x: 695, y: 152, group: 'cn' },
+        { id: 'horgos',   label: 'Хоргос',       x: 580, y: 138, group: 'cn' },
+        { id: 'nurzholy', label: 'Нуржоли',      x: 495, y: 138, group: 'kz' },
+        { id: 'kz',       label: 'Транзит KZ',   x: 365, y: 174, group: 'kz' },
+        { id: 'yallama',  label: 'Яллама',       x: 230, y: 154, group: 'yal' },
+        { id: 'tashkent', label: '→ Ташкент',    x: 122, y: 104, group: 'uz', cls: 'dest-t' },
+        { id: 'sirdarya', label: '→ Сырдарья',   x: 122, y: 218, group: 'uz', cls: 'dest-s' },
+      ];
+
+      const DEFAULT_TRUCKS = [
+        { id: 'trk-sh1', plate: '007DVT05 / 55AEF02', ws: 'KD', desc: 'Shineray · KDSP2608005 · 120 компл. рамы', stage: 'horgos', time: '17.12 16:00', gps: '' },
+        { id: 'trk-sh2', plate: '302BTX05 / 71AMK05', ws: 'KD', desc: 'Shineray · KDSP2608005 · 2-й автовоз', stage: 'horgos', time: '17.12 16:00', gps: '' },
+        { id: 'trk-km1', plate: 'KAMA автовоз #1',    ws: 'KD', desc: 'KAMA · KMGJ2026-086 · W21CNG / W23SCNG', stage: 'horgos', time: '17.12 16:00', gps: '' },
+        { id: 'trk-km2', plate: 'KAMA автовоз #2',    ws: 'KD', desc: 'KAMA · KMGJ2026-086 · 2-й автовоз', stage: 'horgos', time: '17.12 16:00', gps: '' },
+      ];
+
+      let trucks = [];
+      let filterWs = 'all';
+      let selectedId = null;
+
+      function stageInfo(id) { return STAGES.find(s => s.id === id) || STAGES[0]; }
+      function fmtNow() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      function saveLocal() {
+        try { localStorage.setItem(LS_TRK_KEY, JSON.stringify(trucks)); } catch (e) {}
+      }
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(LS_TRK_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length) return arr;
+          }
+        } catch (e) {}
+        return DEFAULT_TRUCKS.map(x => Object.assign({}, x));
+      }
+      function setStatus(txt, ok) {
+        const el = document.getElementById('trkCloudStatus');
+        if (!el) return;
+        el.textContent = (ok ? '● ' : '○ ') + txt;
+        el.className = 'text-[11px] font-semibold ' + (ok ? 'text-emerald-300' : 'text-amber-300');
+      }
+
+      async function pullTracking() {
+        try {
+          setStatus('Синхронизация...', false);
+          const res = await fetch(FB_TRK_URL + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            trucks = data;
+            saveLocal();
+            setStatus('В облаке (' + fmtNow().split(' ')[1] + ')', true);
+            renderTracking();
+          } else {
+            setStatus('Локально', true);
+          }
+        } catch (e) {
+          setStatus('Офлайн-копия', false);
+        }
+      }
+
+      async function pushTracking() {
+        saveLocal();
+        try {
+          setStatus('Сохранение...', false);
+          const res = await fetch(FB_TRK_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(trucks)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setStatus('Сохранено (' + fmtNow().split(' ')[1] + ')', true);
+        } catch (e) {
+          setStatus('Сохранено локально', false);
+        }
+      }
+
+      function renderTracking() {
+        const listEl = document.getElementById('trkListBody');
+        const pinsEl = document.getElementById('trkPinsLayer');
+        if (!listEl || !pinsEl) return;
+
+        const filtered = filterWs === 'all' ? trucks : trucks.filter(t => t.ws === filterWs);
+        if (!filtered.some(t => t.id === selectedId)) selectedId = filtered.length ? filtered[0].id : null;
+
+        let kCn = 0, kKz = 0, kYal = 0, kUz = 0;
+        trucks.forEach(t => {
+          const g = stageInfo(t.stage).group;
+          if (g === 'cn') kCn++;
+          else if (g === 'kz') kKz++;
+          else if (g === 'yal') kYal++;
+          else kUz++;
+        });
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+        setTxt('trkKpiCn', kCn);
+        setTxt('trkKpiKz', kKz);
+        setTxt('trkKpiYal', kYal);
+        setTxt('trkKpiUz', kUz);
+        setTxt('trkListCount', filtered.length + ' рейсов');
+
+        // Pins
+        const byStage = {};
+        filtered.forEach(t => { (byStage[t.stage] = byStage[t.stage] || []).push(t); });
+        pinsEl.innerHTML = '';
+        filtered.forEach(t => {
+          const st = stageInfo(t.stage);
+          const peers = byStage[t.stage];
+          const idx = peers.indexOf(t);
+          const dx = (idx - (peers.length - 1) / 2) * 20;
+          const dy = -18;
+          const isSel = t.id === selectedId;
+          const col = isSel ? '#3b82f6' : (t.ws === 'KD' ? '#818cf8' : '#34d399');
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'ac-trk-pin');
+          g.setAttribute('transform', 'translate(' + (st.x + dx) + ',' + (st.y + dy) + ')');
+          g.innerHTML = (isSel ? '<circle class="ac-trk-pulse" cx="0" cy="0" r="14" fill="none" stroke="' + col + '" stroke-width="2.5"/>' : '') +
+            '<circle cx="0" cy="0" r="' + (isSel ? 12 : 9.5) + '" fill="' + col + '" stroke="#ffffff" stroke-width="' + (isSel ? 2.5 : 1.5) + '"/>' +
+            '<text x="0" y="3.5" text-anchor="middle" fill="#fff" font-size="' + (isSel ? 10 : 8.5) + '">🚛</text>';
+          g.addEventListener('click', () => { selectedId = t.id; renderTracking(); });
+          pinsEl.appendChild(g);
+        });
+
+        // Right list
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">Нет автовозов в этом фильтре</div>';
+        } else {
+          listEl.innerHTML = filtered.map(t => {
+            const st = stageInfo(t.stage);
+            const isSel = t.id === selectedId;
+            const badgeCls = t.ws === 'KD' ? 'bg-indigo-100 text-indigo-700' : 'bg-sky-100 text-sky-700';
+            const stCls = st.group === 'uz' ? 'text-emerald-600' : (st.group === 'yal' ? 'text-rose-600' : 'text-amber-600');
+            return '<div class="ac-trk-item cursor-pointer rounded-xl border p-2.5 transition ' +
+              (isSel ? 'border-blue-500 bg-blue-50/60 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300') +
+              '" data-tid="' + t.id + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-xs font-extrabold text-slate-900 truncate">' + t.plate + '</span>' +
+                '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + badgeCls + '">' + t.ws + '</span>' +
+              '</div>' +
+              '<div class="text-[11px] text-slate-500 truncate mt-0.5">' + (t.desc || '—') + '</div>' +
+              '<div class="flex items-center justify-between mt-1.5 text-[11px]">' +
+                '<span class="font-bold ' + stCls + '">● ' + st.label + '</span>' +
+                '<span class="text-slate-400">' + (t.time || '') + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          listEl.querySelectorAll('.ac-trk-item').forEach(el => {
+            el.addEventListener('click', () => { selectedId = el.dataset.tid; renderTracking(); });
+          });
+        }
+
+        // Control panel
+        const sel = trucks.find(t => t.id === selectedId);
+        const gpsA = document.getElementById('trkGpsOpenLink');
+        const delB = document.getElementById('btnTrkDelete');
+        const sb = document.getElementById('trkStageButtons');
+        if (!sel) {
+          setTxt('trkSelTitle', '—');
+          setTxt('trkSelSub', 'Добавьте или выберите автовоз');
+          if (gpsA) gpsA.classList.add('hidden');
+          if (delB) delB.classList.add('hidden');
+          if (sb) sb.innerHTML = '';
+          return;
+        }
+        setTxt('trkSelTitle', sel.plate);
+        setTxt('trkSelSub', (sel.desc || '') + ' · ' + sel.ws);
+        if (gpsA) {
+          if (sel.gps) { gpsA.href = sel.gps; gpsA.classList.remove('hidden'); }
+          else gpsA.classList.add('hidden');
+        }
+        if (delB) delB.classList.remove('hidden');
+        if (sb) {
+          sb.innerHTML = STAGES.map(s =>
+            '<button type="button" class="ac-trk-stbtn ' + (s.cls || '') + ' ' + (sel.stage === s.id ? 'active' : '') + '" data-st="' + s.id + '">' + s.label + '</button>'
+          ).join('');
+          sb.querySelectorAll('button').forEach(b => {
+            b.addEventListener('click', () => {
+              sel.stage = b.dataset.st;
+              sel.time = fmtNow();
+              const hBox = document.getElementById('trkHistoryBox');
+              if (hBox) hBox.innerHTML = '<strong>Обновлено:</strong> ' + sel.plate + ' → ' + stageInfo(sel.stage).label + ' (' + sel.time + ')';
+              renderTracking();
+              pushTracking();
+            });
+          });
+        }
+      }
+
+      function initTracking() {
+        trucks = loadLocal();
+        document.querySelectorAll('.ac-trk-filter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterWs = btn.dataset.tf;
+            document.querySelectorAll('.ac-trk-filter').forEach(x => {
+              const act = x.dataset.tf === filterWs;
+              x.className = 'ac-trk-filter px-2.5 py-1 rounded-md text-xs font-semibold ' + (act ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100');
+            });
+            renderTracking();
+          });
+        });
+        const addToggle = document.getElementById('btnTrkAddToggle');
+        const addWrap = document.getElementById('trkAddFormWrap');
+        if (addToggle && addWrap) {
+          addToggle.addEventListener('click', () => addWrap.classList.toggle('hidden'));
+        }
+        const addSave = document.getElementById('btnTrkAddSave');
+        if (addSave) {
+          addSave.addEventListener('click', () => {
+            const plate = (document.getElementById('trkNewPlate').value || '').trim();
+            if (!plate) return;
+            const item = {
+              id: 'trk-' + Date.now(),
+              plate,
+              ws: document.getElementById('trkNewWs').value || 'KD',
+              desc: (document.getElementById('trkNewDesc').value || '').trim(),
+              gps: (document.getElementById('trkNewGps').value || '').trim(),
+              stage: 'china',
+              time: fmtNow()
+            };
+            trucks.unshift(item);
+            selectedId = item.id;
+            document.getElementById('trkNewPlate').value = '';
+            document.getElementById('trkNewDesc').value = '';
+            document.getElementById('trkNewGps').value = '';
+            if (addWrap) addWrap.classList.add('hidden');
+            renderTracking();
+            pushTracking();
+          });
+        }
+        const delBtn = document.getElementById('btnTrkDelete');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            if (!selectedId) return;
+            trucks = trucks.filter(t => t.id !== selectedId);
+            selectedId = null;
+            renderTracking();
+            pushTracking();
+          });
+        }
+        const syncBtn = document.getElementById('btnTrkSync');
+        if (syncBtn) syncBtn.addEventListener('click', pullTracking);
+
+        renderTracking();
+        pullTracking();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTracking);
+      else initTracking();
     })();
   </script>
 
