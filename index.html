@@ -215,7 +215,7 @@
           </button>
           <button type="button" data-tab="vins" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
             <i data-lucide="car" class="w-4 h-4"></i>
-            <span>VIN и двигатели</span>
+            <span>Информация об автомобилях</span>
           </button>
           <button type="button" data-tab="logistics" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
             <i data-lucide="wallet" class="w-4 h-4"></i>
@@ -281,7 +281,7 @@
         </button>
         <button type="button" data-tab="vins" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
           <i data-lucide="car" class="w-4 h-4"></i>
-          <span>VIN и двигатели</span>
+          <span>Информация об автомобилях</span>
         </button>
         <button type="button" data-tab="logistics" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 tab-btn-idle">
           <i data-lucide="wallet" class="w-4 h-4"></i>
@@ -533,7 +533,7 @@
       <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">База VIN-номеров и двигателей</h2>
+            <h2 class="text-lg font-bold text-slate-900">Информация об автомобилях</h2>
             <p class="text-xs text-slate-500">Мгновенный поиск по VIN, номеру двигателя, цвету, контракту и складу приёмки</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1125,7 +1125,7 @@
   <div id="modalVinForm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h3 class="text-base font-bold">Добавить автомобиль (VIN и двигатель)</h3>
+        <h3 class="text-base font-bold">Добавить автомобиль (информация об автомобилях)</h3>
         <button type="button" data-close-modal="modalVinForm" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -3789,7 +3789,7 @@
               { width: 20 }, { width: 13 }, { width: 18 }, { width: 18 }, { width: 20 },
               { width: 34 }, { width: 20 }, { width: 26 }, { width: 16 }
             ];
-            styleBanner(ws, headers.length, 'БАЗА АВТОМОБИЛЕЙ (VIN И ДВИГАТЕЛИ)', stampStr);
+            styleBanner(ws, headers.length, 'ИНФОРМАЦИЯ ОБ АВТОМОБИЛЯХ', stampStr);
 
             const hdrRowIdx = 4;
             headers.forEach(function (h, i) { ws.getCell(hdrRowIdx, i + 1).value = h; });
@@ -5227,7 +5227,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v09:39</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v10:04</span></span>';
         }
 
         // KPIs
