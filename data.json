@@ -1,5 +1,5 @@
 {
-  "updatedAt": "18.12.2026 14:36",
+  "updatedAt": "23.12.2026 15:05",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -20,7 +20,7 @@
       "brand": "Changan Nevo",
       "model": "Q05 506MAX+ (SC6440AAABBEV, 120 кВт, 51.91 кВт·ч, 506 км CLTC)",
       "totalQty": 14,
-      "arrivedQty": 5,
+      "arrivedQty": 10,
       "logisticsCompany": "Khorgos Honger",
       "eta": "Отгрузка 25.11.2026 (Хоргос) → пост Sergeli TIF",
       "status": "Частично прибыло",
@@ -46,7 +46,7 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
       "totalQty": 100,
-      "arrivedQty": 79,
+      "arrivedQty": 86,
       "logisticsCompany": "Khorgos Honger",
       "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
       "status": "Частично прибыло",
@@ -98,7 +98,7 @@
       "brand": "Joylong",
       "model": "HKL6540A (A5, 2TZH 2.438L, бензин, 19 мест)",
       "totalQty": 50,
-      "arrivedQty": 10,
+      "arrivedQty": 26,
       "logisticsCompany": "Chongqing Kude",
       "eta": "10 ед. прибыли (Ташкент, 15.12.2026); 20 ед. на Nur Zholy; 20 ед. в пути (Chongqing Kude)",
       "status": "Частично прибыло",
@@ -124,10 +124,10 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 (MAX Plus / MAX EV / MAX / ULTRA / ULTRA Plus)",
       "totalQty": 200,
-      "arrivedQty": 0,
+      "arrivedQty": 29,
       "logisticsCompany": "Chongqing Kude (90) / Khorgos Car Elephant (30)",
       "eta": "FOB Хоргос → UZ (Куде: 90 | Элефант: 22+8 | ост.: 80)",
-      "status": "В пути / Отгрузка",
+      "status": "Частично прибыло",
       "colors": "1) MAX Plus (增程家悦+нулевая гравитация): 25 | 2) MAX EV: 20 | 3) MAX: 70 | 4) ULTRA (家享+нулевая гравитация): 20 | 5) ULTRA Plus: 65",
       "notes": "Продавец: Ningbo Heng Han Import and Export Co., Ltd. (宁波恒瀚进出口有限公司) | Покупатель: AUTOCENTER LLC\nДата контракта: 21.09.2026 | Условия: FOB Хоргос → Узбекистан | Сумма: $4 621 500\nПозиции (200 ед.):\n1. MAX Plus (eπ 008 增程家悦版 含零重力座椅): 25 ед. × $22 700 = $567 500\n2. MAX EV (eπ 008 纯电家悦版): 20 ед. × $23 100 = $462 000\n3. MAX (eπ 008 增程家悦版): 70 ед. × $22 300 = $1 561 000\n4. ULTRA (eπ 008 增程家享版 含零重力左右): 20 ед. × $24 200 = $484 000\n5. ULTRA Plus (eπ 008 增程家享版): 65 ед. × $23 800 = $1 547 000\nПолучено VIN-листов: 112 ед. (партии 1–4) + 1 отд. сертификат (194985).\nЛогистика: Chongqing Kude — 90 ед. (200A-1..4: 29 + Партия 2: 20 EV и 41 EREV) | Khorgos Car Elephant — 30 ед. (Партия 3: 10 + Партия 4: 12 = 22 со списком; 8 ед. ожидают список) | Нераспределённый остаток: 80 ед."
     }
@@ -7762,7 +7762,7 @@
       "items": []
     }
   ],
-  "baselineVersion": "20261218-1436",
+  "baselineVersion": "20261223-1505",
   "kdBaselineVersion": "20261217-1748",
   "kdOrders": [
     {
