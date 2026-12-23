@@ -1,5 +1,5 @@
 {
-  "updatedAt": "23.12.2026 15:05",
+  "updatedAt": "23.12.2026 15:35",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -46,7 +46,7 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
       "totalQty": 100,
-      "arrivedQty": 86,
+      "arrivedQty": 82,
       "logisticsCompany": "Khorgos Honger",
       "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
       "status": "Частично прибыло",
@@ -423,7 +423,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -437,7 +437,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -451,7 +451,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -465,7 +465,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -479,7 +479,7 @@
       "color": "Белый (白)",
       "cmr": "鲁RY3099 / CMR KBB250384",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -2369,7 +2369,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RY3099-鲁RES56挂 / CMR KBB250386",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -2383,7 +2383,7 @@
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RY3099-鲁RES56挂 / CMR KBB250386",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -2397,7 +2397,7 @@
       "color": "Чёрный (夜影黑) / Коричневый салон",
       "cmr": "鲁RY3099-鲁RES56挂 / CMR KBB250386",
       "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "25.11.2026 (В пути)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4651,7 +4651,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4665,7 +4665,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4679,7 +4679,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4693,7 +4693,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4707,7 +4707,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4721,7 +4721,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4847,7 +4847,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4861,7 +4861,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4875,7 +4875,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4889,7 +4889,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4931,7 +4931,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4945,7 +4945,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4959,7 +4959,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4973,7 +4973,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -4987,7 +4987,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -5001,7 +5001,7 @@
       "color": "Белый (白色)",
       "cmr": "Chongqing Kude (Nur Zholy)",
       "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "В пути (Chongqing Kude · Nur Zholy)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -5981,7 +5981,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -5995,7 +5995,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6009,7 +6009,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6023,7 +6023,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6037,7 +6037,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6051,7 +6051,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6065,7 +6065,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6079,7 +6079,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 335FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6163,7 +6163,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6191,7 +6191,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6219,7 +6219,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 368FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6247,7 +6247,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6275,7 +6275,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6303,7 +6303,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6611,7 +6611,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 368FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6639,7 +6639,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 368FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6653,7 +6653,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 368FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6667,7 +6667,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 368FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -6989,7 +6989,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7031,7 +7031,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7045,7 +7045,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 389FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7129,7 +7129,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7143,7 +7143,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7157,7 +7157,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7171,7 +7171,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7185,7 +7185,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7199,7 +7199,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7213,7 +7213,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7227,7 +7227,7 @@
       "color": "Чёрный (夜影黑) / Чёрный (星际曜黑)",
       "cmr": "Автовоз 356FC02",
       "warehouse": "В пути (Хоргос → Ташкент)",
-      "date": "Отгружено (FOB Хоргос)",
+      "date": "Прибыло (23.12.2026)",
       "defect": "",
       "defectCost": 0
     },
@@ -7762,7 +7762,7 @@
       "items": []
     }
   ],
-  "baselineVersion": "20261223-1505",
+  "baselineVersion": "20261223-1535",
   "kdBaselineVersion": "20261217-1748",
   "kdOrders": [
     {
