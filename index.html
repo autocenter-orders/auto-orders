@@ -2993,7 +2993,7 @@
         }
       }
 
-      const BASELINE_VERSION = '20261223-1505';
+      const BASELINE_VERSION = '20261223-1523';
       const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
       const PREV_BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_prev_baseline_snap_v1';
 
@@ -3079,22 +3079,24 @@
               if ((cur[k] === undefined || cur[k] === null || cur[k] === '') && baseC[k]) {
                 cur[k] = baseC[k];
                 changed = true;
-              } else if (key === 'HH-20260921-6' && k === 'logisticsCompany' && (cur[k] === 'Khorgos Honger' || cur[k] === 'Chongqing Kude') && baseC[k] !== cur[k]) {
-                cur[k] = baseC[k];
-                changed = true;
-              } else if (key === 'HH-20260921-6' && k === 'eta' && String(cur[k] || '').indexOf('получено 112 VIN') !== -1 && baseC[k] !== cur[k]) {
-                cur[k] = baseC[k];
-                changed = true;
-              } else if (k === 'arrivedQty' && Number(cur[k] || 0) < Number(baseC[k] || 0)) {
-                cur[k] = baseC[k];
-                changed = true;
-              } else if (k === 'status' && cur[k] !== 'Прибыло' && baseC[k] === 'Частично прибыло' && (key === '25/LT-UZ01-LM' || key === 'HH-20260921-6' || key === 'XGHRXS-2026-701' || key === 'HH-20260820-2')) {
-                cur[k] = baseC[k];
-                changed = true;
-              } else if (key === 'HH-20260921-6' && k === 'notes' && String(cur[k] || '').indexOf('Khorgos Car Elephant — 30') === -1 && baseC[k] !== cur[k]) {
-                cur[k] = baseC[k];
-                changed = true;
               }
+            }
+            // Guaranteed forward-only upgrades (run even when prevC snapshot exists)
+            if (k === 'arrivedQty' && Number(cur[k] || 0) < Number(baseC[k] || 0)) {
+              cur[k] = baseC[k];
+              changed = true;
+            } else if (k === 'status' && cur[k] !== 'Прибыло' && baseC[k] === 'Частично прибыло' && (key === '25/LT-UZ01-LM' || key === 'HH-20260921-6' || key === 'XGHRXS-2026-701' || key === 'HH-20260820-2')) {
+              cur[k] = baseC[k];
+              changed = true;
+            } else if (key === 'HH-20260921-6' && k === 'logisticsCompany' && (cur[k] === 'Khorgos Honger' || cur[k] === 'Chongqing Kude') && baseC[k] !== cur[k]) {
+              cur[k] = baseC[k];
+              changed = true;
+            } else if (key === 'HH-20260921-6' && k === 'eta' && String(cur[k] || '').indexOf('получено 112 VIN') !== -1 && baseC[k] !== cur[k]) {
+              cur[k] = baseC[k];
+              changed = true;
+            } else if (key === 'HH-20260921-6' && k === 'notes' && String(cur[k] || '').indexOf('Khorgos Car Elephant — 30') === -1 && baseC[k] !== cur[k]) {
+              cur[k] = baseC[k];
+              changed = true;
             }
           });
         });
@@ -6277,7 +6279,7 @@
         // Summary badge
         const wsSummary = document.getElementById('wsSummaryBadge');
         if (wsSummary && activeWorkspace === 'kd') {
-          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v15:05</span></span>';
+          wsSummary.innerHTML = '<span>Отдел КД: <strong>' + orders.length + '</strong> контрактов · <strong>' + pays.length + '</strong> оплат · <span class="text-slate-500">v15:23</span></span>';
         }
 
         // KPIs
@@ -7038,7 +7040,7 @@
       const FB_TRK_URL = 'https://autocenter-orders-d8d3d-default-rtdb.firebaseio.com/portal_state/trackingTrucks.json';
       const LS_TRK_KEY = 'ac_tracking_trucks_v1';
       const LS_SEED_KEY = 'ac_tracking_seed_ver';
-      const TRK_SEED_VERSION = '20261223-1505';
+      const TRK_SEED_VERSION = '20261223-1523';
 
       const STAGES = [
         { id: 'china',    label: 'Китай',        x: 695, y: 152, group: 'cn' },
