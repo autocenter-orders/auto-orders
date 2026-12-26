@@ -1532,123 +1532,129 @@
 
   <style id="ac-contrast-system">
     /* =================================================================
-       LUXURY HIGH-CONTRAST COLOR SYSTEM (WCAG AA/AAA)
-       Dark Mode: Obsidian Noir, Graphite & Brushed Titanium (No Blue/Brown)
-       Light Mode: Porcelain White & Ink Slate
+       SOFT EYE-COMFORT COLOR SYSTEM (NO HARSH GLARE / NO BLUE-BROWN)
+       Dark Mode: Matte Charcoal Slate (#181a1f / #21242b) + Soft Off-White (#e2e5ea)
+       Light Mode: Soft Alabaster Paper (#f1f3f6 / #fafbfc) + Charcoal Ink (#1e2229)
+       Full coverage for CBU & KD (#mainKd)
        ================================================================= */
 
-    /* ---------------- DARK THEME (OBSIDIAN & TITANIUM) ---------------- */
+    /* ---------------- DARK THEME (MATTE CHARCOAL) ---------------- */
     html[data-theme="dark"] {
       color-scheme: dark;
     }
     html[data-theme="dark"] body {
       background:
-        radial-gradient(ellipse 65% 42% at 18% 0%, rgba(226, 232, 240, 0.07), transparent 62%),
-        radial-gradient(ellipse 50% 38% at 86% 10%, rgba(255, 255, 255, 0.04), transparent 58%),
-        radial-gradient(ellipse 55% 45% at 50% 100%, rgba(39, 39, 42, 0.42), transparent 68%),
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        #09090b !important;
-      background-size: auto, auto, auto, 48px 48px, 48px 48px, auto !important;
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(226, 229, 234, 0.035), transparent 65%),
+        #181a1f !important;
       background-attachment: fixed !important;
-      color: #f4f4f5 !important;
+      color: #c9ced6 !important;
     }
 
-    /* Elevated neutral graphite surfaces */
+    /* Gentle lifted charcoal surfaces (both CBU & KD) */
     html[data-theme="dark"] .bg-white,
     html[data-theme="dark"] .bg-white\/95,
     html[data-theme="dark"] .bg-white\/90,
     html[data-theme="dark"] .bg-white\/80 {
-      background-color: #141417 !important;
-      color: #f4f4f5 !important;
+      background-color: #21242b !important;
+      color: #d6dae2 !important;
     }
     html[data-theme="dark"] .bg-slate-50,
     html[data-theme="dark"] .bg-slate-50\/50,
     html[data-theme="dark"] .bg-slate-50\/70,
     html[data-theme="dark"] .bg-slate-50\/80 {
-      background-color: #1c1c21 !important;
+      background-color: #272b33 !important;
     }
     html[data-theme="dark"] .bg-slate-100,
     html[data-theme="dark"] .bg-slate-100\/70,
     html[data-theme="dark"] .bg-slate-100\/80 {
-      background-color: #232329 !important;
+      background-color: #2e333d !important;
     }
     html[data-theme="dark"] .bg-slate-200 {
-      background-color: #2d2d35 !important;
-      color: #f4f4f5 !important;
+      background-color: #353b46 !important;
+      color: #e2e5ea !important;
     }
     html[data-theme="dark"] .bg-slate-900,
     html[data-theme="dark"] .bg-slate-800 {
-      background-color: #222228 !important;
-      border-color: rgba(244, 244, 245, 0.22) !important;
-      color: #fafafa !important;
+      background-color: #303540 !important;
+      border-color: rgba(226, 229, 234, 0.16) !important;
+      color: #e2e5ea !important;
     }
     html[data-theme="dark"] .bg-slate-900:hover,
     html[data-theme="dark"] .hover\:bg-slate-800:hover {
-      background-color: #303038 !important;
+      background-color: #3a404d !important;
     }
     html[data-theme="dark"] .hover\:bg-slate-50:hover,
     html[data-theme="dark"] .hover\:bg-slate-100:hover,
     html[data-theme="dark"] .hover\:bg-slate-200:hover {
-      background-color: rgba(255, 255, 255, 0.08) !important;
+      background-color: rgba(226, 229, 234, 0.06) !important;
     }
 
-    /* Solid colored buttons -> sleek dark titanium/monochrome */
+    /* Colored buttons -> calm matte charcoal (no bright blue/indigo/amber) */
+    html[data-theme="dark"] .bg-blue-500,
     html[data-theme="dark"] .bg-blue-600,
     html[data-theme="dark"] .bg-blue-700,
+    html[data-theme="dark"] .bg-indigo-500,
     html[data-theme="dark"] .bg-indigo-600,
     html[data-theme="dark"] .bg-indigo-700,
+    html[data-theme="dark"] .bg-sky-500,
     html[data-theme="dark"] .bg-sky-600,
     html[data-theme="dark"] .bg-amber-500,
     html[data-theme="dark"] .bg-amber-600 {
-      background-color: #27272a !important;
-      border: 1px solid rgba(244, 244, 245, 0.24) !important;
-      color: #fafafa !important;
+      background-color: #343944 !important;
+      border: 1px solid rgba(226, 229, 234, 0.18) !important;
+      color: #e2e5ea !important;
     }
     html[data-theme="dark"] .bg-blue-600:hover,
     html[data-theme="dark"] .bg-blue-700:hover,
     html[data-theme="dark"] .bg-indigo-600:hover,
+    html[data-theme="dark"] .bg-indigo-700:hover,
     html[data-theme="dark"] .bg-sky-600:hover,
     html[data-theme="dark"] .bg-amber-500:hover,
     html[data-theme="dark"] .bg-amber-600:hover,
     html[data-theme="dark"] .hover\:bg-blue-700:hover,
     html[data-theme="dark"] .hover\:bg-blue-600:hover {
-      background-color: #3f3f46 !important;
-      border-color: rgba(244, 244, 245, 0.42) !important;
+      background-color: #404654 !important;
+      border-color: rgba(226, 229, 234, 0.30) !important;
     }
+    html[data-theme="dark"] .bg-emerald-500,
     html[data-theme="dark"] .bg-emerald-600,
     html[data-theme="dark"] .bg-emerald-700 {
-      background-color: #1c2e26 !important;
-      border: 1px solid rgba(110, 231, 183, 0.34) !important;
-      color: #d1fae5 !important;
+      background-color: #293c34 !important;
+      border: 1px solid rgba(142, 212, 176, 0.28) !important;
+      color: #cdecd9 !important;
     }
     html[data-theme="dark"] .bg-emerald-600:hover,
     html[data-theme="dark"] .hover\:bg-emerald-700:hover {
-      background-color: #253d32 !important;
+      background-color: #324a40 !important;
     }
 
-    /* High-contrast neutral text hierarchy */
+    /* Soft off-white text hierarchy (zero pure-white glare!) */
+    html[data-theme="dark"] .text-white {
+      color: #e6e8ec !important;
+    }
     html[data-theme="dark"] .text-slate-950,
     html[data-theme="dark"] .text-slate-900,
     html[data-theme="dark"] .text-slate-800,
     html[data-theme="dark"] .text-gray-900,
-    html[data-theme="dark"] .text-gray-800 {
-      color: #fafafa !important;
+    html[data-theme="dark"] .text-gray-800,
+    html[data-theme="dark"] .text-indigo-950,
+    html[data-theme="dark"] .text-indigo-900 {
+      color: #e2e5ea !important;
     }
     html[data-theme="dark"] .text-slate-700,
     html[data-theme="dark"] .text-slate-600,
     html[data-theme="dark"] .text-gray-700,
     html[data-theme="dark"] .text-gray-600 {
-      color: #e4e4e7 !important;
+      color: #c2c7d0 !important;
     }
     html[data-theme="dark"] .text-slate-500,
     html[data-theme="dark"] .text-slate-400,
     html[data-theme="dark"] .text-gray-500,
     html[data-theme="dark"] .text-gray-400 {
-      color: #a1a1aa !important;
+      color: #969eab !important;
     }
 
-    /* Replace blue / sky / indigo / muddy brown-amber text with crisp platinum & ivory */
+    /* Calm semantic text accents (muted & easy on eyes) */
     html[data-theme="dark"] .text-blue-500,
     html[data-theme="dark"] .text-blue-600,
     html[data-theme="dark"] .text-blue-700,
@@ -1662,7 +1668,7 @@
     html[data-theme="dark"] .text-indigo-600,
     html[data-theme="dark"] .text-indigo-700,
     html[data-theme="dark"] .text-indigo-800 {
-      color: #e4e4e7 !important;
+      color: #d2d6de !important;
     }
     html[data-theme="dark"] .text-amber-500,
     html[data-theme="dark"] .text-amber-600,
@@ -1674,8 +1680,9 @@
     html[data-theme="dark"] .text-yellow-800,
     html[data-theme="dark"] .text-orange-600,
     html[data-theme="dark"] .text-orange-700 {
-      color: #f4efe3 !important;
+      color: #dfd3b6 !important;
     }
+    html[data-theme="dark"] .text-emerald-500,
     html[data-theme="dark"] .text-emerald-600,
     html[data-theme="dark"] .text-emerald-700,
     html[data-theme="dark"] .text-emerald-800,
@@ -1683,52 +1690,53 @@
     html[data-theme="dark"] .text-green-600,
     html[data-theme="dark"] .text-green-700,
     html[data-theme="dark"] .text-green-800 {
-      color: #86efac !important;
+      color: #8ed4b0 !important;
     }
+    html[data-theme="dark"] .text-rose-500,
     html[data-theme="dark"] .text-rose-600,
     html[data-theme="dark"] .text-rose-700,
     html[data-theme="dark"] .text-rose-800,
     html[data-theme="dark"] .text-red-600,
     html[data-theme="dark"] .text-red-700,
     html[data-theme="dark"] .text-red-800 {
-      color: #fda4af !important;
+      color: #e5a4ae !important;
     }
 
-    /* Smoked-glass neutral badges & banners (no blue/sky/brown clash) */
+    /* Soft translucent tinted badges & banners (CBU + KD) */
     html[data-theme="dark"] .bg-blue-50,
     html[data-theme="dark"] .bg-blue-100,
     html[data-theme="dark"] .bg-sky-50,
     html[data-theme="dark"] .bg-sky-100,
     html[data-theme="dark"] .bg-indigo-50,
     html[data-theme="dark"] .bg-indigo-100 {
-      background-color: rgba(244, 244, 245, 0.08) !important;
-      border-color: rgba(244, 244, 245, 0.20) !important;
-      color: #f4f4f5 !important;
+      background-color: rgba(210, 214, 222, 0.08) !important;
+      border-color: rgba(210, 214, 222, 0.16) !important;
+      color: #d6dae2 !important;
     }
     html[data-theme="dark"] .bg-amber-50,
     html[data-theme="dark"] .bg-amber-100,
     html[data-theme="dark"] .bg-yellow-50,
     html[data-theme="dark"] .bg-yellow-100 {
-      background-color: rgba(244, 239, 227, 0.10) !important;
-      border-color: rgba(244, 239, 227, 0.26) !important;
-      color: #f4efe3 !important;
+      background-color: rgba(223, 211, 182, 0.10) !important;
+      border-color: rgba(223, 211, 182, 0.22) !important;
+      color: #dfd3b6 !important;
     }
     html[data-theme="dark"] .bg-emerald-50,
     html[data-theme="dark"] .bg-emerald-100,
     html[data-theme="dark"] .bg-green-50,
     html[data-theme="dark"] .bg-green-100 {
-      background-color: rgba(110, 231, 183, 0.12) !important;
-      border-color: rgba(110, 231, 183, 0.28) !important;
+      background-color: rgba(142, 212, 176, 0.10) !important;
+      border-color: rgba(142, 212, 176, 0.22) !important;
     }
     html[data-theme="dark"] .bg-rose-50,
     html[data-theme="dark"] .bg-rose-100,
     html[data-theme="dark"] .bg-red-50,
     html[data-theme="dark"] .bg-red-100 {
-      background-color: rgba(244, 63, 94, 0.12) !important;
-      border-color: rgba(251, 113, 133, 0.30) !important;
+      background-color: rgba(229, 164, 174, 0.10) !important;
+      border-color: rgba(229, 164, 174, 0.24) !important;
     }
 
-    /* Borders & dividers */
+    /* Gentle low-glare hairline borders */
     html[data-theme="dark"] .border-slate-100,
     html[data-theme="dark"] .border-slate-200,
     html[data-theme="dark"] .border-slate-300,
@@ -1741,169 +1749,156 @@
     html[data-theme="dark"] .border-amber-300,
     html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
     html[data-theme="dark"] .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-      border-color: rgba(244, 244, 245, 0.16) !important;
+      border-color: rgba(226, 229, 234, 0.11) !important;
     }
 
-    /* Tables */
+    /* Tables (CBU + KD) */
     html[data-theme="dark"] table thead,
     html[data-theme="dark"] table thead th {
-      background-color: #1c1c21 !important;
-      color: #d4d4d8 !important;
-      border-color: rgba(244, 244, 245, 0.18) !important;
+      background-color: #272b33 !important;
+      color: #c2c7d0 !important;
+      border-color: rgba(226, 229, 234, 0.12) !important;
     }
     html[data-theme="dark"] table tbody tr {
-      border-color: rgba(244, 244, 245, 0.10) !important;
-      color: #f4f4f5 !important;
+      border-color: rgba(226, 229, 234, 0.08) !important;
+      color: #d2d6de !important;
     }
     html[data-theme="dark"] table tbody tr:hover {
-      background-color: rgba(255, 255, 255, 0.05) !important;
+      background-color: rgba(226, 229, 234, 0.045) !important;
     }
     html[data-theme="dark"] table tbody td {
-      color: #e4e4e7;
-      border-color: rgba(244, 244, 245, 0.10) !important;
+      color: #c9ced6;
+      border-color: rgba(226, 229, 234, 0.08) !important;
     }
 
-    /* Form controls */
+    /* Form controls (CBU + KD) */
     html[data-theme="dark"] input,
     html[data-theme="dark"] select,
     html[data-theme="dark"] textarea {
-      background-color: #0e0e11 !important;
-      color: #fafafa !important;
-      border-color: rgba(244, 244, 245, 0.24) !important;
+      background-color: #1c1f25 !important;
+      color: #e2e5ea !important;
+      border-color: rgba(226, 229, 234, 0.18) !important;
     }
     html[data-theme="dark"] input::placeholder,
     html[data-theme="dark"] textarea::placeholder {
-      color: #8b8b96 !important;
+      color: #7d8594 !important;
     }
     html[data-theme="dark"] input:focus,
     html[data-theme="dark"] select:focus,
     html[data-theme="dark"] textarea:focus {
-      border-color: #e4e4e7 !important;
-      box-shadow: 0 0 0 2px rgba(244, 244, 245, 0.16) !important;
+      border-color: rgba(226, 229, 234, 0.42) !important;
+      box-shadow: 0 0 0 2px rgba(226, 229, 234, 0.10) !important;
       outline: none !important;
     }
     html[data-theme="dark"] select option {
-      background-color: #141417;
-      color: #fafafa;
+      background-color: #21242b;
+      color: #e2e5ea;
     }
 
-    /* Section cards & quiet backbar in Dark Mode */
+    /* KD Department specific polish */
+    html[data-theme="dark"] #mainKd .bg-indigo-50\/60,
+    html[data-theme="dark"] #mainKd .bg-indigo-50 {
+      background-color: #262a33 !important;
+      border-color: rgba(226, 229, 234, 0.14) !important;
+    }
+    html[data-theme="dark"] #mainKd #kdCarrierSummaryGrid > div {
+      background-color: #21242b !important;
+      border-color: rgba(226, 229, 234, 0.12) !important;
+    }
+
+    /* Hub & section cards in soft Dark Mode */
+    html[data-theme="dark"] .ac-hub-heading { color: #e2e5ea !important; }
+    html[data-theme="dark"] .ac-hub-summary { color: #a7aeb9 !important; }
+    html[data-theme="dark"] .ac-hub-summary strong { color: #e2e5ea !important; }
     html[data-theme="dark"] .ac-scard {
-      background: rgba(20, 20, 23, 0.94) !important;
-      border-color: rgba(244, 244, 245, 0.16) !important;
-      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.72) !important;
+      background: rgba(33, 36, 43, 0.94) !important;
+      border-color: rgba(226, 229, 234, 0.12) !important;
+      box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.5) !important;
     }
     html[data-theme="dark"] .ac-scard:hover {
-      background: rgba(30, 30, 36, 0.98) !important;
-      border-color: rgba(244, 244, 245, 0.42) !important;
+      background: rgba(41, 45, 54, 0.98) !important;
+      border-color: rgba(226, 229, 234, 0.28) !important;
     }
     html[data-theme="dark"] .ac-scard.is-selected {
-      border-color: #f4f4f5 !important;
-      box-shadow: 0 0 0 1px rgba(244, 244, 245, 0.65) !important;
+      border-color: rgba(226, 229, 234, 0.55) !important;
+      box-shadow: 0 0 0 1px rgba(226, 229, 234, 0.35) !important;
     }
-    html[data-theme="dark"] .ac-scard-code { color: #fafafa !important; }
-    html[data-theme="dark"] .ac-scard-model { color: #d4d4d8 !important; }
-    html[data-theme="dark"] .ac-scard-meta { color: #a1a1aa !important; }
-    html[data-theme="dark"] .ac-scard-label { color: #d4d4d8 !important; }
-    html[data-theme="dark"] .ac-scard-pill.ok {
-      background: rgba(110, 231, 183, 0.14) !important;
-      color: #86efac !important;
-    }
-    html[data-theme="dark"] .ac-scard-pill.mid {
-      background: rgba(244, 244, 245, 0.14) !important;
-      color: #f4f4f5 !important;
-    }
-    html[data-theme="dark"] .ac-scard-pill.wait {
-      background: rgba(244, 239, 227, 0.14) !important;
-      color: #f4efe3 !important;
-    }
-    html[data-theme="dark"] .ac-scard-bar > i {
-      background: linear-gradient(90deg, #d4d4d8, #fafafa) !important;
-    }
-    html[data-theme="dark"] .ac-scard-bar.ok > i {
-      background: #6ee7b7 !important;
-    }
+    html[data-theme="dark"] .ac-scard-code { color: #e2e5ea !important; }
+    html[data-theme="dark"] .ac-scard-model { color: #b8bec9 !important; }
+    html[data-theme="dark"] .ac-scard-meta { color: #969eab !important; }
+    html[data-theme="dark"] .ac-scard-label { color: #b8bec9 !important; }
+    html[data-theme="dark"] .ac-scard-pill.ok { background: rgba(142, 212, 176, 0.13) !important; color: #8ed4b0 !important; }
+    html[data-theme="dark"] .ac-scard-pill.mid { background: rgba(210, 214, 222, 0.13) !important; color: #d6dae2 !important; }
+    html[data-theme="dark"] .ac-scard-pill.wait { background: rgba(223, 211, 182, 0.13) !important; color: #dfd3b6 !important; }
+    html[data-theme="dark"] .ac-scard-bar > i { background: #b8bec9 !important; }
+    html[data-theme="dark"] .ac-scard-bar.ok > i { background: #8ed4b0 !important; }
     html[data-theme="dark"] .ac-sec-backbar {
-      background: rgba(20, 20, 23, 0.90) !important;
-      border-color: rgba(244, 244, 245, 0.16) !important;
-      color: #fafafa !important;
+      background: #21242b !important;
+      border-color: rgba(226, 229, 234, 0.12) !important;
+      color: #e2e5ea !important;
     }
-    html[data-theme="dark"] .ac-back-btn {
-      background: #222228 !important;
-      border-color: rgba(244, 244, 245, 0.22) !important;
-      color: #fafafa !important;
-    }
-    html[data-theme="dark"] .ac-back-btn:hover {
-      background: #303038 !important;
-      border-color: rgba(244, 244, 245, 0.44) !important;
-    }
-    html[data-theme="dark"] .ac-hub-summary {
-      color: #d4d4d8 !important;
-    }
-    html[data-theme="dark"] .ac-hub-summary strong {
-      color: #ffffff !important;
-    }
+    html[data-theme="dark"] .ac-back-btn,
     html[data-theme="dark"] .ac-theme-btn {
-      background: #222228 !important;
-      border-color: rgba(244, 244, 245, 0.24) !important;
-      color: #fafafa !important;
+      background: #2c303a !important;
+      border-color: rgba(226, 229, 234, 0.16) !important;
+      color: #e2e5ea !important;
     }
+    html[data-theme="dark"] .ac-back-btn:hover,
     html[data-theme="dark"] .ac-theme-btn:hover {
-      background: #303038 !important;
+      background: #373c48 !important;
+      border-color: rgba(226, 229, 234, 0.30) !important;
     }
 
-    /* ---------------- LIGHT THEME (PORCELAIN & INK) ---------------- */
+    /* ---------------- LIGHT THEME (SOFT ALABASTER PAPER) ---------------- */
     html[data-theme="light"] {
       color-scheme: light;
     }
     html[data-theme="light"] body {
-      background:
-        radial-gradient(ellipse 65% 42% at 12% 0%, rgba(15, 23, 42, 0.045), transparent 60%),
-        radial-gradient(ellipse 55% 38% at 90% 6%, rgba(15, 23, 42, 0.035), transparent 60%),
-        linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%) !important;
+      background: #f1f3f6 !important;
       background-attachment: fixed !important;
-      color: #0f172a !important;
+      color: #2c323c !important;
     }
-    html[data-theme="light"] .ac-hub-heading { color: #0f172a !important; }
-    html[data-theme="light"] .ac-hub-summary { color: #334155 !important; }
-    html[data-theme="light"] .ac-hub-summary strong { color: #0f172a !important; }
-    html[data-theme="light"] .text-slate-500 { color: #475569 !important; }
-    html[data-theme="light"] .text-slate-400 { color: #475569 !important; }
+    html[data-theme="light"] .bg-white {
+      background-color: #fafbfc !important;
+    }
+    html[data-theme="light"] .ac-hub-heading { color: #1e2229 !important; }
+    html[data-theme="light"] .ac-hub-summary { color: #4f5663 !important; }
+    html[data-theme="light"] .ac-hub-summary strong { color: #1e2229 !important; }
+    html[data-theme="light"] .text-slate-900,
+    html[data-theme="light"] .text-slate-950 { color: #1e2229 !important; }
+    html[data-theme="light"] .text-slate-700,
+    html[data-theme="light"] .text-slate-600 { color: #3c434f !important; }
+    html[data-theme="light"] .text-slate-500,
+    html[data-theme="light"] .text-slate-400 { color: #5a6270 !important; }
+    html[data-theme="light"] .border-slate-200 { border-color: #d5dae2 !important; }
     html[data-theme="light"] .ac-scard {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.10) !important;
+      background: #fafbfc !important;
+      border-color: #d5dae2 !important;
+      box-shadow: 0 3px 12px -6px rgba(30, 34, 41, 0.08) !important;
     }
-    html[data-theme="light"] .ac-scard-code { color: #0f172a !important; }
-    html[data-theme="light"] .ac-scard-model { color: #334155 !important; }
-    html[data-theme="light"] .ac-scard-meta { color: #475569 !important; }
-    html[data-theme="light"] .ac-scard-label { color: #334155 !important; }
-    html[data-theme="light"] .ac-scard-pill.ok { background: rgba(16, 185, 129, 0.14) !important; color: #047857 !important; }
-    html[data-theme="light"] .ac-scard-pill.mid { background: rgba(15, 23, 42, 0.09) !important; color: #0f172a !important; }
-    html[data-theme="light"] .ac-scard-pill.wait { background: rgba(217, 119, 6, 0.12) !important; color: #92400e !important; }
-    html[data-theme="light"] .ac-scard-bar > i { background: #1e293b !important; }
-    html[data-theme="light"] .ac-scard-bar.ok > i { background: #059669 !important; }
+    html[data-theme="light"] .ac-scard-code { color: #1e2229 !important; }
+    html[data-theme="light"] .ac-scard-model { color: #3c434f !important; }
+    html[data-theme="light"] .ac-scard-meta { color: #5a6270 !important; }
+    html[data-theme="light"] .ac-scard-label { color: #4f5663 !important; }
+    html[data-theme="light"] .ac-scard-pill.ok { background: rgba(16, 150, 100, 0.11) !important; color: #0f6e4b !important; }
+    html[data-theme="light"] .ac-scard-pill.mid { background: rgba(30, 34, 41, 0.08) !important; color: #2c323c !important; }
+    html[data-theme="light"] .ac-scard-pill.wait { background: rgba(180, 120, 40, 0.11) !important; color: #7c521c !important; }
+    html[data-theme="light"] .ac-scard-bar > i { background: #4b5563 !important; }
+    html[data-theme="light"] .ac-scard-bar.ok > i { background: #109664 !important; }
     html[data-theme="light"] .ac-sec-backbar {
-      background: rgba(255, 255, 255, 0.94) !important;
-      border-color: #cbd5e1 !important;
-      color: #0f172a !important;
+      background: #fafbfc !important;
+      border-color: #d5dae2 !important;
+      color: #1e2229 !important;
     }
-    html[data-theme="light"] .ac-back-btn {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      color: #0f172a !important;
-    }
-    html[data-theme="light"] .ac-back-btn:hover {
-      background: #f1f5f9 !important;
-      border-color: #94a3b8 !important;
-    }
+    html[data-theme="light"] .ac-back-btn,
     html[data-theme="light"] .ac-theme-btn {
-      background: #ffffff !important;
-      border-color: #94a3b8 !important;
-      color: #0f172a !important;
+      background: #fafbfc !important;
+      border-color: #c6cdd8 !important;
+      color: #1e2229 !important;
     }
+    html[data-theme="light"] .ac-back-btn:hover,
     html[data-theme="light"] .ac-theme-btn:hover {
-      background: #f1f5f9 !important;
+      background: #edf0f4 !important;
     }
   </style>
 
@@ -8921,7 +8916,10 @@
     { id: 'view-contracts', title: 'Контракты и заказы', hint: 'Реестр контрактов, прогресс прибытия и детали' },
     { id: 'view-vins', title: 'Информация об автомобилях (VIN)', hint: 'Номера кузова, двигатели, цвета и экспорт Excel' },
     { id: 'view-logistics', title: 'Логистика и оплаты', hint: 'Счета перевозчиков и сроки 30 дней' },
-    { id: 'view-tracking', title: 'Трекинг поставок', hint: 'Маршрут Китай → Хоргос → Ташкент / Сырдарья' }
+    { id: 'view-tracking', title: 'Трекинг поставок', hint: 'Маршрут Китай → Хоргос → Ташкент / Сырдарья' },
+    { id: 'kd-view-overview', title: 'Отдел КД — Сводка', hint: 'SKD / CKD заказы, контейнеры и балансы' },
+    { id: 'kd-view-orders', title: 'Отдел КД — Заказы', hint: 'Реестр SKD / CKD заказов' },
+    { id: 'kd-view-logistics', title: 'Отдел КД — Логистика и оплаты', hint: 'Перевозчики и расчёты КД' }
   ];
 
   document.addEventListener('DOMContentLoaded', function () {
