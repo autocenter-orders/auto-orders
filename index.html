@@ -12089,7 +12089,7 @@
         }
       }
 
-      const BASELINE_VERSION = '20261230-0935';
+      const BASELINE_VERSION = '20261230-0957';
       const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
       const PREV_BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_prev_baseline_snap_v1';
 
@@ -16236,7 +16236,7 @@
       const FB_TRK_URL = 'https://autocenter-orders-d8d3d-default-rtdb.firebaseio.com/portal_state/trackingTrucks.json';
       const LS_TRK_KEY = 'ac_tracking_trucks_v1';
       const LS_SEED_KEY = 'ac_tracking_seed_ver';
-      const TRK_SEED_VERSION = '20261230-0935';
+      const TRK_SEED_VERSION = '20261230-0957';
 
       const STAGES = [
         { id: 'china',    label: 'Китай',        x: 695, y: 152, group: 'cn' },
@@ -16663,15 +16663,15 @@
         function shortModel(contractNo, rawDesc) {
           const c = cMap[contractNo];
           const src = (c ? ((c.brand || '') + ' ' + (c.model || '')) : '') + ' ' + (rawDesc || '') + ' ' + (contractNo || '');
-          if (/008/i.test(src)) return 'Dongfeng eπ 008';
-          if (/L7/i.test(src)) return 'Dongfeng Aeolus L7 EV';
-          if (/L8/i.test(src)) return 'Dongfeng Aeolus L8';
-          if (/T5|Fengxing|Forthing/i.test(src)) return 'Dongfeng Fengxing T5';
-          if (/E-QM5|EQM5|Hongqi/i.test(src)) return 'Hongqi E-QM5';
-          if (/HKL6540|Joylong/i.test(src)) return 'Joylong HKL6540A';
-          if (/BJ40|BJ60|Titan|BAIC|BQGJ/i.test(src)) return 'BAIC (BJ40e / BJ60e / Titan)';
-          if (/BAW|212/i.test(src)) return 'BAW 212 Pick Up';
-          if (/Q05|Changan/i.test(src)) return 'Changan Q05';
+          if (/\bHKL6540|Joylong|25\/LT-UZ01-LM/i.test(src)) return 'Joylong HKL6540A';
+          if (/E-QM5|EQM5|\bHongqi\b|YKJSQ/i.test(src)) return 'Hongqi E-QM5';
+          if (/\b008\b|eπ\s*008|HH-20260820|HH-20260921/i.test(src)) return 'Dongfeng eπ 008';
+          if (/\bL7\b|JSLQ|HKCAR|V00026111101/i.test(src)) return 'Dongfeng Aeolus L7 EV';
+          if (/\bL8\b|DF26PV/i.test(src)) return 'Dongfeng Aeolus L8';
+          if (/\bT5\b|Fengxing|Forthing|YJ-20261019/i.test(src)) return 'Dongfeng Fengxing T5';
+          if (/BJ40|BJ60|Titan|\bBAIC\b|BQGJ/i.test(src)) return 'BAIC (BJ40e / BJ60e / Titan)';
+          if (/\bBAW\b|\b212\b/i.test(src)) return 'BAW 212 Pick Up';
+          if (/\bQ05\b|\bChangan\b|XGHRXS/i.test(src)) return 'Changan Q05';
           return c ? (c.brand + ' ' + String(c.model || '').split('(')[0].trim()) : (contractNo || 'Прочее');
         }
 
