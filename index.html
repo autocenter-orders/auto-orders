@@ -2047,6 +2047,74 @@
     }
   </style>
 
+
+<style id="ac-trk-analytics-css">
+  #trkAnalyticsBox { font-size: 12px; }
+  .ac-trk-eta-note {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.28);
+    color: #92400e; font-size: 11.5px; font-weight: 600;
+  }
+  [data-theme="dark"] .ac-trk-eta-note {
+    background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.32); color: #f6c96e;
+  }
+  .ac-trk-tbl-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    color: #475569; margin: 2px 0 6px;
+  }
+  [data-theme="dark"] .ac-trk-tbl-title { color: #b8bec9; }
+  .ac-trk-tbl-wrap {
+    overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px;
+  }
+  [data-theme="dark"] .ac-trk-tbl-wrap { border-color: #343944; }
+  .ac-trk-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 560px; }
+  .ac-trk-tbl th, .ac-trk-tbl td {
+    padding: 7px 8px; text-align: center; border-bottom: 1px solid #eef2f7; white-space: nowrap;
+  }
+  [data-theme="dark"] .ac-trk-tbl th, [data-theme="dark"] .ac-trk-tbl td {
+    border-bottom-color: #2c313b;
+  }
+  .ac-trk-tbl th:first-child, .ac-trk-tbl td:first-child { text-align: left; font-weight: 700; white-space: normal; min-width: 155px; }
+  .ac-trk-tbl thead th {
+    background: #f8fafc; color: #334155; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  }
+  [data-theme="dark"] .ac-trk-tbl thead th { background: #272b33; color: #d5dae3; }
+  .ac-trk-tbl tbody tr:last-child td { border-bottom: none; }
+  .ac-trk-tbl tfoot td {
+    font-weight: 800; background: #f1f5f9; border-top: 1px solid #cbd5e1; border-bottom: none;
+  }
+  [data-theme="dark"] .ac-trk-tbl tfoot td { background: #272b33; border-top-color: #3d4350; color: #e2e5ea; }
+  .ac-trk-z { color: #cbd5e1; font-weight: 400; }
+  [data-theme="dark"] .ac-trk-z { color: #4b5260; }
+  .ac-trk-b {
+    display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 999px;
+    font-weight: 700; font-size: 11px;
+  }
+  .ac-trk-b-cn { background: rgba(100,116,139,0.14); color: #334155; }
+  .ac-trk-b-hg { background: rgba(59,130,246,0.14); color: #1d4ed8; }
+  .ac-trk-b-nz { background: rgba(245,158,11,0.18); color: #b45309; }
+  .ac-trk-b-kz { background: rgba(168,85,247,0.14); color: #6b21a8; }
+  .ac-trk-b-uz { background: rgba(16,185,129,0.16); color: #047857; }
+  [data-theme="dark"] .ac-trk-b-cn { background: rgba(148,163,184,0.18); color: #d0d5dd; }
+  [data-theme="dark"] .ac-trk-b-hg { background: rgba(96,165,250,0.20); color: #93c5fd; }
+  [data-theme="dark"] .ac-trk-b-nz { background: rgba(251,191,36,0.20); color: #fcd34d; }
+  [data-theme="dark"] .ac-trk-b-kz { background: rgba(192,132,252,0.18); color: #d8b4fe; }
+  [data-theme="dark"] .ac-trk-b-uz { background: rgba(52,211,153,0.18); color: #6ee7b7; }
+  .ac-trk-stage-pills {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px;
+  }
+  .ac-trk-pill {
+    padding: 7px 9px; border-radius: 9px; border: 1px solid #e2e8f0; background: #f8fafc;
+    text-align: center;
+  }
+  [data-theme="dark"] .ac-trk-pill { border-color: #343944; background: #21242b; }
+  .ac-trk-pill-n { font-size: 16px; font-weight: 800; line-height: 1.1; }
+  .ac-trk-pill-l { font-size: 10px; font-weight: 600; color: #64748b; margin-top: 2px; }
+  [data-theme="dark"] .ac-trk-pill-l { color: #969eab; }
+  [data-theme="dark"] #trkAnalyticsBox { background: #1d2026 !important; color: #e2e5ea; }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -2773,50 +2841,11 @@
         <!-- Map + Stage Switcher + Inline Edit Panel -->
         <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold tracking-wide">Коридор доставки (CN → KZ → UZ)</span>
+            <span class="text-xs font-bold tracking-wide">Сводка по регионам, моделям и логистам</span>
             <span id="trkCloudStatus" class="text-[11px] text-emerald-300 font-semibold">● Облако готово</span>
           </div>
-          <div class="bg-slate-950 p-2 sm:p-3">
-            <svg id="trkRouteSvg" viewBox="0 0 760 300" class="w-full h-auto block rounded-xl" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="acTrkBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0b1325"/>
-                  <stop offset="100%" stop-color="#070c18"/>
-                </linearGradient>
-                <linearGradient id="acTrkLine" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="50%" stop-color="#fbbf24"/>
-                  <stop offset="100%" stop-color="#34d399"/>
-                </linearGradient>
-              </defs>
-              <rect width="760" height="300" rx="12" fill="url(#acTrkBg)"/>
-              <g stroke="#1e293b" stroke-width="1" opacity="0.55">
-                <line x1="0" y1="75" x2="760" y2="75"/><line x1="0" y1="150" x2="760" y2="150"/><line x1="0" y1="225" x2="760" y2="225"/>
-                <line x1="190" y1="0" x2="190" y2="300"/><line x1="380" y1="0" x2="380" y2="300"/><line x1="570" y1="0" x2="570" y2="300"/>
-              </g>
-              <text x="645" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">КИТАЙ</text>
-              <text x="395" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">КАЗАХСТАН</text>
-              <text x="115" y="30" fill="#475569" font-size="12" font-weight="800" letter-spacing="3" text-anchor="middle">УЗБЕКИСТАН</text>
-              <line x1="540" y1="18" x2="540" y2="282" stroke="#475569" stroke-dasharray="5 5" stroke-width="1.2"/>
-              <line x1="230" y1="18" x2="230" y2="282" stroke="#475569" stroke-dasharray="5 5" stroke-width="1.2"/>
-              <path d="M 695 152 L 580 138 L 495 138 L 365 174 L 230 154 L 122 104" fill="none" stroke="url(#acTrkLine)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 230 154 L 122 218" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
-              <circle cx="695" cy="152" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-              <text x="695" y="182" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Китай</text>
-              <circle cx="580" cy="138" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-              <text x="580" y="114" fill="#e2e8f0" font-size="11.5" font-weight="800" text-anchor="middle">Хоргос</text>
-              <circle cx="495" cy="138" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
-              <text x="495" y="114" fill="#fef08a" font-size="11.5" font-weight="800" text-anchor="middle">Нуржоли</text>
-              <circle cx="365" cy="174" r="8" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
-              <text x="365" y="204" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Транзит KZ</text>
-              <circle cx="230" cy="154" r="10" fill="#0f172a" stroke="#fb7185" stroke-width="3.2"/>
-              <text x="230" y="129" fill="#fda4af" font-size="12" font-weight="800" text-anchor="middle">Яллама</text>
-              <circle cx="122" cy="104" r="10" fill="#0f172a" stroke="#34d399" stroke-width="3.2"/>
-              <text x="104" y="108" fill="#6ee7b7" font-size="11.5" font-weight="800" text-anchor="end">Ташкент</text>
-              <circle cx="122" cy="218" r="10" fill="#0f172a" stroke="#f59e0b" stroke-width="3.2"/>
-              <text x="104" y="222" fill="#fcd34d" font-size="11.5" font-weight="800" text-anchor="end">Сырдарья</text>
-              <g id="trkPinsLayer"></g>
-            </svg>
+          <div id="trkAnalyticsBox" class="p-3 sm:p-4 space-y-3 bg-white">
+            <div class="text-xs text-slate-500">Загрузка сводки…</div>
           </div>
           <div class="p-4 border-t border-slate-200 space-y-2.5 bg-slate-50/70">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4021,10 +4050,10 @@
     "brand": "Dongfeng eπ",
     "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
     "totalQty": 100,
-    "arrivedQty": 82,
+    "arrivedQty": 100,
     "logisticsCompany": "Khorgos Honger",
     "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
-    "status": "Частично прибыло",
+    "status": "Завершён",
     "colors": "Белый (晨曦白) / Чёрный салон — 41 ед.; Чёрный (夜影黑) / Чёрный салон — 33 ед.; Белый (晨曦白) / Коричневый салон — 14 ед.; Чёрный (夜影黑) / Коричневый салон — 12 ед.",
     "notes": "Продавец: NINGBO HENG HAN IMPORT AND EXPORT CO., LTD. (Китай/Гонконг) | Покупатель: ООО «AUTOCENTER»\nДата контракта: 20.08.2026 | Сумма: $2 238 000 (100 ед. × $22 300 = $2 230 000 по 15 инвойсам, FOB Хоргос)\nСклад выгрузки: ТКАД 54D, Ташкент (Sergeli TIF)\nПримечание по 2F (吉ARF981): в CMR KBB250353 указаны 5 других VIN (LDP45B96...), а в инвойсе HH-20260820-2F — 4 VIN (LDP45G96...); в базу внесены 4 VIN из инвойса."
   },
@@ -4047,10 +4076,10 @@
     "brand": "Dongfeng",
     "model": "Fengxing T5 (Forthing T5)",
     "totalQty": 60,
-    "arrivedQty": 0,
+    "arrivedQty": 9,
     "logisticsCompany": "Khorgos Honger",
     "eta": "10 автовозов (30.11–07.12.2026, Хоргос) → ТКАД 54D",
-    "status": "В пути",
+    "status": "Частично прибыло",
     "colors": "Белый — 30, Зелёный — 15, Серый — 10 (по 55 серт.; 5 ед. уточняются)",
     "notes": "Продавец: Ningbo Yijin Import and Export Trade Co., Ltd (Китай) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $762 000 ($12 700/ед., FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nОтгружено по 10 инвойсам (A–K): 32 ед. ($406 400) | В базе: 60 из 60 VIN (сертификаты: 55 ед.)"
   },
@@ -6411,8 +6440,8 @@
     "engineNo": "T0779872",
     "color": "Чёрный (夜影黑) / Коричневый салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6425,8 +6454,8 @@
     "engineNo": "T0773554",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6439,8 +6468,8 @@
     "engineNo": "T0778746",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6453,8 +6482,8 @@
     "engineNo": "T0773170",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6467,8 +6496,8 @@
     "engineNo": "T0768050",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6481,8 +6510,8 @@
     "engineNo": "T0768176",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6495,8 +6524,8 @@
     "engineNo": "T0768130",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6509,8 +6538,8 @@
     "engineNo": "T0773581",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6523,8 +6552,8 @@
     "engineNo": "T0768134",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6537,8 +6566,8 @@
     "engineNo": "T0768129",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6551,8 +6580,8 @@
     "engineNo": "T0773564",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6565,8 +6594,8 @@
     "engineNo": "T0778773",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6579,8 +6608,8 @@
     "engineNo": "T0778775",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6593,8 +6622,8 @@
     "engineNo": "T0779817",
     "color": "Чёрный (夜影黑) / Коричневый салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6607,8 +6636,8 @@
     "engineNo": "T0773125",
     "color": "Чёрный (夜影黑) / Коричневый салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6621,8 +6650,8 @@
     "engineNo": "T0773130",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6635,8 +6664,8 @@
     "engineNo": "T0779870",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -6649,8 +6678,8 @@
     "engineNo": "T0779874",
     "color": "Чёрный (夜影黑) / Чёрный салон",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-    "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7223,8 +7252,8 @@
     "engineNo": "1B2604010232",
     "color": "Серый (灰)",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7237,8 +7266,8 @@
     "engineNo": "1B2604010230",
     "color": "Серый (灰)",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7251,8 +7280,8 @@
     "engineNo": "1B2604010134",
     "color": "Серый (灰)",
     "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7265,8 +7294,8 @@
     "engineNo": "1B2603270134",
     "color": "Серый (灰)",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7279,8 +7308,8 @@
     "engineNo": "1B2604010031",
     "color": "Серый (灰)",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7293,8 +7322,8 @@
     "engineNo": "1B2603240179",
     "color": "Белый (白)",
     "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7307,8 +7336,8 @@
     "engineNo": "1B2603240097",
     "color": "Белый (白)",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7321,8 +7350,8 @@
     "engineNo": "1B2603230067",
     "color": "Белый (白)",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -7335,8 +7364,8 @@
     "engineNo": "1B2603230093",
     "color": "Белый (白)",
     "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-    "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-    "date": "30.11.2026 (В пути)",
+    "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+    "date": "29.12.2026 (Прибыло)",
     "defect": "",
     "defectCost": 0
   },
@@ -12060,7 +12089,7 @@
         }
       }
 
-      const BASELINE_VERSION = '20261228-1817';
+      const BASELINE_VERSION = '20261230-0935';
       const BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_baseline_snap_v1';
       const PREV_BASELINE_SNAPSHOT_KEY = STORAGE_KEY + '_prev_baseline_snap_v1';
 
@@ -12152,7 +12181,10 @@
             if (k === 'arrivedQty' && Number(cur[k] || 0) < Number(baseC[k] || 0)) {
               cur[k] = baseC[k];
               changed = true;
-            } else if (k === 'status' && cur[k] !== 'Прибыло' && baseC[k] === 'Частично прибыло' && (key === '25/LT-UZ01-LM' || key === 'HH-20260921-6' || key === 'XGHRXS-2026-701' || key === 'HH-20260820-2')) {
+            } else if (k === 'status' && (baseC[k] === 'Завершён' || baseC[k] === 'Прибыло') && cur[k] !== 'Завершён' && cur[k] !== 'Прибыло') {
+              cur[k] = baseC[k];
+              changed = true;
+            } else if (k === 'status' && cur[k] !== 'Прибыло' && cur[k] !== 'Завершён' && baseC[k] === 'Частично прибыло') {
               cur[k] = baseC[k];
               changed = true;
             } else if (key === 'HH-20260921-6' && k === 'logisticsCompany' && (cur[k] === 'Khorgos Honger' || cur[k] === 'Chongqing Kude') && baseC[k] !== cur[k]) {
@@ -12215,6 +12247,30 @@
               }
             }
           });
+          // Guaranteed forward-only VIN upgrades (always apply even over stale cloud/localStorage copies!)
+          if (isVinRowArrived(baseV) && !isVinRowArrived(cur)) {
+            cur.date = baseV.date;
+            if (baseV.warehouse) cur.warehouse = baseV.warehouse;
+            changed = true;
+          }
+          if (baseV.invoice && (/^(Партия |Список 20 ед\.|BQGJ\.3690\.26033$)/.test(String(cur.invoice || '').trim()) || !cur.invoice) && baseV.invoice !== cur.invoice) {
+            cur.invoice = baseV.invoice;
+            changed = true;
+          }
+          if (baseV.cmr && (!cur.cmr || /Ожидает автовоз|уточняется/i.test(String(cur.cmr))) && baseV.cmr !== cur.cmr) {
+            cur.cmr = baseV.cmr;
+            changed = true;
+          }
+          if (baseV.color && (!cur.color || /Уточняется/i.test(String(cur.color))) && baseV.color !== cur.color) {
+            cur.color = baseV.color;
+            changed = true;
+          }
+          if (baseV.date && /В Хоргосе/i.test(String(baseV.date)) && !isVinRowArrived(cur) && cur.date !== baseV.date) {
+            cur.date = baseV.date;
+            if (baseV.warehouse) cur.warehouse = baseV.warehouse;
+            changed = true;
+          }
+
         });
 
         // 3. Smart-merge Logistics Companies (add missing companies only)
@@ -16180,7 +16236,7 @@
       const FB_TRK_URL = 'https://autocenter-orders-d8d3d-default-rtdb.firebaseio.com/portal_state/trackingTrucks.json';
       const LS_TRK_KEY = 'ac_tracking_trucks_v1';
       const LS_SEED_KEY = 'ac_tracking_seed_ver';
-      const TRK_SEED_VERSION = '20261228-1817';
+      const TRK_SEED_VERSION = '20261230-0935';
 
       const STAGES = [
         { id: 'china',    label: 'Китай',        x: 695, y: 152, group: 'cn' },
@@ -16193,7 +16249,7 @@
       ];
 
       // Full real database: 85 CBU invoice groups (with real CMR truck plates) + 4 KD trucks (ALL COMPLETED)
-      const DEFAULT_TRUCKS = [{"id": "trk-inv-1-25-lt-uz01-lm-1", "plate": "25/LT-UZ01-LM-1", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-1", "carrier": "赣H57769 / 赣HK878挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H57769 / 赣HK878挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-2-25-lt-uz01-lm-10", "plate": "25/LT-UZ01-LM-10", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-10", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-3-25-lt-uz01-lm-11", "plate": "25/LT-UZ01-LM-11", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-11", "carrier": "赣H58035 / 赣HK267挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58035 / 赣HK267挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-4-25-lt-uz01-lm-12", "plate": "25/LT-UZ01-LM-12", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-12", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-5-25-lt-uz01-lm-13", "plate": "25/LT-UZ01-LM-13", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-13", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-6-25-lt-uz01-lm-14", "plate": "25/LT-UZ01-LM-14", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-14", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-7-25-lt-uz01-lm-15", "plate": "25/LT-UZ01-LM-15", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-15", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-8-25-lt-uz01-lm-2", "plate": "25/LT-UZ01-LM-2", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-2", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-9-25-lt-uz01-lm-3", "plate": "25/LT-UZ01-LM-3", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-3", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-10-25-lt-uz01-lm-4", "plate": "25/LT-UZ01-LM-4", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-4", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-11-25-lt-uz01-lm-5", "plate": "25/LT-UZ01-LM-5", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-5", "carrier": "赣H58291 / 赣HK357挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58291 / 赣HK357挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-12-25-lt-uz01-lm-6", "plate": "25/LT-UZ01-LM-6", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-6", "carrier": "赣H57736 / 赣HK312挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H57736 / 赣HK312挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-13-25-lt-uz01-lm-7", "plate": "25/LT-UZ01-LM-7", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-7", "carrier": "赣H58127 / 赣HK516挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58127 / 赣HK516挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-14-25-lt-uz01-lm-8", "plate": "25/LT-UZ01-LM-8", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-8", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-15-25-lt-uz01-lm-9", "plate": "25/LT-UZ01-LM-9", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-9", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-16-20-chongqing-kude", "plate": "Остаток 10 ед. (Chongqing Kude)", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "Список 20 ед. (Chongqing Kude)", "carrier": "Chongqing Kude (уточняется)", "qty": 10, "desc": "25/LT-UZ01-LM · 10 авто · Chongqing Kude (уточняется)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-17-bqgj-3690-26002-2b-1", "plate": "BQGJ-3690-26002-2B-1", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-1", "carrier": "吉ARM751 / 吉A2D27挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 吉ARM751 / 吉A2D27挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-18-bqgj-3690-26002-2b-2", "plate": "BQGJ-3690-26002-2B-2", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-2", "carrier": "鄂AVE255 / 鄂A2N17挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 鄂AVE255 / 鄂A2N17挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-19-bqgj-3690-26002-2b-3", "plate": "BQGJ-3690-26002-2B-3", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-3", "carrier": "鄂APB092 / 鄂A4A68挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 鄂APB092 / 鄂A4A68挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-20-bqgj-3690-26002-2b-4", "plate": "BQGJ-3690-26002-2B-4", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-4", "carrier": "沪ER3751-1B", "qty": 6, "desc": "BQGJ.3690.26033 · 6 авто · 沪ER3751-1B", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-21-bqgj-3690-26002-2b-5", "plate": "BQGJ-3690-26002-2B-5", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-5", "carrier": "沪EJ7880-1B", "qty": 6, "desc": "BQGJ.3690.26033 · 6 авто · 沪EJ7880-1B", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-23-df26pv-193uz018-a", "plate": "DF26PV-193UZ018-A", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-A", "carrier": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-24-df26pv-193uz018-b", "plate": "DF26PV-193UZ018-B", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-B", "carrier": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RU5590-鲁RBX25挂 / CMR HRA2234956", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-25-df26pv-193uz018-c", "plate": "DF26PV-193UZ018-C", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-C", "carrier": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RW5285-鲁RCV57挂 / CMR HRA2234958", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-26-df26pv-193uz018-d", "plate": "DF26PV-193UZ018-D", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-D", "carrier": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RM1582-鲁RBG07挂 / CMR HRA2234960", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-27-df26pv-193uz018-e", "plate": "DF26PV-193UZ018-E", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-E", "carrier": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RU2691-鲁RAT52挂 / CMR HRA2234962", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-28-df26pv-193uz018-f", "plate": "DF26PV-193UZ018-F", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-F", "carrier": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RQ8935-鲁R718R挂 / CMR HRA2234964", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-29-df26pv-193uz018-g", "plate": "DF26PV-193UZ018-G", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-G", "carrier": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966", "qty": 4, "desc": "DF26PV-193UZ018 (L8) · 4 авто · 鲁RM1862-鲁RCX23挂 / CMR HRA2234966", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-30-hh-20260820-2a", "plate": "HH-20260820-2A", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2A", "carrier": "吉ATC829-吉A411W挂 / CMR ZB26013", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ATC829-吉A411W挂 / CMR ZB26013", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-31-hh-20260820-2b", "plate": "HH-20260820-2B", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2B", "carrier": "鲁RW9836-鲁RDE21挂 / CMR ZB26014", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RW9836-鲁RDE21挂 / CMR ZB26014", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-32-hh-20260820-2c", "plate": "HH-20260820-2C", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2C", "carrier": "吉ATQ338-吉A116Y挂 / CMR ZB26015", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ATQ338-吉A116Y挂 / CMR ZB26015", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-33-hh-20260820-2d", "plate": "HH-20260820-2D", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2D", "carrier": "鲁RT9726-鲁R547Y挂 / CMR ZB26020", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RT9726-鲁R547Y挂 / CMR ZB26020", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-34-hh-20260820-2e", "plate": "HH-20260820-2E", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2E", "carrier": "吉ARL543-吉A000L挂 / CMR ZB26022", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ARL543-吉A000L挂 / CMR ZB26022", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-35-hh-20260820-2f", "plate": "HH-20260820-2F", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2F", "carrier": "吉ARF981-吉A2G56挂 / CMR KBB250353", "qty": 4, "desc": "HH-20260820-2 · 4 авто · 吉ARF981-吉A2G56挂 / CMR KBB250353", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-36-hh-20260820-2g", "plate": "HH-20260820-2G", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2G", "carrier": "鲁RP5176-鲁REX40挂 / CMR KBB250360", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RP5176-鲁REX40挂 / CMR KBB250360", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-37-hh-20260820-2h", "plate": "HH-20260820-2H", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2H", "carrier": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RW7909-鲁RBJ80挂 / CMR KBB250358", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-38-hh-20260820-2j", "plate": "HH-20260820-2J", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2J", "carrier": "新F72594/新FD269挂 / CMR ZB26023", "qty": 7, "desc": "HH-20260820-2 · 7 авто · 新F72594/新FD269挂 / CMR ZB26023", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-39-hh-20260820-2k", "plate": "HH-20260820-2K", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2K", "carrier": "鲁RV8738-鲁R6G57挂 / CMR KBB250359", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RV8738-鲁R6G57挂 / CMR KBB250359", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-40-hh-20260820-2l", "plate": "HH-20260820-2L", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2L", "carrier": "鲁RQ8935-鲁R718R挂 / CMR KBB250383", "qty": 4, "desc": "HH-20260820-2 · 4 авто · 鲁RQ8935-鲁R718R挂 / CMR KBB250383", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-41-hh-20260820-2m", "plate": "HH-20260820-2M", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2M", "carrier": "鲁RY3099-鲁RES56挂 / CMR KBB250386", "qty": 3, "desc": "HH-20260820-2 · 3 авто · 鲁RY3099-鲁RES56挂 / CMR KBB250386", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-42-hh-20260820-2n", "plate": "HH-20260820-2N", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2N", "carrier": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RX1861-鲁RCL31挂 / CMR HRA2234948", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-43-hh-20260820-2p", "plate": "HH-20260820-2P", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2P", "carrier": "鲁RR9577-鲁REU72挂 / CMR HRA2234950", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RR9577-鲁REU72挂 / CMR HRA2234950", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-44-hh-20260820-2q", "plate": "HH-20260820-2Q", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2Q", "carrier": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RW9836-鲁RDE21挂 / CMR HRA2234951", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-45-hh-20260921-6", "plate": "HH-20260921-6", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6", "carrier": "", "qty": 1, "desc": "HH-20260921-6 · 1 авто", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-46-hh-20260921-6-200a-1", "plate": "HH-20260921-6-200A-1", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-1", "carrier": "Автовоз 335FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 335FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-47-hh-20260921-6-200a-2", "plate": "HH-20260921-6-200A-2", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-2", "carrier": "Автовоз 389FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 389FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-48-hh-20260921-6-200a-3", "plate": "HH-20260921-6-200A-3", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-3", "carrier": "Автовоз 356FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 356FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-49-hh-20260921-6-200a-4", "plate": "HH-20260921-6-200A-4", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-4", "carrier": "Автовоз 368FC02", "qty": 5, "desc": "HH-20260921-6 · 5 авто · Chongqing Kude · Автовоз 368FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-50-2-20", "plate": "Партия 2 (20 ед. 纯电家悦)", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "Партия 2 (20 ед. 纯电家悦)", "carrier": "", "qty": 20, "desc": "HH-20260921-6 · 20 авто · Chongqing Kude", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-51-2-62", "plate": "Партия 2 (62 ед. 增程家悦)", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "Партия 2 (62 ед. 增程家悦)", "carrier": "", "qty": 41, "desc": "HH-20260921-6 · 41 авто · Chongqing Kude", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-54-dqsmpv-26230a", "plate": "DQSMPV-26230A", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230A", "carrier": "鄂ABQ911", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ911", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-55-dqsmpv-26230b", "plate": "DQSMPV-26230B", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230B", "carrier": "鄂ABQ971", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ971", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-56-dqsmpv-26230c", "plate": "DQSMPV-26230C", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230C", "carrier": "鄂ABQ927", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ927", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-57-dqsmpv-26230d", "plate": "DQSMPV-26230D", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230D", "carrier": "鄂ABQ966", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ966", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-58-dqsmpv-26230e", "plate": "DQSMPV-26230E", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230E", "carrier": "鄂ABQ999", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ999", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-59-dqsmpv-26230f", "plate": "DQSMPV-26230F", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230F", "carrier": "吉ARF981", "qty": 5, "desc": "HKCAR260929-2 · 5 авто · 吉ARF981", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-60-jslq-20261027-1a", "plate": "JSLQ-20261027-1A", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1A", "carrier": "吉ASE255 / CMR 572824", "qty": 5, "desc": "JSLQ-20261027-1 · 5 авто · 吉ASE255 / CMR 572824", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-61-jslq-20261027-1b", "plate": "JSLQ-20261027-1B", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1B", "carrier": "吉ASG909 / CMR 573097", "qty": 5, "desc": "JSLQ-20261027-1 · 5 авто · 吉ASG909 / CMR 573097", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-62-jslq-20261027-1c", "plate": "JSLQ-20261027-1C", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1C", "carrier": "吉ARS129 / CMR 573097", "qty": 2, "desc": "JSLQ-20261027-1 · 2 авто · 吉ARS129 / CMR 573097", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-63-jslq-20261027-1d", "plate": "JSLQ-20261027-1D", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1D", "carrier": "新F79141 / CMR 573097", "qty": 4, "desc": "JSLQ-20261027-1 · 4 авто · 新F79141 / CMR 573097", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-64-jslq-20261027-1e", "plate": "JSLQ-20261027-1E", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1E", "carrier": "新F78209 / CMR 573097", "qty": 4, "desc": "JSLQ-20261027-1 · 4 авто · 新F78209 / CMR 573097", "stage": "kz", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-65-xghrxs-2026-701-a", "plate": "XGHRXS-2026-701-A", "ws": "CBU", "contractNo": "XGHRXS-2026-701", "invoice": "XGHRXS-2026-701-A", "carrier": "鲁RY3099 / CMR KBB250384", "qty": 5, "desc": "XGHRXS-2026-701 · 5 авто · 鲁RY3099 / CMR KBB250384", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-66-xghrxs-2026-701-b", "plate": "XGHRXS-2026-701-B", "ws": "CBU", "contractNo": "XGHRXS-2026-701", "invoice": "XGHRXS-2026-701-B", "carrier": "鲁RQ8935 / CMR KBB250382", "qty": 5, "desc": "XGHRXS-2026-701 · 5 авто · 鲁RQ8935 / CMR KBB250382", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-67-yj-20261019-10-a", "plate": "YJ-20261019-10-A", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-A", "carrier": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RX1861-鲁RCL31挂 / CMR HRA2234947", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-68-yj-20261019-10-b", "plate": "YJ-20261019-10-B", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-B", "carrier": "鲁RR9577-鲁REU72挂 / CMR HRA2234949", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RR9577-鲁REU72挂 / CMR HRA2234949", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-69-yj-20261019-10-c", "plate": "YJ-20261019-10-C", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-C", "carrier": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RW9836-鲁RDE21挂 / CMR HRA2234952", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-70-yj-20261019-10-d", "plate": "YJ-20261019-10-D", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-D", "carrier": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234953", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RZ5113-鲁RDJ58挂 / CMR HRA2234953", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-71-yj-20261019-10-e", "plate": "YJ-20261019-10-E", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-E", "carrier": "鲁RU5590-鲁RBX25挂 / CMR HRA2234955", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RU5590-鲁RBX25挂 / CMR HRA2234955", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-72-yj-20261019-10-f", "plate": "YJ-20261019-10-F", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-F", "carrier": "鲁RW5285-鲁RCV57挂 / CMR HRA2234957", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RW5285-鲁RCV57挂 / CMR HRA2234957", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-73-yj-20261019-10-g", "plate": "YJ-20261019-10-G", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-G", "carrier": "鲁RM1582-鲁RBG07挂 / CMR HRA2234959", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RM1582-鲁RBG07挂 / CMR HRA2234959", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-74-yj-20261019-10-h", "plate": "YJ-20261019-10-H", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-H", "carrier": "鲁RU2691-鲁RAT52挂 / CMR HRA2234961", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RU2691-鲁RAT52挂 / CMR HRA2234961", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-75-yj-20261019-10-j", "plate": "YJ-20261019-10-J", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-J", "carrier": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RQ8935-鲁R718R挂 / CMR HRA2234963", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-76-yj-20261019-10-k", "plate": "YJ-20261019-10-K", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-K", "carrier": "鲁RM1862-鲁RCX23挂 / CMR HRA2234965", "qty": 5, "desc": "YJ-20261019-10 · 5 авто · 鲁RM1862-鲁RCX23挂 / CMR HRA2234965", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-77-1-4", "plate": "Сертификаты (1/4 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (1/4 партия)", "carrier": "Ожидает отгрузки", "qty": 4, "desc": "YJ-20261019-10 · 4 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-78-2", "plate": "Сертификаты (2 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (2 партия)", "carrier": "Ожидает отгрузки", "qty": 4, "desc": "YJ-20261019-10 · 4 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-79-3", "plate": "Сертификаты (3 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (3 партия)", "carrier": "Ожидает отгрузки", "qty": 7, "desc": "YJ-20261019-10 · 7 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-80-5", "plate": "Сертификаты (5 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (5 партия)", "carrier": "Ожидает отгрузки", "qty": 13, "desc": "YJ-20261019-10 · 13 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-81-ykjsq-26101701-1", "plate": "YKJSQ-26101701-1", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-1", "carrier": "鲁RU2691-鲁RAT52挂 / CMR THW26110801", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RU2691-鲁RAT52挂 / CMR THW26110801", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-82-ykjsq-26101701-2", "plate": "YKJSQ-26101701-2", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-2", "carrier": "鲁RM1582-鲁RBG07挂 / CMR THW26110802", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RM1582-鲁RBG07挂 / CMR THW26110802", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-83-ykjsq-26101701-3", "plate": "YKJSQ-26101701-3", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-3", "carrier": "鲁RM1862-鲁RCX23挂 / CMR THW26110803", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RM1862-鲁RCX23挂 / CMR THW26110803", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-84-ykjsq-26101701-4", "plate": "YKJSQ-26101701-4", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-4", "carrier": "鲁RU5590-鲁RBX25挂 / CMR THW26110804", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RU5590-鲁RBX25挂 / CMR THW26110804", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-85-ykjsq-26101701-5", "plate": "YKJSQ-26101701-5", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-5", "carrier": "鲁RW5285-鲁RCV57挂 / CMR THW26110805", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RW5285-鲁RCV57挂 / CMR THW26110805", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-sh1", "plate": "007DVT05 / 55AEF02", "ws": "KD", "contractNo": "KDSP2608005", "invoice": "KDSP2608005-A", "carrier": "007DVT05 / 55AEF02 · CMR ZB26021", "qty": 1, "desc": "Shineray · KDSP2608005 · 1-й автовоз (120 компл. рамы)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-sh2", "plate": "302BTX05 / 71AMK05", "ws": "KD", "contractNo": "KDSP2608005", "invoice": "KDSP2608005-A", "carrier": "302BTX05 / 71AMK05 · CMR ZB26021", "qty": 1, "desc": "Shineray · KDSP2608005 · 2-й автовоз", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-km1", "plate": "KAMA автовоз #1", "ws": "KD", "contractNo": "KMGJ2026-086", "invoice": "KMGJ2026-086", "carrier": "KAMA автовоз #1", "qty": 1, "desc": "KAMA · KMGJ2026-086 · W21CNG / W23SCNG (1-й автовоз)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-km2", "plate": "KAMA автовоз #2", "ws": "KD", "contractNo": "KMGJ2026-086", "invoice": "KMGJ2026-086", "carrier": "KAMA автовоз #2", "qty": 1, "desc": "KAMA · KMGJ2026-086 · 2-й автовоз", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-hce-1", "plate": "HH-20260921-6-HCE-1", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-1", "carrier": "Khorgos Car Elephant", "qty": 6, "desc": "HH-20260921-6 · 6 авто · 008 ULTRA REV · Khorgos Car Elephant ($142 800)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-hce-2", "plate": "HH-20260921-6-HCE-2", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-2", "carrier": "Khorgos Car Elephant", "qty": 8, "desc": "HH-20260921-6 · 8 авто · 008 ULTRA REV · Khorgos Car Elephant ($190 400)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-hce-3", "plate": "HH-20260921-6-HCE-3", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-3", "carrier": "Khorgos Car Elephant", "qty": 8, "desc": "HH-20260921-6 · 8 авто · 008 ULTRA REV · Khorgos Car Elephant ($190 400)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-16", "plate": "25/LT-UZ01-LM-16", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-16", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-17", "plate": "25/LT-UZ01-LM-17", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-17", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-18", "plate": "25/LT-UZ01-LM-18", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-18", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-19", "plate": "25/LT-UZ01-LM-19", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-19", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-20", "plate": "25/LT-UZ01-LM-20", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-20", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-et3691", "plate": "ET3691", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-2 / V00026111101-A", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-es2921", "plate": "ES2921", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-1 / V00026111101-B", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-ej8002", "plate": "EJ8002", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-3 / V00026111101-C", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-es6517", "plate": "ES6517", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-4 / V00026111101-D", "carrier": "Xinwoqi Zhejiang", "qty": 5, "desc": "Сборный автовоз Хинвоки · 1 BAW 212 + 4 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-baic-unassigned", "plate": "BQGJ.3690.26033 (без инвойса)", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ.3690.26033", "carrier": "Ожидает автовоз", "qty": 9, "desc": "BQGJ.3690.26033 · 9 авто · Ожидает автовоз", "stage": "china", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-1", "plate": "沪EK7068", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-1", "carrier": "Автовоз 沪EK7068", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · BJ40E 1.5T ($100 400)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-2", "plate": "鄂ATZ236", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-2", "carrier": "Автовоз 鄂ATZ236", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-3", "plate": "鄂AUR469", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-3", "carrier": "Автовоз 鄂AUR469", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-4", "plate": "鄂AJH705", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-4", "carrier": "Автовоз 鄂AJH705", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-5", "plate": "鄂AFJ785", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-5", "carrier": "Автовоз 鄂AFJ785", "qty": 3, "desc": "BQGJ.3690.26033 · 3 авто · BJ40E 1.5T ($75 300)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj60e-6", "plate": "鄂N06248", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-6", "carrier": "Автовоз 鄂N06248", "qty": 1, "desc": "BQGJ.3690.26033 · 1 авто · BJ60E 7 Seats ($32 350)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}];
+      const DEFAULT_TRUCKS = [{"id": "trk-inv-1-25-lt-uz01-lm-1", "plate": "25/LT-UZ01-LM-1", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-1", "carrier": "赣H57769 / 赣HK878挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H57769 / 赣HK878挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-2-25-lt-uz01-lm-10", "plate": "25/LT-UZ01-LM-10", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-10", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-3-25-lt-uz01-lm-11", "plate": "25/LT-UZ01-LM-11", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-11", "carrier": "赣H58035 / 赣HK267挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58035 / 赣HK267挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-4-25-lt-uz01-lm-12", "plate": "25/LT-UZ01-LM-12", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-12", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-5-25-lt-uz01-lm-13", "plate": "25/LT-UZ01-LM-13", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-13", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-6-25-lt-uz01-lm-14", "plate": "25/LT-UZ01-LM-14", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-14", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-7-25-lt-uz01-lm-15", "plate": "25/LT-UZ01-LM-15", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-15", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-8-25-lt-uz01-lm-2", "plate": "25/LT-UZ01-LM-2", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-2", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-9-25-lt-uz01-lm-3", "plate": "25/LT-UZ01-LM-3", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-3", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-10-25-lt-uz01-lm-4", "plate": "25/LT-UZ01-LM-4", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-4", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-11-25-lt-uz01-lm-5", "plate": "25/LT-UZ01-LM-5", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-5", "carrier": "赣H58291 / 赣HK357挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58291 / 赣HK357挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-12-25-lt-uz01-lm-6", "plate": "25/LT-UZ01-LM-6", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-6", "carrier": "赣H57736 / 赣HK312挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H57736 / 赣HK312挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-13-25-lt-uz01-lm-7", "plate": "25/LT-UZ01-LM-7", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-7", "carrier": "赣H58127 / 赣HK516挂", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · 赣H58127 / 赣HK516挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-14-25-lt-uz01-lm-8", "plate": "25/LT-UZ01-LM-8", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-8", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "nurzholy", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-15-25-lt-uz01-lm-9", "plate": "25/LT-UZ01-LM-9", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-9", "carrier": "Chongqing Kude (Nur Zholy)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Chongqing Kude (Nur Zholy)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-16-20-chongqing-kude", "plate": "Остаток 10 ед. (Chongqing Kude)", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "Список 20 ед. (Chongqing Kude)", "carrier": "Chongqing Kude (уточняется)", "qty": 10, "desc": "25/LT-UZ01-LM · 10 авто · Chongqing Kude (уточняется)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-17-bqgj-3690-26002-2b-1", "plate": "BQGJ-3690-26002-2B-1", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-1", "carrier": "吉ARM751 / 吉A2D27挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 吉ARM751 / 吉A2D27挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-18-bqgj-3690-26002-2b-2", "plate": "BQGJ-3690-26002-2B-2", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-2", "carrier": "鄂AVE255 / 鄂A2N17挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 鄂AVE255 / 鄂A2N17挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-19-bqgj-3690-26002-2b-3", "plate": "BQGJ-3690-26002-2B-3", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-3", "carrier": "鄂APB092 / 鄂A4A68挂", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · 鄂APB092 / 鄂A4A68挂", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-20-bqgj-3690-26002-2b-4", "plate": "BQGJ-3690-26002-2B-4", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-4", "carrier": "沪ER3751-1B", "qty": 6, "desc": "BQGJ.3690.26033 · 6 авто · 沪ER3751-1B", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-21-bqgj-3690-26002-2b-5", "plate": "BQGJ-3690-26002-2B-5", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-5", "carrier": "沪EJ7880-1B", "qty": 6, "desc": "BQGJ.3690.26033 · 6 авто · 沪EJ7880-1B", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-23-df26pv-193uz018-a", "plate": "DF26PV-193UZ018-A", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-A", "carrier": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RZ5113-鲁RDJ58挂 / CMR HRA2234954", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-24-df26pv-193uz018-b", "plate": "DF26PV-193UZ018-B", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-B", "carrier": "鲁RU5590-鲁RBX25挂 / CMR HRA2234956", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RU5590-鲁RBX25挂 / CMR HRA2234956", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-25-df26pv-193uz018-c", "plate": "DF26PV-193UZ018-C", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-C", "carrier": "鲁RW5285-鲁RCV57挂 / CMR HRA2234958", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RW5285-鲁RCV57挂 / CMR HRA2234958", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-26-df26pv-193uz018-d", "plate": "DF26PV-193UZ018-D", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-D", "carrier": "鲁RM1582-鲁RBG07挂 / CMR HRA2234960", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RM1582-鲁RBG07挂 / CMR HRA2234960", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-27-df26pv-193uz018-e", "plate": "DF26PV-193UZ018-E", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-E", "carrier": "鲁RU2691-鲁RAT52挂 / CMR HRA2234962", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RU2691-鲁RAT52挂 / CMR HRA2234962", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-28-df26pv-193uz018-f", "plate": "DF26PV-193UZ018-F", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-F", "carrier": "鲁RQ8935-鲁R718R挂 / CMR HRA2234964", "qty": 6, "desc": "DF26PV-193UZ018 (L8) · 6 авто · 鲁RQ8935-鲁R718R挂 / CMR HRA2234964", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-29-df26pv-193uz018-g", "plate": "DF26PV-193UZ018-G", "ws": "CBU", "contractNo": "DF26PV-193UZ018 (L8)", "invoice": "DF26PV-193UZ018-G", "carrier": "鲁RM1862-鲁RCX23挂 / CMR HRA2234966", "qty": 4, "desc": "DF26PV-193UZ018 (L8) · 4 авто · 鲁RM1862-鲁RCX23挂 / CMR HRA2234966", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-30-hh-20260820-2a", "plate": "HH-20260820-2A", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2A", "carrier": "吉ATC829-吉A411W挂 / CMR ZB26013", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ATC829-吉A411W挂 / CMR ZB26013", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-31-hh-20260820-2b", "plate": "HH-20260820-2B", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2B", "carrier": "鲁RW9836-鲁RDE21挂 / CMR ZB26014", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RW9836-鲁RDE21挂 / CMR ZB26014", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-32-hh-20260820-2c", "plate": "HH-20260820-2C", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2C", "carrier": "吉ATQ338-吉A116Y挂 / CMR ZB26015", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ATQ338-吉A116Y挂 / CMR ZB26015", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-33-hh-20260820-2d", "plate": "HH-20260820-2D", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2D", "carrier": "鲁RT9726-鲁R547Y挂 / CMR ZB26020", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RT9726-鲁R547Y挂 / CMR ZB26020", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-34-hh-20260820-2e", "plate": "HH-20260820-2E", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2E", "carrier": "吉ARL543-吉A000L挂 / CMR ZB26022", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 吉ARL543-吉A000L挂 / CMR ZB26022", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-35-hh-20260820-2f", "plate": "HH-20260820-2F", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2F", "carrier": "吉ARF981-吉A2G56挂 / CMR KBB250353", "qty": 4, "desc": "HH-20260820-2 · 4 авто · 吉ARF981-吉A2G56挂 / CMR KBB250353", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-36-hh-20260820-2g", "plate": "HH-20260820-2G", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2G", "carrier": "鲁RP5176-鲁REX40挂 / CMR KBB250360", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RP5176-鲁REX40挂 / CMR KBB250360", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-37-hh-20260820-2h", "plate": "HH-20260820-2H", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2H", "carrier": "鲁RW7909-鲁RBJ80挂 / CMR KBB250358", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RW7909-鲁RBJ80挂 / CMR KBB250358", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-38-hh-20260820-2j", "plate": "HH-20260820-2J", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2J", "carrier": "新F72594/新FD269挂 / CMR ZB26023", "qty": 7, "desc": "HH-20260820-2 · 7 авто · 新F72594/新FD269挂 / CMR ZB26023", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-39-hh-20260820-2k", "plate": "HH-20260820-2K", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2K", "carrier": "鲁RV8738-鲁R6G57挂 / CMR KBB250359", "qty": 8, "desc": "HH-20260820-2 · 8 авто · 鲁RV8738-鲁R6G57挂 / CMR KBB250359", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-40-hh-20260820-2l", "plate": "HH-20260820-2L", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2L", "carrier": "鲁RQ8935-鲁R718R挂 / CMR KBB250383", "qty": 4, "desc": "HH-20260820-2 · 4 авто · 鲁RQ8935-鲁R718R挂 / CMR KBB250383", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-41-hh-20260820-2m", "plate": "HH-20260820-2M", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2M", "carrier": "鲁RY3099-鲁RES56挂 / CMR KBB250386", "qty": 3, "desc": "HH-20260820-2 · 3 авто · 鲁RY3099-鲁RES56挂 / CMR KBB250386", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-42-hh-20260820-2n", "plate": "HH-20260820-2N", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2N", "carrier": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RX1861-鲁RCL31挂 / CMR HRA2234948", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-43-hh-20260820-2p", "plate": "HH-20260820-2P", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2P", "carrier": "鲁RR9577-鲁REU72挂 / CMR HRA2234950", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RR9577-鲁REU72挂 / CMR HRA2234950", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-44-hh-20260820-2q", "plate": "HH-20260820-2Q", "ws": "CBU", "contractNo": "HH-20260820-2", "invoice": "HH-20260820-2Q", "carrier": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951", "qty": 6, "desc": "HH-20260820-2 · 6 авто · 鲁RW9836-鲁RDE21挂 / CMR HRA2234951", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-45-hh-20260921-6", "plate": "HH-20260921-6", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6", "carrier": "", "qty": 1, "desc": "HH-20260921-6 · 1 авто", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-46-hh-20260921-6-200a-1", "plate": "HH-20260921-6-200A-1", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-1", "carrier": "Автовоз 335FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 335FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-47-hh-20260921-6-200a-2", "plate": "HH-20260921-6-200A-2", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-2", "carrier": "Автовоз 389FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 389FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-48-hh-20260921-6-200a-3", "plate": "HH-20260921-6-200A-3", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-3", "carrier": "Автовоз 356FC02", "qty": 8, "desc": "HH-20260921-6 · 8 авто · Chongqing Kude · Автовоз 356FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-49-hh-20260921-6-200a-4", "plate": "HH-20260921-6-200A-4", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-200A-4", "carrier": "Автовоз 368FC02", "qty": 5, "desc": "HH-20260921-6 · 5 авто · Chongqing Kude · Автовоз 368FC02", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-50-2-20", "plate": "Партия 2 (20 ед. 纯电家悦)", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "Партия 2 (20 ед. 纯电家悦)", "carrier": "", "qty": 20, "desc": "HH-20260921-6 · 20 авто · Chongqing Kude", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-51-2-62", "plate": "Партия 2 (62 ед. 增程家悦)", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "Партия 2 (62 ед. 增程家悦)", "carrier": "", "qty": 41, "desc": "HH-20260921-6 · 41 авто · Chongqing Kude", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-54-dqsmpv-26230a", "plate": "DQSMPV-26230A", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230A", "carrier": "鄂ABQ911", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ911", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-55-dqsmpv-26230b", "plate": "DQSMPV-26230B", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230B", "carrier": "鄂ABQ971", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ971", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-56-dqsmpv-26230c", "plate": "DQSMPV-26230C", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230C", "carrier": "鄂ABQ927", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ927", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-57-dqsmpv-26230d", "plate": "DQSMPV-26230D", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230D", "carrier": "鄂ABQ966", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ966", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-58-dqsmpv-26230e", "plate": "DQSMPV-26230E", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230E", "carrier": "鄂ABQ999", "qty": 9, "desc": "HKCAR260929-2 · 9 авто · 鄂ABQ999", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-59-dqsmpv-26230f", "plate": "DQSMPV-26230F", "ws": "CBU", "contractNo": "HKCAR260929-2", "invoice": "DQSMPV-26230F", "carrier": "吉ARF981", "qty": 5, "desc": "HKCAR260929-2 · 5 авто · 吉ARF981", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-60-jslq-20261027-1a", "plate": "JSLQ-20261027-1A", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1A", "carrier": "吉ASE255 / CMR 572824", "qty": 5, "desc": "JSLQ-20261027-1 · 5 авто · 吉ASE255 / CMR 572824", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-61-jslq-20261027-1b", "plate": "JSLQ-20261027-1B", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1B", "carrier": "吉ASG909 / CMR 573097", "qty": 5, "desc": "JSLQ-20261027-1 · 5 авто · 吉ASG909 / CMR 573097", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-62-jslq-20261027-1c", "plate": "JSLQ-20261027-1C", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1C", "carrier": "吉ARS129 / CMR 573097", "qty": 2, "desc": "JSLQ-20261027-1 · 2 авто · 吉ARS129 / CMR 573097", "stage": "sirdarya", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-63-jslq-20261027-1d", "plate": "JSLQ-20261027-1D", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1D", "carrier": "新F79141 / CMR 573097", "qty": 4, "desc": "JSLQ-20261027-1 · 4 авто · 新F79141 / CMR 573097", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-64-jslq-20261027-1e", "plate": "JSLQ-20261027-1E", "ws": "CBU", "contractNo": "JSLQ-20261027-1", "invoice": "JSLQ-20261027-1E", "carrier": "新F78209 / CMR 573097", "qty": 4, "desc": "JSLQ-20261027-1 · 4 авто · 新F78209 / CMR 573097", "stage": "kz", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-65-xghrxs-2026-701-a", "plate": "XGHRXS-2026-701-A", "ws": "CBU", "contractNo": "XGHRXS-2026-701", "invoice": "XGHRXS-2026-701-A", "carrier": "鲁RY3099 / CMR KBB250384", "qty": 5, "desc": "XGHRXS-2026-701 · 5 авто · 鲁RY3099 / CMR KBB250384", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-66-xghrxs-2026-701-b", "plate": "XGHRXS-2026-701-B", "ws": "CBU", "contractNo": "XGHRXS-2026-701", "invoice": "XGHRXS-2026-701-B", "carrier": "鲁RQ8935 / CMR KBB250382", "qty": 5, "desc": "XGHRXS-2026-701 · 5 авто · 鲁RQ8935 / CMR KBB250382", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-67-yj-20261019-10-a", "plate": "YJ-20261019-10-A", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-A", "carrier": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RX1861-鲁RCL31挂 / CMR HRA2234947", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-68-yj-20261019-10-b", "plate": "YJ-20261019-10-B", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-B", "carrier": "鲁RR9577-鲁REU72挂 / CMR HRA2234949", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RR9577-鲁REU72挂 / CMR HRA2234949", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-69-yj-20261019-10-c", "plate": "YJ-20261019-10-C", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-C", "carrier": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RW9836-鲁RDE21挂 / CMR HRA2234952", "stage": "sirdarya", "time": "29.12 19:30", "gps": ""}, {"id": "trk-inv-70-yj-20261019-10-d", "plate": "YJ-20261019-10-D", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-D", "carrier": "鲁RZ5113-鲁RDJ58挂 / CMR HRA2234953", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RZ5113-鲁RDJ58挂 / CMR HRA2234953", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-71-yj-20261019-10-e", "plate": "YJ-20261019-10-E", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-E", "carrier": "鲁RU5590-鲁RBX25挂 / CMR HRA2234955", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RU5590-鲁RBX25挂 / CMR HRA2234955", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-72-yj-20261019-10-f", "plate": "YJ-20261019-10-F", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-F", "carrier": "鲁RW5285-鲁RCV57挂 / CMR HRA2234957", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RW5285-鲁RCV57挂 / CMR HRA2234957", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-73-yj-20261019-10-g", "plate": "YJ-20261019-10-G", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-G", "carrier": "鲁RM1582-鲁RBG07挂 / CMR HRA2234959", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RM1582-鲁RBG07挂 / CMR HRA2234959", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-74-yj-20261019-10-h", "plate": "YJ-20261019-10-H", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-H", "carrier": "鲁RU2691-鲁RAT52挂 / CMR HRA2234961", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RU2691-鲁RAT52挂 / CMR HRA2234961", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-75-yj-20261019-10-j", "plate": "YJ-20261019-10-J", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-J", "carrier": "鲁RQ8935-鲁R718R挂 / CMR HRA2234963", "qty": 3, "desc": "YJ-20261019-10 · 3 авто · 鲁RQ8935-鲁R718R挂 / CMR HRA2234963", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-76-yj-20261019-10-k", "plate": "YJ-20261019-10-K", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "YJ-20261019-10-K", "carrier": "鲁RM1862-鲁RCX23挂 / CMR HRA2234965", "qty": 5, "desc": "YJ-20261019-10 · 5 авто · 鲁RM1862-鲁RCX23挂 / CMR HRA2234965", "stage": "horgos", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-77-1-4", "plate": "Сертификаты (1/4 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (1/4 партия)", "carrier": "Ожидает отгрузки", "qty": 4, "desc": "YJ-20261019-10 · 4 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-78-2", "plate": "Сертификаты (2 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (2 партия)", "carrier": "Ожидает отгрузки", "qty": 4, "desc": "YJ-20261019-10 · 4 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-79-3", "plate": "Сертификаты (3 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (3 партия)", "carrier": "Ожидает отгрузки", "qty": 7, "desc": "YJ-20261019-10 · 7 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-80-5", "plate": "Сертификаты (5 партия)", "ws": "CBU", "contractNo": "YJ-20261019-10", "invoice": "Сертификаты (5 партия)", "carrier": "Ожидает отгрузки", "qty": 13, "desc": "YJ-20261019-10 · 13 авто · Ожидает отгрузки", "stage": "china", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-81-ykjsq-26101701-1", "plate": "YKJSQ-26101701-1", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-1", "carrier": "鲁RU2691-鲁RAT52挂 / CMR THW26110801", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RU2691-鲁RAT52挂 / CMR THW26110801", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-82-ykjsq-26101701-2", "plate": "YKJSQ-26101701-2", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-2", "carrier": "鲁RM1582-鲁RBG07挂 / CMR THW26110802", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RM1582-鲁RBG07挂 / CMR THW26110802", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-83-ykjsq-26101701-3", "plate": "YKJSQ-26101701-3", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-3", "carrier": "鲁RM1862-鲁RCX23挂 / CMR THW26110803", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RM1862-鲁RCX23挂 / CMR THW26110803", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-84-ykjsq-26101701-4", "plate": "YKJSQ-26101701-4", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-4", "carrier": "鲁RU5590-鲁RBX25挂 / CMR THW26110804", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RU5590-鲁RBX25挂 / CMR THW26110804", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-85-ykjsq-26101701-5", "plate": "YKJSQ-26101701-5", "ws": "CBU", "contractNo": "YKJSQ-26101701", "invoice": "YKJSQ-26101701-5", "carrier": "鲁RW5285-鲁RCV57挂 / CMR THW26110805", "qty": 8, "desc": "YKJSQ-26101701 · 8 авто · 鲁RW5285-鲁RCV57挂 / CMR THW26110805", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-sh1", "plate": "007DVT05 / 55AEF02", "ws": "KD", "contractNo": "KDSP2608005", "invoice": "KDSP2608005-A", "carrier": "007DVT05 / 55AEF02 · CMR ZB26021", "qty": 1, "desc": "Shineray · KDSP2608005 · 1-й автовоз (120 компл. рамы)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-sh2", "plate": "302BTX05 / 71AMK05", "ws": "KD", "contractNo": "KDSP2608005", "invoice": "KDSP2608005-A", "carrier": "302BTX05 / 71AMK05 · CMR ZB26021", "qty": 1, "desc": "Shineray · KDSP2608005 · 2-й автовоз", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-km1", "plate": "KAMA автовоз #1", "ws": "KD", "contractNo": "KMGJ2026-086", "invoice": "KMGJ2026-086", "carrier": "KAMA автовоз #1", "qty": 1, "desc": "KAMA · KMGJ2026-086 · W21CNG / W23SCNG (1-й автовоз)", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-km2", "plate": "KAMA автовоз #2", "ws": "KD", "contractNo": "KMGJ2026-086", "invoice": "KMGJ2026-086", "carrier": "KAMA автовоз #2", "qty": 1, "desc": "KAMA · KMGJ2026-086 · 2-й автовоз", "stage": "tashkent", "time": "23.12 15:35", "gps": ""}, {"id": "trk-inv-hce-1", "plate": "HH-20260921-6-HCE-1", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-1", "carrier": "Khorgos Car Elephant", "qty": 6, "desc": "HH-20260921-6 · 6 авто · 008 ULTRA REV · Khorgos Car Elephant ($142 800)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-hce-2", "plate": "HH-20260921-6-HCE-2", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-2", "carrier": "Khorgos Car Elephant", "qty": 8, "desc": "HH-20260921-6 · 8 авто · 008 ULTRA REV · Khorgos Car Elephant ($190 400)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-hce-3", "plate": "HH-20260921-6-HCE-3", "ws": "CBU", "contractNo": "HH-20260921-6", "invoice": "HH-20260921-6-HCE-3", "carrier": "Khorgos Car Elephant", "qty": 8, "desc": "HH-20260921-6 · 8 авто · 008 ULTRA REV · Khorgos Car Elephant ($190 400)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-16", "plate": "25/LT-UZ01-LM-16", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-16", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-17", "plate": "25/LT-UZ01-LM-17", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-17", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-18", "plate": "25/LT-UZ01-LM-18", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-18", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-19", "plate": "25/LT-UZ01-LM-19", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-19", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-inv-joylong-20", "plate": "25/LT-UZ01-LM-20", "ws": "CBU", "contractNo": "25/LT-UZ01-LM", "invoice": "25/LT-UZ01-LM-20", "carrier": "Chongqing Kude (Хоргос)", "qty": 2, "desc": "25/LT-UZ01-LM · 2 авто · Joylong HKL6540A · Chongqing Kude ($30 220)", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-et3691", "plate": "ET3691", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-2 / V00026111101-A", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-es2921", "plate": "ES2921", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-1 / V00026111101-B", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-ej8002", "plate": "EJ8002", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-3 / V00026111101-C", "carrier": "Xinwoqi Zhejiang", "qty": 9, "desc": "Сборный автовоз Хинвоки · 2 BAW 212 + 7 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-xinwoqi-es6517", "plate": "ES6517", "ws": "CBU", "contractNo": "BAW202609002 + V00026111101", "invoice": "BAW202604184-7-4 / V00026111101-D", "carrier": "Xinwoqi Zhejiang", "qty": 5, "desc": "Сборный автовоз Хинвоки · 1 BAW 212 + 4 Dongfeng L7 EV", "stage": "horgos", "time": "28.12 18:10", "gps": ""}, {"id": "trk-baic-unassigned", "plate": "BQGJ.3690.26033 (без инвойса)", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ.3690.26033", "carrier": "Ожидает автовоз", "qty": 9, "desc": "BQGJ.3690.26033 · 9 авто · Ожидает автовоз", "stage": "china", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-1", "plate": "沪EK7068", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-1", "carrier": "Автовоз 沪EK7068", "qty": 4, "desc": "BQGJ.3690.26033 · 4 авто · BJ40E 1.5T ($100 400)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-2", "plate": "鄂ATZ236", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-2", "carrier": "Автовоз 鄂ATZ236", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-3", "plate": "鄂AUR469", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-3", "carrier": "Автовоз 鄂AUR469", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-4", "plate": "鄂AJH705", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-4", "carrier": "Автовоз 鄂AJH705", "qty": 2, "desc": "BQGJ.3690.26033 · 2 авто · BJ40E 1.5T ($50 200)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj40e-5", "plate": "鄂AFJ785", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26033-1-5", "carrier": "Автовоз 鄂AFJ785", "qty": 3, "desc": "BQGJ.3690.26033 · 3 авто · BJ40E 1.5T ($75 300)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}, {"id": "trk-baic-bj60e-6", "plate": "鄂N06248", "ws": "CBU", "contractNo": "BQGJ.3690.26033", "invoice": "BQGJ-3690-26002-2B-6", "carrier": "Автовоз 鄂N06248", "qty": 1, "desc": "BQGJ.3690.26033 · 1 авто · BJ60E 7 Seats ($32 350)", "stage": "horgos", "time": "28.12 18:17", "gps": ""}];
 
       let trucks = [];
       let filterWs = 'all';
@@ -16252,7 +16308,19 @@
       function saveLocal() {
         try {
           localStorage.setItem(LS_TRK_KEY, JSON.stringify(trucks));
-          localStorage.setItem(LS_SEED_KEY, TRK_SEED_VERSION);
+          /* TRK_FORCE_DONE_SYNC */
+            try {
+              const defById = {};
+              DEFAULT_TRUCKS.forEach(function (dt) { defById[dt.id] = dt; });
+              trucks.forEach(function (lt) {
+                const dt = defById[lt.id];
+                if (dt && (dt.stage === 'sirdarya' || dt.stage === 'tashkent') && lt.stage !== dt.stage) {
+                  lt.stage = dt.stage;
+                  lt.time = dt.time || lt.time;
+                }
+              });
+            } catch (_fe) {}
+            localStorage.setItem(LS_SEED_KEY, TRK_SEED_VERSION);
         } catch (e) {}
       }
 
@@ -16583,11 +16651,205 @@
         });
       }
 
+      
+      function renderTrkAnalytics(allTrucks) {
+        const box = document.getElementById('trkAnalyticsBox');
+        if (!box) return;
+        const st = window.__acState || (typeof state !== 'undefined' ? state : null);
+        const contracts = (st && Array.isArray(st.contracts)) ? st.contracts : (typeof INITIAL_CONTRACTS !== 'undefined' ? INITIAL_CONTRACTS : []);
+        const cMap = {};
+        contracts.forEach(function (c) { cMap[String(c.contractNo || '').trim()] = c; });
+
+        function shortModel(contractNo, rawDesc) {
+          const c = cMap[contractNo];
+          const src = (c ? ((c.brand || '') + ' ' + (c.model || '')) : '') + ' ' + (rawDesc || '') + ' ' + (contractNo || '');
+          if (/008/i.test(src)) return 'Dongfeng eπ 008';
+          if (/L7/i.test(src)) return 'Dongfeng Aeolus L7 EV';
+          if (/L8/i.test(src)) return 'Dongfeng Aeolus L8';
+          if (/T5|Fengxing|Forthing/i.test(src)) return 'Dongfeng Fengxing T5';
+          if (/E-QM5|EQM5|Hongqi/i.test(src)) return 'Hongqi E-QM5';
+          if (/HKL6540|Joylong/i.test(src)) return 'Joylong HKL6540A';
+          if (/BJ40|BJ60|Titan|BAIC|BQGJ/i.test(src)) return 'BAIC (BJ40e / BJ60e / Titan)';
+          if (/BAW|212/i.test(src)) return 'BAW 212 Pick Up';
+          if (/Q05|Changan/i.test(src)) return 'Changan Q05';
+          return c ? (c.brand + ' ' + String(c.model || '').split('(')[0].trim()) : (contractNo || 'Прочее');
+        }
+
+        function normLogistics(t) {
+          const cno = String(t.contractNo || '').trim();
+          const car = String(t.carrier || '').trim();
+          const desc = String(t.desc || '').trim();
+          const comb = car + ' ' + desc;
+          if (/xinwoqi|хинвоки/i.test(comb)) return 'Xinwoqi Zhejiang';
+          if (/elephant|элефант/i.test(comb)) return 'Khorgos Car Elephant';
+          if (/honger|хонгер/i.test(comb)) return 'Khorgos Honger';
+          if (/kude|куде/i.test(comb)) return 'Chongqing Kude';
+          if (cMap[cno] && cMap[cno].logisticsCompany) return String(cMap[cno].logisticsCompany).trim();
+          return 'Не назначен / Китай';
+        }
+
+        function bucketOf(stage) {
+          const s = String(stage || 'china').toLowerCase();
+          if (s === 'horgos') return 'hg';
+          if (s === 'nurzholy') return 'nz';
+          if (s === 'kz' || s === 'yallama') return 'kz';
+          if (s === 'sirdarya' || s === 'tashkent') return 'done';
+          return 'cn';
+        }
+
+        const zero = function () { return { cn: 0, hg: 0, nz: 0, kz: 0 }; };
+        const tot = function (a) { return a.cn + a.hg + a.nz + a.kz; };
+
+        const byModel = {};
+        const byLogTotal = {};
+        const byLogModel = {}; // { logName: { modelName: { cn, hg, nz, kz } } }
+        const trackedByContract = {};
+        const grand = zero();
+        let arrivedHidden = 0;
+
+        function recordActive(lg, mk, b, qty) {
+          if (!byModel[mk]) byModel[mk] = zero();
+          if (!byLogTotal[lg]) byLogTotal[lg] = zero();
+          if (!byLogModel[lg]) byLogModel[lg] = {};
+          if (!byLogModel[lg][mk]) byLogModel[lg][mk] = zero();
+          byModel[mk][b] += qty;
+          byLogTotal[lg][b] += qty;
+          byLogModel[lg][mk][b] += qty;
+          grand[b] += qty;
+        }
+
+        (allTrucks || []).forEach(function (t) {
+          if (t.ws === 'KD') return;
+          const b = bucketOf(t.stage);
+          const cno = String(t.contractNo || '').trim();
+          const lg = normLogistics(t);
+
+          if (cno.indexOf('+') !== -1) {
+            const allVins = (st && Array.isArray(st.vins)) ? st.vins : [];
+            const plateKey = String(t.plate || '').trim();
+            const matched = plateKey ? allVins.filter(function (v) { return String(v.cmr || '').indexOf(plateKey) !== -1; }) : [];
+            if (matched.length) {
+              matched.forEach(function (v) {
+                const vc = String(v.contractNo || '').trim();
+                trackedByContract[vc] = (trackedByContract[vc] || 0) + 1;
+                if (b === 'done') { arrivedHidden += 1; return; }
+                const mk = shortModel(vc, v.model || '');
+                recordActive(lg, mk, b, 1);
+              });
+              return;
+            }
+          }
+
+          const qty = Number(t.qty) || 0;
+          if (qty <= 0) return;
+          if (cno) trackedByContract[cno] = (trackedByContract[cno] || 0) + qty;
+          if (b === 'done') { arrivedHidden += qty; return; }
+          const mk = shortModel(cno, t.desc || '');
+          recordActive(lg, mk, b, qty);
+        });
+
+        // Unassigned contract units -> Китай (not yet received)
+        contracts.forEach(function (c) {
+          const cno = String(c.contractNo || '').trim();
+          const cQty = Number(c.totalQty) || 0;
+          const already = trackedByContract[cno] || 0;
+          const rem = cQty - already;
+          if (rem > 0) {
+            const mk = shortModel(cno, c.model || '');
+            const lg = c.logisticsCompany ? String(c.logisticsCompany).trim() : 'Не назначен / Китай';
+            recordActive(lg, mk, 'cn', rem);
+          }
+        });
+
+        const fmtCell = function (n, cls) {
+          return n > 0 ? '<span class="ac-trk-b ' + cls + '">' + n + '</span>' : '<span class="ac-trk-z">—</span>';
+        };
+
+        const modelRows = Object.keys(byModel)
+          .filter(function (k) { return tot(byModel[k]) > 0; })
+          .sort(function (a, b) { return tot(byModel[b]) - tot(byModel[a]); })
+          .map(function (k) {
+            const r = byModel[k];
+            return '<tr>' +
+              '<td>' + escHtml(k) + '</td>' +
+              '<td>' + fmtCell(r.cn, 'ac-trk-b-cn') + '</td>' +
+              '<td>' + fmtCell(r.hg, 'ac-trk-b-hg') + '</td>' +
+              '<td>' + fmtCell(r.nz, 'ac-trk-b-nz') + '</td>' +
+              '<td>' + fmtCell(r.kz, 'ac-trk-b-kz') + '</td>' +
+              '<td class="font-extrabold">' + tot(r) + '</td>' +
+            '</tr>';
+          }).join('');
+
+        // Grouped Logistics -> Model rows
+        const logRows = Object.keys(byLogTotal)
+          .filter(function (lg) { return tot(byLogTotal[lg]) > 0; })
+          .sort(function (a, b) { return tot(byLogTotal[b]) - tot(byLogTotal[a]); })
+          .map(function (lg) {
+            const rt = byLogTotal[lg];
+            const headRow = '<tr class="ac-trk-log-head">' +
+              '<td>' + escHtml(lg) + '</td>' +
+              '<td>' + fmtCell(rt.cn, 'ac-trk-b-cn') + '</td>' +
+              '<td>' + fmtCell(rt.hg, 'ac-trk-b-hg') + '</td>' +
+              '<td>' + fmtCell(rt.nz, 'ac-trk-b-nz') + '</td>' +
+              '<td>' + fmtCell(rt.kz, 'ac-trk-b-kz') + '</td>' +
+              '<td class="font-extrabold">' + tot(rt) + '</td>' +
+            '</tr>';
+            const models = byLogModel[lg] || {};
+            const subRows = Object.keys(models)
+              .filter(function (mk) { return tot(models[mk]) > 0; })
+              .sort(function (a, b) { return tot(models[b]) - tot(models[a]); })
+              .map(function (mk) {
+                const rm = models[mk];
+                return '<tr class="ac-trk-log-sub">' +
+                  '<td>↳ ' + escHtml(mk) + '</td>' +
+                  '<td>' + (rm.cn > 0 ? rm.cn : '<span class="ac-trk-z">—</span>') + '</td>' +
+                  '<td>' + (rm.hg > 0 ? rm.hg : '<span class="ac-trk-z">—</span>') + '</td>' +
+                  '<td>' + (rm.nz > 0 ? rm.nz : '<span class="ac-trk-z">—</span>') + '</td>' +
+                  '<td>' + (rm.kz > 0 ? rm.kz : '<span class="ac-trk-z">—</span>') + '</td>' +
+                  '<td>' + tot(rm) + '</td>' +
+                '</tr>';
+              }).join('');
+            return headRow + subRows;
+          }).join('');
+
+        const totalInTransit = tot(grand);
+
+        box.innerHTML =
+          '<div class="ac-trk-stage-pills">' +
+            '<div class="ac-trk-pill"><div class="ac-trk-pill-n" style="color:#64748b">' + grand.cn + '</div><div class="ac-trk-pill-l">Китай (не получены)</div></div>' +
+            '<div class="ac-trk-pill"><div class="ac-trk-pill-n" style="color:#3b82f6">' + grand.hg + '</div><div class="ac-trk-pill-l">Хоргос</div></div>' +
+            '<div class="ac-trk-pill"><div class="ac-trk-pill-n" style="color:#d97706">' + grand.nz + '</div><div class="ac-trk-pill-l">Нуржоли (~5 дн.)</div></div>' +
+            '<div class="ac-trk-pill"><div class="ac-trk-pill-n" style="color:#9333ea">' + grand.kz + '</div><div class="ac-trk-pill-l">KZ / Яллама</div></div>' +
+            '<div class="ac-trk-pill"><div class="ac-trk-pill-n">' + totalInTransit + '</div><div class="ac-trk-pill-l">Всего в пути</div></div>' +
+          '</div>' +
+          '<div class="ac-trk-eta-note">' +
+            '<span>⏱ <b>Нуржоли → Узбекистан:</b> ожидание завоза в течение ~5 дней (сейчас в Нуржоли: <b>' + grand.nz + ' авто</b>).</span>' +
+            '<span style="opacity:.82">Прибывшие скрыты: <b>' + arrivedHidden + ' авто</b></span>' +
+          '</div>' +
+          '<div>' +
+            '<div class="ac-trk-tbl-title">В пути по моделям и районам</div>' +
+            '<div class="ac-trk-tbl-wrap"><table class="ac-trk-tbl">' +
+              '<thead><tr><th>Модель</th><th>Китай</th><th>Хоргос</th><th>Нуржоли<br><span style="font-weight:500">(~5 дн.)</span></th><th>KZ / Ялл.</th><th>В пути</th></tr></thead>' +
+              '<tbody>' + (modelRows || '<tr><td colspan="6" class="text-center text-slate-400">Все машины прибыли</td></tr>') + '</tbody>' +
+              '<tfoot><tr><td>ВСЕГО В ПУТИ</td><td>' + grand.cn + '</td><td>' + grand.hg + '</td><td>' + grand.nz + '</td><td>' + grand.kz + '</td><td>' + totalInTransit + '</td></tr></tfoot>' +
+            '</table></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="ac-trk-tbl-title">Кто из логистов какую модель везёт (только в пути)</div>' +
+            '<div class="ac-trk-tbl-wrap"><table class="ac-trk-tbl">' +
+              '<thead><tr><th>Логист / Модель</th><th>Китай</th><th>Хоргос</th><th>Нуржоли<br><span style="font-weight:500">(~5 дн.)</span></th><th>KZ / Ялл.</th><th>В пути</th></tr></thead>' +
+              '<tbody>' + (logRows || '<tr><td colspan="6" class="text-center text-slate-400">Нет машин в пути</td></tr>') + '</tbody>' +
+              '<tfoot><tr><td>ВСЕГО В ПУТИ</td><td>' + grand.cn + '</td><td>' + grand.hg + '</td><td>' + grand.nz + '</td><td>' + grand.kz + '</td><td>' + totalInTransit + '</td></tr></tfoot>' +
+            '</table></div>' +
+          '</div>';
+      }
+
       function renderTracking() {
         try { window.__acTrackingTrucks = trucks; } catch (_e) {}
         const listEl = document.getElementById('trkListBody');
         const pinsEl = document.getElementById('trkPinsLayer');
-        if (!listEl || !pinsEl) return;
+        if (!listEl) return;
+        try { renderTrkAnalytics(trucks); } catch (_ae) { console.error(_ae); }
 
         const q = searchQ.trim().toLowerCase();
         const filtered = trucks.filter(t => {
@@ -16622,56 +16884,13 @@
           ? ('Завершено: ' + filtered.length + ' из ' + doneTotal)
           : ('В пути: ' + filtered.length + ' из ' + activeTotal));
 
-        // Pins (completed Tashkent/Sirdarya invoices & KD trucks are NEVER shown on the map)
-        const mapTrucks = filtered.filter(t => !isDone(t));
-        const byStage = {};
-        mapTrucks.forEach(t => { (byStage[t.stage] = byStage[t.stage] || []).push(t); });
-        pinsEl.innerHTML = '';
-        Object.keys(byStage).forEach(stageId => {
-          const peers = byStage[stageId];
-          const st = stageInfo(stageId);
-          // Show grouped pin count badge if > 6 items at same node so map stays crisp & legible
-          if (peers.length > 6) {
-            const hasSel = peers.some(t => t.id === selectedId);
-            const col = hasSel ? '#3b82f6' : '#f59e0b';
-            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            g.setAttribute('class', 'ac-trk-pin');
-            g.setAttribute('transform', 'translate(' + st.x + ',' + (st.y - 26) + ')');
-            g.innerHTML = (hasSel ? '<circle class="ac-trk-pulse" cx="0" cy="0" r="19" fill="none" stroke="' + col + '" stroke-width="2.5"/>' : '') +
-              '<circle cx="0" cy="0" r="15" fill="' + col + '" stroke="#ffffff" stroke-width="2.5"/>' +
-              '<text x="0" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">' + peers.length + '</text>';
-            g.addEventListener('click', () => {
-              selectedId = peers[0].id;
-              const ew = document.getElementById('trkEditFormWrap');
-              if (ew) ew.classList.add('hidden');
-              renderTracking();
-            });
-            pinsEl.appendChild(g);
-          } else {
-            peers.forEach((t, idx) => {
-              const row = Math.floor(idx / 3);
-              const colIdx = idx % 3;
-              const rowCount = Math.min(3, peers.length - row * 3);
-              const dx = (colIdx - (rowCount - 1) / 2) * 20;
-              const dy = -18 - row * 20;
-              const isSel = t.id === selectedId;
-              const col = isSel ? '#3b82f6' : (t.ws === 'KD' ? '#818cf8' : '#34d399');
-              const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-              g.setAttribute('class', 'ac-trk-pin');
-              g.setAttribute('transform', 'translate(' + (st.x + dx) + ',' + (st.y + dy) + ')');
-              g.innerHTML = (isSel ? '<circle class="ac-trk-pulse" cx="0" cy="0" r="14" fill="none" stroke="' + col + '" stroke-width="2.5"/>' : '') +
-                '<circle cx="0" cy="0" r="' + (isSel ? 12 : 9.2) + '" fill="' + col + '" stroke="#ffffff" stroke-width="' + (isSel ? 2.5 : 1.5) + '"/>' +
-                '<text x="0" y="3.5" text-anchor="middle" fill="#fff" font-size="' + (isSel ? 10 : 8) + '">🚛</text>';
-              g.addEventListener('click', () => {
-                selectedId = t.id;
-                const ew = document.getElementById('trkEditFormWrap');
-                if (ew) ew.classList.add('hidden');
-                renderTracking();
-              });
-              pinsEl.appendChild(g);
-            });
-          }
-        });
+        // Map was replaced by live analytics dashboard (#trkAnalyticsBox); guard pinsEl if absent
+        if (pinsEl) {
+          const mapTrucks = filtered.filter(t => !isDone(t));
+          const byStage = {};
+          mapTrucks.forEach(t => { (byStage[t.stage] = byStage[t.stage] || []).push(t); });
+          pinsEl.innerHTML = '';
+        }
 
         // List
         if (!filtered.length) {
@@ -16741,11 +16960,17 @@
               sel.stage = b.dataset.st;
               sel.time = fmtNow();
               const currDone = isDone(sel);
-              if (sel.ws === 'CBU' && sel.contractNo && sel.invoice && typeof state !== 'undefined' && Array.isArray(state.vins)) {
+              if (sel.ws === 'CBU' && sel.contractNo && typeof state !== 'undefined' && Array.isArray(state.vins)) {
                 const today = fmtNow().split(' ')[0] + '.2026';
+                const selCno = String(sel.contractNo || '').trim();
+                const selInv = String(sel.invoice || selCno).trim();
+                const selPlate = String(sel.plate || '').trim();
+                const isMixed = selCno.indexOf('+') !== -1 && selPlate;
                 state.vins.forEach(function (v) {
-                  if (String(v.contractNo || '').trim() === String(sel.contractNo).trim() &&
-                      String(v.invoice || v.contractNo).trim() === String(sel.invoice).trim()) {
+                  const isHit = isMixed
+                    ? (String(v.cmr || '').indexOf(selPlate) !== -1)
+                    : (String(v.contractNo || '').trim() === selCno && String(v.invoice || v.contractNo).trim() === selInv);
+                  if (isHit) {
                     if (currDone) {
                       v.date = 'Прибыло (' + today + ')';
                       if (sel.stage === 'sirdarya') {
@@ -16771,7 +16996,7 @@
               const hBox = document.getElementById('trkHistoryBox');
               if (hBox) {
                 if (isDone(sel)) {
-                  hBox.innerHTML = '<strong>✓ Завершён:</strong> ' + escHtml(sel.plate) + ' → ' + stageInfo(sel.stage).label.replace('→ ', '') + ' (' + sel.time + ') — убран с карты, ' + escHtml(sel.ws) + ' обновлён.';
+                  hBox.innerHTML = '<strong>✓ Завершён:</strong> ' + escHtml(sel.plate) + ' → ' + stageInfo(sel.stage).label.replace('→ ', '') + ' (' + sel.time + ') — перенесён в «Завершённые», ' + escHtml(sel.ws) + ' обновлён.';
                 } else {
                   hBox.innerHTML = '<strong>Обновлено:</strong> ' + escHtml(sel.plate) + ' → ' + stageInfo(sel.stage).label + ' (' + sel.time + ')';
                 }

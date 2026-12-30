@@ -1,5 +1,5 @@
 {
-  "updatedAt": "28.12.2026 18:17",
+  "updatedAt": "30.12.2026 09:35",
   "contracts": [
     {
       "id": "c-jslq-20261027-1",
@@ -46,10 +46,10 @@
       "brand": "Dongfeng eπ",
       "model": "eπ 008 MAX REV 6 мест (DFM6500S5F3REEV, 1.5T + 200 кВт, 34.32 кВт·ч)",
       "totalQty": 100,
-      "arrivedQty": 82,
+      "arrivedQty": 100,
       "logisticsCompany": "Khorgos Honger",
       "eta": "15 автовозов (26.10–30.11.2026, Хоргос) → ТКАД 54D",
-      "status": "Частично прибыло",
+      "status": "Завершён",
       "colors": "Белый (晨曦白) / Чёрный салон — 41 ед.; Чёрный (夜影黑) / Чёрный салон — 33 ед.; Белый (晨曦白) / Коричневый салон — 14 ед.; Чёрный (夜影黑) / Коричневый салон — 12 ед.",
       "notes": "Продавец: NINGBO HENG HAN IMPORT AND EXPORT CO., LTD. (Китай/Гонконг) | Покупатель: ООО «AUTOCENTER»\nДата контракта: 20.08.2026 | Сумма: $2 238 000 (100 ед. × $22 300 = $2 230 000 по 15 инвойсам, FOB Хоргос)\nСклад выгрузки: ТКАД 54D, Ташкент (Sergeli TIF)\nПримечание по 2F (吉ARF981): в CMR KBB250353 указаны 5 других VIN (LDP45B96...), а в инвойсе HH-20260820-2F — 4 VIN (LDP45G96...); в базу внесены 4 VIN из инвойса."
     },
@@ -72,10 +72,10 @@
       "brand": "Dongfeng",
       "model": "Fengxing T5 (Forthing T5)",
       "totalQty": 60,
-      "arrivedQty": 0,
+      "arrivedQty": 9,
       "logisticsCompany": "Khorgos Honger",
       "eta": "10 автовозов (30.11–07.12.2026, Хоргос) → ТКАД 54D",
-      "status": "В пути",
+      "status": "Частично прибыло",
       "colors": "Белый — 30, Зелёный — 15, Серый — 10 (по 55 серт.; 5 ед. уточняются)",
       "notes": "Продавец: Ningbo Yijin Import and Export Trade Co., Ltd (Китай) | Покупатель: AUTOCENTER LLC\nДата контракта: 19.10.2026 | Сумма: $762 000 ($12 700/ед., FOB Хоргос)\nАдрес разгрузки: Tashkent, Sergeli district, st. Bunyodobod, TKAD 54d (Sergeli TIF)\nОтгружено по 10 инвойсам (A–K): 32 ед. ($406 400) | В базе: 60 из 60 VIN (сертификаты: 55 ед.)"
     },
@@ -2436,8 +2436,8 @@
       "engineNo": "T0779872",
       "color": "Чёрный (夜影黑) / Коричневый салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2450,8 +2450,8 @@
       "engineNo": "T0773554",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2464,8 +2464,8 @@
       "engineNo": "T0778746",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2478,8 +2478,8 @@
       "engineNo": "T0773170",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2492,8 +2492,8 @@
       "engineNo": "T0768050",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2506,8 +2506,8 @@
       "engineNo": "T0768176",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234948",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2520,8 +2520,8 @@
       "engineNo": "T0768130",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2534,8 +2534,8 @@
       "engineNo": "T0773581",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2548,8 +2548,8 @@
       "engineNo": "T0768134",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2562,8 +2562,8 @@
       "engineNo": "T0768129",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2576,8 +2576,8 @@
       "engineNo": "T0773564",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2590,8 +2590,8 @@
       "engineNo": "T0778773",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234950",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2604,8 +2604,8 @@
       "engineNo": "T0778775",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2618,8 +2618,8 @@
       "engineNo": "T0779817",
       "color": "Чёрный (夜影黑) / Коричневый салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2632,8 +2632,8 @@
       "engineNo": "T0773125",
       "color": "Чёрный (夜影黑) / Коричневый салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2646,8 +2646,8 @@
       "engineNo": "T0773130",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2660,8 +2660,8 @@
       "engineNo": "T0779870",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -2674,8 +2674,8 @@
       "engineNo": "T0779874",
       "color": "Чёрный (夜影黑) / Чёрный салон",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234951",
-      "warehouse": "ТКАД 54D, Ташкент (AUTOCENTER LLC, Bunyodobod MFY, Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3248,8 +3248,8 @@
       "engineNo": "1B2604010232",
       "color": "Серый (灰)",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3262,8 +3262,8 @@
       "engineNo": "1B2604010230",
       "color": "Серый (灰)",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3276,8 +3276,8 @@
       "engineNo": "1B2604010134",
       "color": "Серый (灰)",
       "cmr": "鲁RX1861-鲁RCL31挂 / CMR HRA2234947",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3290,8 +3290,8 @@
       "engineNo": "1B2603270134",
       "color": "Серый (灰)",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3304,8 +3304,8 @@
       "engineNo": "1B2604010031",
       "color": "Серый (灰)",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3318,8 +3318,8 @@
       "engineNo": "1B2603240179",
       "color": "Белый (白)",
       "cmr": "鲁RR9577-鲁REU72挂 / CMR HRA2234949",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3332,8 +3332,8 @@
       "engineNo": "1B2603240097",
       "color": "Белый (白)",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3346,8 +3346,8 @@
       "engineNo": "1B2603230067",
       "color": "Белый (白)",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -3360,8 +3360,8 @@
       "engineNo": "1B2603230093",
       "color": "Белый (白)",
       "cmr": "鲁RW9836-鲁RDE21挂 / CMR HRA2234952",
-      "warehouse": "Ташкент, ТКАД, Bunyodobod MFY, 54D (пост Sergeli TIF)",
-      "date": "30.11.2026 (В пути)",
+      "warehouse": "Сырдарья, Elobod mfy, Birodarlik 74 (пост 24009 «Гулистан» TIF)",
+      "date": "29.12.2026 (Прибыло)",
       "defect": "",
       "defectCost": 0
     },
@@ -8236,7 +8236,7 @@
       "items": []
     }
   ],
-  "baselineVersion": "20261228-1817",
+  "baselineVersion": "20261230-0935",
   "kdBaselineVersion": "20261217-1748",
   "kdOrders": [
     {
